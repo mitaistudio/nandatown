@@ -67,7 +67,26 @@ class VoterAgent(StateMachineAgent):
 
 
 class CoordinatorAgent(StateMachineAgent):
-    """Tallies votes and announces results."""
+    """Tallies votes and announces results.
+
+    ``quorum_fraction`` is the fraction of voters that must respond before
+    a round is tallied at all (default ``1.0`` -- every voter, the original
+    behavior, which never times out). This is distinct from ``threshold``,
+    which decides pass/reject among the votes already received.
+
+    When ``quorum_fraction`` is below ``1.0``, deciding the instant quorum
+    is first reached silently drops any vote that arrives a moment later --
+    so instead this coordinator opens a ``quorum_timeout_ticks``-long window
+    on the first vote of a round, decides immediately only if literally
+    everyone has voted (no need to wait), and otherwise waits out the window
+    to let stragglers land before tallying whoever has voted by then. That
+    window is announced via ``ctx.schedule``, which is *not* protected from
+    ``failures.message_drop`` -- the simulator applies the same drop
+    probability to a coordinator's self-timer as to any other message -- so
+    the timer is sent ``timeout_redundancy`` times; the round only fails to
+    resolve at all if every copy is independently dropped, which is unlikely
+    but not impossible.
+    """
 
     def __init__(
         self,
@@ -75,11 +94,17 @@ class CoordinatorAgent(StateMachineAgent):
         proposer: AgentId,
         num_voters: int,
         threshold: float = 0.5,
+        quorum_fraction: float = 1.0,
+        quorum_timeout_ticks: float = 5.0,
+        timeout_redundancy: int = 3,
     ) -> None:
         self._id = agent_id
         self._proposer = proposer
         self._num_voters = num_voters
         self._threshold = threshold
+        self._quorum_fraction = quorum_fraction
+        self._quorum_timeout_ticks = quorum_timeout_ticks
+        self._timeout_redundancy = timeout_redundancy
         self._votes: dict[str, list[str]] = {}
         self._decided: set[str] = set()
 
@@ -88,26 +113,51 @@ class CoordinatorAgent(StateMachineAgent):
 
         if msg.startswith("vote:"):
             parts = msg.split(":")
-            if len(parts) >= 4:
-                round_num = parts[1]
-                vote = parts[2]
+            if len(parts) < 4:
+                return
+            round_num = parts[1]
+            vote = parts[2]
 
-                if round_num not in self._votes:
-                    self._votes[round_num] = []
-                self._votes[round_num].append(vote)
+            first_vote_this_round = round_num not in self._votes
+            self._votes.setdefault(round_num, []).append(vote)
 
-                all_voted = len(self._votes[round_num]) >= self._num_voters
-                if all_voted and round_num not in self._decided:
-                    self._decided.add(round_num)
-                    yes_count = sum(1 for v in self._votes[round_num] if v == "yes")
-                    total = len(self._votes[round_num])
-                    passed = yes_count / total >= self._threshold
+            if first_vote_this_round and self._quorum_fraction < 1.0:
+                for _ in range(self._timeout_redundancy):
+                    await ctx.schedule(self._quorum_timeout_ticks, f"timeout:{round_num}".encode())
 
-                    result = "passed" if passed else "rejected"
-                    await ctx.send(
-                        self._proposer,
-                        f"result:{round_num}:{result}:{yes_count}/{total}".encode(),
-                    )
+            if round_num not in self._decided and len(self._votes[round_num]) >= self._num_voters:
+                # Everyone has voted -- nothing left to wait for.
+                await self._announce(ctx, round_num)
+
+        elif msg.startswith("timeout:"):
+            round_num = msg.split(":", 1)[1]
+            if round_num in self._decided or round_num not in self._votes:
+                return
+
+            # timeout_redundancy copies were scheduled purely so that at
+            # least one survives message_drop -- any single arrival is
+            # sufficient to act on. Waiting for every copy to arrive would
+            # defeat the purpose of sending redundant copies in the first
+            # place (and can itself stall forever if enough copies are lost).
+            quorum_size = self._num_voters * self._quorum_fraction
+            quorum_met = len(self._votes[round_num]) >= quorum_size
+            await self._announce(ctx, round_num, forced=not quorum_met)
+
+    async def _announce(self, ctx: AgentContext, round_num: str, forced: bool = False) -> None:
+        self._decided.add(round_num)
+        votes = self._votes[round_num]
+        yes_count = sum(1 for v in votes if v == "yes")
+        total = len(votes)
+
+        if forced:
+            result = "no_quorum"
+        else:
+            result = "passed" if yes_count / total >= self._threshold else "rejected"
+
+        await ctx.send(
+            self._proposer,
+            f"result:{round_num}:{result}:{yes_count}/{total}".encode(),
+        )
 
 
 def voting_factory(
@@ -123,6 +173,9 @@ def voting_factory(
     task_config = config.task.config
     rounds = task_config.get("rounds", 3)
     threshold = task_config.get("threshold", 0.5)
+    quorum_fraction = task_config.get("quorum_fraction", 1.0)
+    quorum_timeout_ticks = task_config.get("quorum_timeout_ticks", 5.0)
+    timeout_redundancy = task_config.get("timeout_redundancy", 3)
 
     agents: dict[AgentId, StateMachineAgent] = {}
 
@@ -145,6 +198,9 @@ def voting_factory(
         proposer=proposer_id,
         num_voters=voter_count,
         threshold=threshold,
+        quorum_fraction=quorum_fraction,
+        quorum_timeout_ticks=quorum_timeout_ticks,
+        timeout_redundancy=timeout_redundancy,
     )
 
     for i in range(voter_count):
