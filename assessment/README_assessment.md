@@ -1,5 +1,3 @@
-File 1 — filename: assessment/README_assessment.md
-
 # Marketplace scenario: rounds 10 to 7
 
 **Author:** Elizabeth Alarcon
