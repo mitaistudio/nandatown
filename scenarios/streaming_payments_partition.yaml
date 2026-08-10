@@ -51,6 +51,7 @@ failures:
     groups:
       - [buyer-0, buyer-1, buyer-2, buyer-3, buyer-4]
       - [seller-0, seller-1, seller-2, seller-3, seller-4]
+  partition_start_at_time: 4.0
   byzantine_agents: 0.0
 
 duration: "ticks: 10000"
