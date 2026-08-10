@@ -66,6 +66,6 @@ Then validate each trace with `nest_core.validators.validate_trace(...,
 
 ## Tools and help
 
-I used Codex to navigate the documentation and troubleshoot issues that
-appeared in the terminal. I used NANDA Town's README, quickstart, scenario
-guide, CLI, and built-in validators.
+I used Codex to navigate the documentation, set up the environment, and
+troubleshoot issues that appeared in the terminal. I used NANDA Town's README,
+quickstart, scenario guide, CLI, and built-in validators.
