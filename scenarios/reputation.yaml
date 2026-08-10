@@ -39,6 +39,7 @@ task:
 
 failures:
   message_drop: 0.0
+  byzantine_agents: 0.2
 
 duration: "ticks: 10000"
 
