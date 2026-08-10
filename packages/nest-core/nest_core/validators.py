@@ -1294,10 +1294,13 @@ def validate_streaming_conservation(
     Scans the trace for payment events and verifies that cumulative funds
     debited from payers equals cumulative funds credited to payees.
     """
+    audit = _streaming_audit_events(events)
+    scan_events = events + audit
+
     cumulative_debited: dict[str, int] = defaultdict(int)
     cumulative_credited: dict[str, int] = defaultdict(int)
 
-    for ev in events:
+    for ev in scan_events:
         if ev.get("kind") not in ("payment_debited", "payment_credited"):
             continue
 
@@ -1337,11 +1340,14 @@ def validate_streaming_no_drain_after_close(
     Tracks open_stream -> close_stream for each ref, verifies no
     payment_debited events occur after close for that stream ref.
     """
+    audit = _streaming_audit_events(events)
+    scan_events = events + audit
+
     open_times: dict[str, int] = {}  # PaymentRef -> tick
     close_times: dict[str, int] = {}  # PaymentRef -> tick
     stream_debits: dict[str, list[int]] = defaultdict(lambda: [])  # PaymentRef -> [ticks]
 
-    for ev in events:
+    for ev in scan_events:
         tick = ev.get("tick", 0)
 
         if ev.get("event_type") == "stream_opened":
@@ -1384,54 +1390,80 @@ def validate_streaming_no_overbill_on_partition(
 ) -> list[ValidationResult]:
     """Attack: payer must not keep billing when partitioned from payee.
 
-    When the simulator drops messages between a payer and payee (network
-    partition), any ``payment_debited`` after that point is billing for
-    service the payee cannot deliver — an over-bill on partition.
-
-    Tracks (payer, payee) pairs from ``stream_opened`` events, then scans
-    for ``dropped`` events between those pairs.  Any debit that lands at or
-    after a drop-tick between the same payer and payee is a violation.
+    Prefer the simulator's authoritative ``partition_started`` event.
+    For standalone validator tests that only provide ``dropped`` events,
+    fall back to the first dropped message between the payer and payee.
     """
-    # stream_ref -> (payer, payee)
+    audit = _streaming_audit_events(events)
+    scan_events = events + audit
+
     stream_parties: dict[str, tuple[str, str]] = {}
-    # (payer, payee) -> first tick where drop was observed
     partition_start: dict[tuple[str, str], int] = {}
+    partition_started_tick: int | None = None
     violations: list[str] = []
 
-    for ev in events:
-        tick = ev.get("tick", 0)
+    # First pass: identify streams and the authoritative partition start.
+    for ev in scan_events:
+        tick = _event_tick(ev)
 
-        if ev.get("event_type") == "stream_opened":
+        if ev.get("kind") == "partition_started":
+            if partition_started_tick is None or tick < partition_started_tick:
+                partition_started_tick = tick
+
+        elif ev.get("event_type") == "stream_opened":
             ref = ev.get("stream_ref", "")
             payer = ev.get("agent", "")
             payee = ev.get("to", "")
             if ref and payer and payee:
                 stream_parties[ref] = (payer, payee)
 
-        elif ev.get("kind") == "dropped":
-            sender = ev.get("from", "")
-            receiver = ev.get("agent", "")
-            # Record the earliest tick a partition was observed either way
-            if sender and receiver:
-                key = (sender, receiver)
-                if key not in partition_start or tick < partition_start[key]:
-                    partition_start[key] = tick
-                # Reverse direction too — partition is bidirectional
-                rev_key = (receiver, sender)
-                if rev_key not in partition_start or tick < partition_start[rev_key]:
-                    partition_start[rev_key] = tick
+    # If the simulator emitted partition_started, apply it to every
+    # currently known stream. This avoids treating random message drops
+    # before the partition as a partition.
+    if partition_started_tick is not None:
+        for payer, payee in stream_parties.values():
+            partition_start[(payer, payee)] = partition_started_tick
+            partition_start[(payee, payer)] = partition_started_tick
 
-        elif ev.get("kind") == "payment_debited":
-            ref = ev.get("stream_ref", "")
-            if ref not in stream_parties:
+    # Backward-compatible fallback for isolated validator tests which do not
+    # contain a partition_started event.
+    if partition_started_tick is None:
+        for ev in scan_events:
+            if ev.get("kind") != "dropped":
                 continue
-            payer, payee = stream_parties[ref]
-            drop_tick = partition_start.get((payer, payee))
-            if drop_tick is not None and tick >= drop_tick:
-                violations.append(
-                    f"stream {ref}: payer={payer} debited at tick {tick} "
-                    f"but partitioned from payee={payee} since tick {drop_tick}"
-                )
+
+            tick = _event_tick(ev)
+            sender = str(ev.get("from", ""))
+            receiver = str(ev.get("agent", ""))
+
+            if not sender or not receiver:
+                continue
+
+            key = (sender, receiver)
+            rev_key = (receiver, sender)
+
+            if key not in partition_start or tick < partition_start[key]:
+                partition_start[key] = tick
+            if rev_key not in partition_start or tick < partition_start[rev_key]:
+                partition_start[rev_key] = tick
+
+    # Second pass: detect debits after partition.
+    for ev in scan_events:
+        if ev.get("kind") != "payment_debited":
+            continue
+
+        ref = ev.get("stream_ref", "")
+        if ref not in stream_parties:
+            continue
+
+        payer, payee = stream_parties[ref]
+        partition_tick = partition_start.get((payer, payee))
+
+        if partition_tick is not None and _event_tick(ev) >= partition_tick:
+            violations.append(
+                f"stream {ref}: payer={payer} debited at tick {_event_tick(ev)} "
+                f"but partitioned from payee={payee} since tick {partition_tick}"
+            )
 
     if violations:
         return [
@@ -1441,6 +1473,7 @@ def validate_streaming_no_overbill_on_partition(
                 "; ".join(violations),
             )
         ]
+
     return [
         ValidationResult(
             "streaming_no_overbill_on_partition",
@@ -1468,6 +1501,32 @@ def _event_tick(ev: dict[str, Any]) -> int:
         with contextlib.suppress(ValueError):
             return int(float(raw))
     return 0
+
+
+def _streaming_audit_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Extract streaming payment audit JSON embedded in trace send events."""
+    parsed: list[dict[str, Any]] = []
+
+    for ev in events:
+        if ev.get("kind") != "send":
+            continue
+
+        msg = _message_body(ev)
+
+        with contextlib.suppress(json.JSONDecodeError):
+            body_raw: object = json.loads(msg)
+            if not isinstance(body_raw, dict):
+                continue
+
+            body = cast("dict[str, Any]", body_raw)
+
+            if body.get("type") != "streaming_audit":
+                continue
+
+            body.setdefault("tick", _event_tick(ev))
+            parsed.append(body)
+
+    return parsed
 
 
 def _empic_audit_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:

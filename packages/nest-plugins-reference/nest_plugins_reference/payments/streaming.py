@@ -221,7 +221,7 @@ class StreamingPayments:
 
         return handle.closed_at_tick is None
 
-    async def close_stream(self, ref: PaymentRef) -> Receipt:
+    async def close_stream(self, ref: PaymentRef, current_tick: int = 0) -> Receipt:
         """Close a stream and return a receipt.
 
         Either payer or payee can call this. Unused remainder is never spent.
@@ -246,7 +246,7 @@ class StreamingPayments:
 
         handle = self._streams[ref]
         if handle.closed_at_tick is None:
-            handle.closed_at_tick = 0  # Assume current tick; real usage sets it
+            handle.closed_at_tick = current_tick
 
         # Create receipt
         receipt = Receipt(
