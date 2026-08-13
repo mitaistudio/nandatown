@@ -1,0 +1,25 @@
+Nanda Town Trace Summary
+========================================
+  Total events:       610
+  Agents:             20
+  Messages:           570
+  Correlation IDs:    285
+  Duration:           0.0 ticks
+
+Event breakdown:
+  receive                 285
+  send                    285
+  start                    20
+  stop                     20
+
+Top agents by sends:
+  auctioneer-0         sent= 190  recv=  95
+  bidder-0             sent=   5  recv=  10
+  bidder-1             sent=   5  recv=  10
+  bidder-2             sent=   5  recv=  10
+  bidder-3             sent=   5  recv=  10
+  bidder-4             sent=   5  recv=  10
+  bidder-5             sent=   5  recv=  10
+  bidder-6             sent=   5  recv=  10
+  bidder-7             sent=   5  recv=  10
+  bidder-8             sent=   5  recv=  10
