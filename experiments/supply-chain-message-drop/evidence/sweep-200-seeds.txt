@@ -1,0 +1,16 @@
+
+=== message_drop = 0.0, 200 seeds ===
+  materials sent:      3000
+  realized drop rate:  0/12000 = 0.0000
+  funnel:              material 3000 -> product 3000 -> shipment 3000 -> delivered 3000 -> confirmed 3000
+  reached retailer:    mean 1.0000 sd 0.0000, analytic (1-p)^3 = 1.0000
+  confirmed@supplier:  mean 1.0000 sd 0.0000, analytic (1-p)^4 = 1.0000
+  runs losing nothing: 200/200
+
+=== message_drop = 0.05, 200 seeds ===
+  materials sent:      3000
+  realized drop rate:  588/11152 = 0.0527
+  funnel:              material 3000 -> product 2863 -> shipment 2708 -> delivered 2581 -> confirmed 2412
+  reached retailer:    mean 0.8603 sd 0.0853, analytic (1-p)^3 = 0.8574
+  confirmed@supplier:  mean 0.8040 sd 0.1012, analytic (1-p)^4 = 0.8145
+  runs losing nothing: 11/200
