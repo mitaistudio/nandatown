@@ -4,9 +4,9 @@ Nanda Town `reputation` scenario: P(validators pass) vs task.config.rounds.
 
 Runs the real simulator for rounds k=1..20 over N seeds, prints the pass rates, and plots
 them against a closed-form model derived from the scenario rules (see
-doc_reputation_catch_model.md). Needs `nest-core[plugins]` and `matplotlib`.
+reputation_doc_catch_model.md). Needs `nest-core[plugins]` and `matplotlib`.
 
-    python investigate_pass_probability.py        # ~15 s, writes investigate_pass_probability.png
+    python reputation_investigate_pass_probability.py        # ~15 s, writes reputation_investigate_pass_probability.png
 """
 
 import asyncio
@@ -77,5 +77,5 @@ ax.set_title("reputation scenario, default settings  ·  check 1 = reputation_sc
 ax.grid(color="#e4e3df"); ax.set_axisbelow(True); ax.legend(frameon=False, loc="lower right")
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
-out = Path(__file__).with_name("investigate_pass_probability.png")
+out = Path(__file__).with_name("reputation_investigate_pass_probability.png")
 fig.tight_layout(); fig.savefig(out, dpi=150); print("wrote", out)

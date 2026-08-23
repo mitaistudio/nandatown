@@ -1,7 +1,7 @@
 # `reputation` — probability all cheaters are caught, as a function of `rounds`
 
-Script: `investigate_pass_probability.py` (the formula, a simulator sweep, and the figure).
-Derived from the rules in [`doc_reputation_scenario_spec.md`](doc_reputation_scenario_spec.md).
+Script: `reputation_investigate_pass_probability.py` (the formula, a simulator sweep, and the figure).
+Derived from the rules in [`reputation_doc_scenario_spec.md`](reputation_doc_scenario_spec.md).
 Default parameters: 16 honest, 4 malicious, 19 peers per trader, cheat probability 1/2,
 no failures injected.
 
@@ -47,8 +47,8 @@ Smallest R with P(PASS) ≥ 95 %: **9**. With P(PASS) ≥ 99 %: **14**.
 
 ## Monte Carlo validation (real simulator, 100 seeds per R, 2 000 runs)
 
-`investigate_pass_probability.py` sweeps rounds 1–20 and records how often each validator
-passes; the figure `investigate_pass_probability.png` overlays the model.
+`reputation_investigate_pass_probability.py` sweeps rounds 1–20 and records how often each validator
+passes; the figure `reputation_investigate_pass_probability.png` overlays the model.
 
 | R | model P(PASS) | simulated P(PASS) | simulated `reputation_warnings` |
 | --- | --- | --- | --- |
