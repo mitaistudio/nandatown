@@ -40,7 +40,7 @@ task:
     rounds: 5
 
 failures:
-  message_drop: 0.0
+  message_drop: 0.05
 
 duration: "ticks: 10000"
 
@@ -48,6 +48,8 @@ metrics:
   - success_rate
   - message_count
   - agent_count
+  - dropped_count
+  - delivery_rate
 
 output:
   trace: ./traces/supply_chain.jsonl
