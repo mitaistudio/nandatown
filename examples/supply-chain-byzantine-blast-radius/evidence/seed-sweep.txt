@@ -1,0 +1,26 @@
+seed  flipped agent    delivered SENT  acks INTACT  validators
+--------------------------------------------------------------
+   1  retailer-0                   15            0  ALL PASS
+   2  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+   3  supplier-0                    0            0  FAIL: 15 materials sent but 0 delivered
+   4  supplier-0                    0            0  FAIL: 15 materials sent but 0 delivered
+   5  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+   6  retailer-0                   15            0  ALL PASS
+   7  distributor-0                 0            0  FAIL: 15 materials sent but 0 delivered
+   8  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+   9  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+  10  retailer-0                   15            0  ALL PASS
+  11  supplier-0                    0            0  FAIL: 15 materials sent but 0 delivered
+  12  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+  13  distributor-0                 0            0  FAIL: 15 materials sent but 0 delivered
+  14  distributor-0                 0            0  FAIL: 15 materials sent but 0 delivered
+  15  distributor-0                 0            0  FAIL: 15 materials sent but 0 delivered
+  16  retailer-0                   15            0  ALL PASS
+  17  supplier-0                    0            0  FAIL: 15 materials sent but 0 delivered
+  18  distributor-0                 0            0  FAIL: 15 materials sent but 0 delivered
+  19  supplier-0                    0            0  FAIL: 15 materials sent but 0 delivered
+  20  manufacturer-0                0            0  FAIL: 15 materials sent but 0 delivered
+--------------------------------------------------------------
+total collapse (0 delivered):            16/20
+silent corruption (validators all pass): 4/20
+seeds with any intact acknowledgement:   0/20
