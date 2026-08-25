@@ -51,7 +51,7 @@ I also assumed 5% was already a "dramatic" choice of drop rate. Testing 1%, 2%, 
 
 ## Tools and help used
 
-Claude Code (Sonnet), used interactively as an AI coding agent &mdash; I asked questions, corrected wrong assumptions (mine and the model's), and made all judgment calls (scenario choice, which setting to change, how many trials to run, what needed independent verification, when a claim needed more evidence before I'd trust it). It executed `nest` CLI commands, read NANDA Town source (`validators.py`, and the scenario agent files) to ground hypotheses in real code rather than guesses, and wrote a small Python driver script using `nest_core.runner` directly for the large Monte Carlo sweeps. No external tutorials beyond the project's own `docs/quickstart.md` and `docs/writing-a-scenario.md`.
+Claude Code (Opus 4.8, with 1M token context window), used interactively as an AI coding agent &mdash; I asked questions, corrected wrong assumptions (mine and the model's), and made all judgment calls (scenario choice, which setting to change, how many trials to run, what needed independent verification, when a claim needed more evidence before I'd trust it). It executed `nest` CLI commands, read NANDA Town source (`validators.py`, and the scenario agent files) to ground hypotheses in real code rather than guesses, and wrote a small Python driver script using `nest_core.runner` directly for the large Monte Carlo sweeps. No external tutorials beyond the project's own `docs/quickstart.md` and `docs/writing-a-scenario.md`.
 
 ## What I'd build next for NANDA Town
 
