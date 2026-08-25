@@ -13,7 +13,7 @@ Reading `CoordinatorAgent` in the scenario's agent code shows it will not tally 
 
 ## What happened
 
-**Before** (`message_drop=0.0`, attempt #42 &mdash; the scenario's built-in default): all 5 rounds completed; the coordinator sent 5 `result:` messages (`11/18, 14/18, 8/18, 9/18, 11/18`). All three voting validators passed. See [`evidence/baseline_attempt42.jsonl`](./evidence/baseline_attempt42.jsonl).
+**Before** (`message_drop=0.0`, attempt #42 &mdash; the scenario's built-in default): all 5 rounds completed; the coordinator sent 5 `result:` messages (`12/18, 11/18, 12/18, 9/18, 15/18`). All three voting validators passed. See [`evidence/baseline_attempt42.jsonl`](./evidence/baseline_attempt42.jsonl).
 
 **After** (`message_drop=0.05`, same attempt #42, nothing else changed): 2 of 18 proposal messages were dropped (`kind:"dropped"`, to `voter-13` and `voter-17`). Those two voters never voted; the coordinator received only 16/18 votes and never reached its completion condition, so it sent **zero** `result:` messages. The simulation ran to completion with the vote permanently unresolved &mdash; not delayed, unresolved. See [`evidence/drop05_attempt42.jsonl`](./evidence/drop05_attempt42.jsonl).
 
