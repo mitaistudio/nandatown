@@ -1,0 +1,16 @@
+# Validator output, supply_chain, seed 42
+
+## Baseline (byzantine_agents absent, i.e. 0.0)
+$ nest run supply_chain
+PASS supply_chain_pipeline - all hops present
+PASS supply_chain_no_lost - 15/15 materials delivered
+
+## byzantine_agents: 0.25, seed 42 (simulator flipped retailer-0)
+$ nest run ./supply_chain_byzantine.yaml
+PASS supply_chain_pipeline - all hops present
+PASS supply_chain_no_lost - 15/15 materials delivered
+
+## byzantine_agents: 0.25, seed 3 (simulator flipped supplier-0)
+$ nest run ./supply_chain_byzantine.yaml --seed 3
+PASS supply_chain_pipeline - all hops present
+FAIL supply_chain_no_lost - 15 materials sent but 0 delivered
