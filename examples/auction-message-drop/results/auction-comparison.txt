@@ -1,0 +1,40 @@
+| Category | Measure | Base case (0% drop) | Experiment (10% drop) |
+|---|---|---:|---:|
+| Report | agent_count | 20.0000 | 20.0000 |
+| Report | deal_rate | 0.0000 | 0.0000 |
+| Report | delivery_rate | 1.0000 | 0.8235 |
+| Report | dropped_count | 0.0000 | 6.0000 |
+| Report | duration | 0.0000 | 0.0000 |
+| Report | mean_latency | 0.0000 | 0.0000 |
+| Report | mean_rounds_to_deal | 0.0000 | 0.0000 |
+| Report | message_count | 570.0000 | 62.0000 |
+| Report | rejection_rate | 0.0000 | 0.0000 |
+| Report | success_rate | 1.0000 | 0.8235 |
+| Report | throughput | 0.0000 | 0.0000 |
+| Report | unique_pairs | 19.0000 | 19.0000 |
+| Validator | auction_winner_highest | PASS — checked 5 auctions | PASS — checked 0 auctions |
+| Validator | auction_single_winner | PASS — checked 5 items | PASS — checked 0 items |
+| Validator | auction_all_notified | PASS — all bidders notified for 5 items | FAIL — 15 bidders not notified for item-1 |
+| Additional | messages sent | 285 | 34 |
+| Additional | messages received | 285 | 28 |
+| Additional | messages dropped | 0 | 6 |
+| Additional | dropped auction announcements | 0 | 4 |
+| Additional | dropped bids | 0 | 2 |
+| Additional | auctions planned | 5 | 5 |
+| Additional | auctions announced | 5 | 1 |
+| Additional | bids expected | 95 | 95 |
+| Additional | bids sent | 95 | 15 |
+| Additional | bids received by auctioneer | 95 | 13 |
+| Additional | planned bid coverage | 100.00% | 13.68% |
+| Additional | auctions completed | 5 | 0 |
+| Additional | auction completion rate | 100.00% | 0.00% |
+| Additional | result notifications sent | 95 | 0 |
+| Additional | result notifications received | 95 | 0 |
+| Additional | planned result notifications | 95 | 95 |
+| Additional | planned notification coverage | 100.00% | 0.00% |
+| Additional | expected notifications after completion | 95 | 0 |
+| Additional | notification delivery | 100.00% | N/A |
+| Additional | fully notified auctions | 5 | 0 |
+| Additional | winners declared | 5 | 0 |
+| Additional | highest sent bid won | 5/5 | N/A |
+| Additional | highest received bid won | 5/5 | N/A |
