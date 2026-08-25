@@ -1,0 +1,3 @@
+PASS auction_winner_highest - checked 0 auctions
+PASS auction_single_winner - checked 0 items
+FAIL auction_all_notified - item item-1: 15 bidders not notified

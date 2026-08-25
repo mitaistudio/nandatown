@@ -1,0 +1,32 @@
+Auction trace: traces\auction-base-case.jsonl
+============================================================
+Communication
+  messages sent:                 285
+  messages received:             285
+  messages dropped:              0
+  delivery rate:                 100.00%
+  dropped by type:
+
+Participation and completion
+  auctions planned:              5
+  auctions announced:            5
+  bids expected:                 95
+  bids sent:                     95
+  bids received by auctioneer:   95
+  planned bid coverage:          100.00%
+  auctions completed:            5
+  auction completion rate:       100.00%
+
+Result notification
+  result notifications sent:     95
+  result notifications received: 95
+  planned result notifications:  95
+  planned notification coverage: 100.00%
+  expected after completion:     95
+  notification delivery:         100.00%
+  fully notified auctions:       5
+
+Winner correctness
+  winners declared:              5
+  highest sent bid won:           5/5
+  highest received bid won:       5/5
