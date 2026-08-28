@@ -222,6 +222,43 @@ class TestMarketplaceScenario:
         assert len(lines) > 20
 
     @pytest.mark.asyncio
+    async def test_marketplace_coverage_contacts_every_seller(self, tmp_path: Path) -> None:
+        """Coverage selection visits every seller before reusing one."""
+        trace_file = tmp_path / "coverage.jsonl"
+        config = ScenarioConfig.from_dict(
+            {
+                "name": "coverage-marketplace",
+                "seed": 42,
+                "agents": {
+                    "count": 6,
+                    "roles": [
+                        {"name": "buyer", "count": 2},
+                        {"name": "seller", "count": 4},
+                    ],
+                },
+                "task": {
+                    "type": "marketplace",
+                    "config": {"rounds": 2, "seller_selection": "coverage"},
+                },
+                "duration": "ticks: 5000",
+                "output": {"trace": str(trace_file)},
+            }
+        )
+
+        runner = ScenarioRunner(config)
+        result_path = await runner.run()
+        events = [json.loads(line) for line in result_path.read_text().splitlines()]
+        contacted_sellers = {
+            event["agent"]
+            for event in events
+            if event.get("kind") == "receive" and str(event.get("msg", "")).startswith("buy:")
+        }
+
+        assert contacted_sellers == {"seller-0", "seller-1", "seller-2", "seller-3"}
+        validations = validate_trace(result_path, "marketplace")
+        assert all(result.passed for result in validations), validations
+
+    @pytest.mark.asyncio
     async def test_marketplace_deterministic(self, tmp_path: Path) -> None:
         """Same config + seed produces identical traces."""
         traces: list[str] = []
