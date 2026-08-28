@@ -34,6 +34,7 @@ task:
   config:
     catalog_size: 200
     rounds: 10
+    seller_selection: random  # "coverage" distributes requests evenly across sellers
 
 failures:
   message_drop: 0.0

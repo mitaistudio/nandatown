@@ -53,6 +53,7 @@ task:
   config:                           # task-specific knobs, free-form dict
     rounds: 10
     catalog_size: 200
+    seller_selection: random        # marketplace: "random" or "coverage"
 
 failures:                           # all optional
   message_drop: 0.05                # P(drop) per send
@@ -95,6 +96,12 @@ To build a *new* task type you need to register a factory inside
 `nest-core` — see the "Adding a new scenario" section of
 [CONTRIBUTING.md](../CONTRIBUTING.md). Custom task types from external
 packages aren't supported yet.
+
+For the `marketplace` task, `seller_selection: random` preserves independent
+random discovery. Set `seller_selection: coverage` to coordinate buyer indices
+across rounds so requests visit every configured seller before the schedule
+cycles. This is useful for comparing market outcomes without leaving sellers
+uncontacted purely because of random sampling.
 
 ## Failure injection
 

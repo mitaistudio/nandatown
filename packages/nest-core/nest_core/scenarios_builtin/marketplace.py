@@ -17,11 +17,13 @@ Example::
 from __future__ import annotations
 
 import contextlib
-from typing import Any
+from typing import Any, Literal
 
 from nest_core.scenario import ScenarioConfig
 from nest_core.sim.agent import AgentContext, StateMachineAgent
 from nest_core.types import AgentCard, AgentId, Evidence, Money, PaymentRef, Query
+
+SellerSelection = Literal["random", "coverage"]
 
 
 class BuyerAgent(StateMachineAgent):
@@ -42,16 +44,42 @@ class BuyerAgent(StateMachineAgent):
         agent = BuyerAgent(AgentId("buyer-0"), num_sellers=10)
     """
 
-    def __init__(self, agent_id: AgentId, num_sellers: int, rounds: int = 10) -> None:
+    def __init__(
+        self,
+        agent_id: AgentId,
+        num_sellers: int,
+        rounds: int = 10,
+        *,
+        buyer_index: int = 0,
+        num_buyers: int = 1,
+        seller_selection: SellerSelection = "random",
+    ) -> None:
         self._id = agent_id
         self._num_sellers = num_sellers
         self._rounds = rounds
+        self._buyer_index = buyer_index
+        self._num_buyers = num_buyers
+        self._seller_selection = seller_selection
         self._purchases = 0
         self._round = 0
         self._payment_counter = 0
 
     async def _pick_seller(self, ctx: AgentContext) -> AgentId:
-        """Pick a seller via registry lookup, falling back to random selection."""
+        """Pick a seller using the configured selection strategy."""
+        if self._seller_selection == "coverage":
+            seller_idx = (self._round * self._num_buyers + self._buyer_index) % self._num_sellers
+            scheduled = AgentId(f"seller-{seller_idx}")
+
+            # Preserve registry discovery while choosing the scheduled seller
+            # when its capability card is available.
+            registry = ctx.plugins.get("registry")
+            if registry is not None:
+                sellers = await registry.lookup(Query(capabilities=["sell"]))
+                for card in sellers:
+                    if card.agent_id == scheduled:
+                        return card.agent_id
+            return scheduled
+
         registry = ctx.plugins.get("registry")
         if registry is not None:
             sellers = await registry.lookup(Query(capabilities=["sell"]))
@@ -335,6 +363,11 @@ def marketplace_factory(
     """
     task_config = config.task.config
     rounds = task_config.get("rounds", 10)
+    seller_selection_value = task_config.get("seller_selection", "random")
+    if seller_selection_value not in ("random", "coverage"):
+        msg = "task.config.seller_selection must be 'random' or 'coverage'"
+        raise ValueError(msg)
+    seller_selection: SellerSelection = seller_selection_value
 
     agents: dict[AgentId, StateMachineAgent] = {}
 
@@ -365,7 +398,14 @@ def marketplace_factory(
 
     for i in range(buyer_count):
         aid = buyer_ids[i]
-        agents[aid] = BuyerAgent(aid, num_sellers=seller_count, rounds=rounds)
+        agents[aid] = BuyerAgent(
+            aid,
+            num_sellers=seller_count,
+            rounds=rounds,
+            buyer_index=i,
+            num_buyers=buyer_count,
+            seller_selection=seller_selection,
+        )
 
     return agents
 
