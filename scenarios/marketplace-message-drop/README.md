@@ -1,23 +1,27 @@
 # Marketplace Message Drop Experiment
 
 ## Choice
+
 I chose the built-in marketplace scenario because I wanted to see how communication failures affect negotiation between buyers and sellers.
 
 ## Baseline
-- message_drop: 0.0
-- deal_rate: 0.5320
-- delivery_rate: 1.0000
-- message_count: 2000
-- buy requests sent: 500
-- sold: 266
-- rejected: 234
+
+- `message_drop`: 0.0
+- `deal_rate`: 0.5320
+- `delivery_rate`: 1.0000
+- `message_count`: 2000
+- Buy requests sent: 500
+- Sold: 266
+- Rejected: 234
 
 ## Change
+
 I changed exactly one supported setting:
 
 ```yaml
 failures:
   message_drop: 0.05
+```
 
 ## Hypothesis
 
@@ -27,14 +31,14 @@ I chose to change `message_drop` from 0% to 5% because marketplace transactions 
 
 After changing `message_drop` to 0.05, the main results were:
 
-* delivery_rate: 0.9410
-* dropped_count: 35
-* deal_rate: 0.5724
-* rejection_rate: 0.3783
-* message_count: 1151
-* buy requests sent: 304
-* sold: 174
-* rejected: 115
+- `delivery_rate`: 0.9410
+- `dropped_count`: 35
+- `deal_rate`: 0.5724
+- `rejection_rate`: 0.3783
+- `message_count`: 1151
+- Buy requests sent: 304
+- Sold: 174
+- Rejected: 115
 
 The delivery rate decreased as expected, but the deal rate unexpectedly increased from 53.2% to 57.24%.
 
@@ -58,5 +62,4 @@ This experiment also showed me that failures in multi-agent systems can propagat
 
 ## AI / Other Help
 
-I used ChatGPT to help me understand the NANDA Town workflow, interpret the trace output, and investigate the unexpected increase in deal rate. I ran the scenarios, changed the configuration, and executed the trace analysis commands myself.
-
+I used ChatGPT to help me understand the NANDA Town workflow, interpret the documentation and trace output, formulate the experiment, and investigate the unexpected increase in deal rate. I followed the NANDA Town Quickstart and scenario documentation, used the `nest` CLI to run and inspect the scenarios, and used basic shell commands and a short Python script to analyze message types in the JSONL traces. I ran the scenarios, changed the configuration, and executed the analysis commands myself.
