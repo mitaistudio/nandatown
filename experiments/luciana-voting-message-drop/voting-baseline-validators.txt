@@ -1,0 +1,3 @@
+PASS voting_tally_correct - checked 5 rounds
+PASS voting_all_counted - 
+PASS voting_no_double_vote - checked 90 votes
