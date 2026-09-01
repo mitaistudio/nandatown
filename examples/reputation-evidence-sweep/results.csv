@@ -1,0 +1,701 @@
+rounds,seed,detected,warned,honest_trades_on_malicious,good_reports,bad_reports,post_warning_honest_trades,validators_pass,honest_warned,message_count
+2,0,1,malicious-0,8,28,4,0,True,False,244.0
+2,1,0,,5,30,2,0,True,False,224.0
+2,2,1,malicious-3,6,30,2,0,False,False,244.0
+2,3,1,malicious-0,9,28,4,0,True,False,244.0
+2,4,3,malicious-0 malicious-1 malicious-2,9,24,8,0,True,False,284.0
+2,5,2,malicious-1 malicious-3,6,27,5,0,False,False,264.0
+2,6,0,,6,31,1,0,True,False,224.0
+2,7,0,,5,29,3,0,True,False,224.0
+2,8,2,malicious-0 malicious-2,10,26,6,0,True,False,264.0
+2,9,2,malicious-0 malicious-3,10,26,6,0,True,False,264.0
+2,10,1,malicious-3,9,27,5,0,True,False,244.0
+2,11,1,malicious-0,5,28,4,0,True,False,244.0
+2,12,1,malicious-2,9,28,4,0,False,False,244.0
+2,13,0,,6,30,2,0,True,False,224.0
+2,14,1,malicious-0,5,27,5,0,True,False,244.0
+2,15,1,malicious-2,8,27,5,0,False,False,244.0
+2,16,0,,6,29,3,0,False,False,224.0
+2,17,0,,2,30,2,0,True,False,224.0
+2,18,1,malicious-2,7,28,4,0,True,False,244.0
+2,19,1,malicious-1,5,30,2,0,True,False,244.0
+2,20,1,malicious-3,10,26,6,0,True,False,244.0
+2,21,1,malicious-1,6,28,4,0,False,False,244.0
+2,22,0,,4,31,1,0,False,False,224.0
+2,23,0,,5,31,1,0,True,False,224.0
+2,24,1,malicious-1,6,28,4,0,False,False,244.0
+2,25,1,malicious-2,3,29,3,0,True,False,244.0
+2,26,0,,10,29,3,0,True,False,224.0
+2,27,1,malicious-0,6,28,4,0,True,False,244.0
+2,28,2,malicious-0 malicious-3,8,27,5,0,True,False,264.0
+2,29,0,,3,30,2,0,False,False,224.0
+2,30,1,malicious-2,4,29,3,0,True,False,244.0
+2,31,0,,4,31,1,0,False,False,224.0
+2,32,0,,4,29,3,0,True,False,224.0
+2,33,1,malicious-1,6,29,3,0,True,False,244.0
+2,34,0,,7,30,2,0,True,False,224.0
+2,35,1,malicious-0,13,24,8,0,True,False,244.0
+2,36,0,,6,31,1,0,False,False,224.0
+2,37,0,,4,30,2,0,True,False,224.0
+2,38,1,malicious-2,4,29,3,0,True,False,244.0
+2,39,0,,7,29,3,0,True,False,224.0
+2,40,0,,3,31,1,0,True,False,224.0
+2,41,1,malicious-1,7,28,4,0,True,False,244.0
+2,42,1,malicious-0,9,28,4,0,False,False,244.0
+2,43,1,malicious-3,4,29,3,0,True,False,244.0
+2,44,1,malicious-0,4,29,3,0,False,False,244.0
+2,45,1,malicious-3,4,30,2,0,True,False,244.0
+2,46,1,malicious-0,8,26,6,0,True,False,244.0
+2,47,1,malicious-1,11,27,5,0,True,False,244.0
+2,48,2,malicious-0 malicious-2,9,25,7,0,True,False,264.0
+2,49,1,malicious-2,7,28,4,0,True,False,244.0
+2,50,0,,5,29,3,0,True,False,224.0
+2,51,1,malicious-3,12,26,6,0,True,False,244.0
+2,52,2,malicious-0 malicious-1,9,26,6,0,True,False,264.0
+2,53,0,,6,32,0,0,False,False,224.0
+2,54,0,,5,28,4,0,True,False,224.0
+2,55,1,malicious-3,7,29,3,0,True,False,244.0
+2,56,1,malicious-2,5,27,5,0,True,False,244.0
+2,57,2,malicious-0 malicious-3,6,27,5,0,True,False,264.0
+2,58,1,malicious-0,9,28,4,0,True,False,244.0
+2,59,1,malicious-0,8,28,4,0,True,False,244.0
+2,60,2,malicious-1 malicious-3,10,26,6,0,True,False,264.0
+2,61,0,,5,31,1,0,False,False,224.0
+2,62,0,,5,31,1,0,True,False,224.0
+2,63,0,,2,31,1,0,True,False,224.0
+2,64,1,malicious-3,5,30,2,0,False,False,244.0
+2,65,2,malicious-0 malicious-1,8,26,6,0,True,False,264.0
+2,66,0,,4,31,1,0,False,False,224.0
+2,67,0,,5,30,2,0,True,False,224.0
+2,68,0,,2,31,1,0,True,False,224.0
+2,69,0,,7,30,2,0,True,False,224.0
+2,70,1,malicious-3,8,28,4,0,True,False,244.0
+2,71,1,malicious-1,9,27,5,0,True,False,244.0
+2,72,1,malicious-0,8,28,4,0,True,False,244.0
+2,73,0,,4,30,2,0,True,False,224.0
+2,74,2,malicious-1 malicious-2,9,26,6,0,True,False,264.0
+2,75,2,malicious-1 malicious-3,7,27,5,0,True,False,264.0
+2,76,0,,10,30,2,0,True,False,224.0
+2,77,1,malicious-2,5,28,4,0,True,False,244.0
+2,78,2,malicious-0 malicious-3,7,28,4,0,True,False,264.0
+2,79,0,,8,28,4,0,True,False,224.0
+2,80,1,malicious-1,9,28,4,0,False,False,244.0
+2,81,2,malicious-0 malicious-3,10,26,6,0,True,False,264.0
+2,82,2,malicious-0 malicious-3,10,26,6,0,True,False,264.0
+2,83,1,malicious-2,7,29,3,0,False,False,244.0
+2,84,1,malicious-2,6,30,2,0,False,False,244.0
+2,85,0,,5,31,1,0,False,False,224.0
+2,86,0,,4,31,1,0,True,False,224.0
+2,87,0,,3,30,2,0,True,False,224.0
+2,88,1,malicious-1,6,28,4,0,True,False,244.0
+2,89,0,,8,29,3,0,True,False,224.0
+2,90,1,malicious-1,9,29,3,0,True,False,244.0
+2,91,0,,7,29,3,0,True,False,224.0
+2,92,0,,9,30,2,0,True,False,224.0
+2,93,1,malicious-2,6,29,3,0,True,False,244.0
+2,94,2,malicious-0 malicious-1,7,26,6,0,True,False,264.0
+2,95,1,malicious-0,7,28,4,0,True,False,244.0
+2,96,1,malicious-3,7,28,4,0,False,False,244.0
+2,97,0,,5,30,2,0,True,False,224.0
+2,98,0,,4,30,2,0,True,False,224.0
+2,99,0,,6,31,1,0,True,False,224.0
+3,0,1,malicious-0,10,44,4,0,True,False,356.0
+3,1,0,,7,46,2,0,True,False,336.0
+3,2,2,malicious-0 malicious-3,11,43,5,0,True,False,376.0
+3,3,1,malicious-0,12,42,6,0,True,False,356.0
+3,4,3,malicious-0 malicious-1 malicious-2,11,39,9,1,False,False,396.0
+3,5,3,malicious-0 malicious-1 malicious-3,11,41,7,0,False,False,396.0
+3,6,0,,9,45,3,0,True,False,336.0
+3,7,0,,8,44,4,0,True,False,336.0
+3,8,2,malicious-0 malicious-2,13,41,7,1,True,False,376.0
+3,9,3,malicious-0 malicious-1 malicious-3,14,40,8,1,True,False,396.0
+3,10,1,malicious-3,13,41,7,0,True,False,356.0
+3,11,2,malicious-0 malicious-2,9,40,8,2,True,False,376.0
+3,12,1,malicious-2,11,42,6,1,False,False,356.0
+3,13,0,,9,46,2,0,False,False,336.0
+3,14,1,malicious-0,6,43,5,0,True,False,356.0
+3,15,1,malicious-2,13,42,6,2,True,False,356.0
+3,16,0,,8,44,4,0,False,False,336.0
+3,17,2,malicious-0 malicious-2,7,41,7,0,True,False,376.0
+3,18,1,malicious-2,10,43,5,0,False,False,356.0
+3,19,1,malicious-1,10,44,4,0,True,False,356.0
+3,20,2,malicious-2 malicious-3,15,37,11,0,True,False,376.0
+3,21,2,malicious-1 malicious-3,9,42,6,0,False,False,376.0
+3,22,0,,7,45,3,0,True,False,336.0
+3,23,1,malicious-0,10,45,3,0,True,False,356.0
+3,24,2,malicious-1 malicious-3,8,42,6,0,True,False,376.0
+3,25,2,malicious-0 malicious-2,5,43,5,0,False,False,376.0
+3,26,0,,12,44,4,0,True,False,336.0
+3,27,1,malicious-0,9,43,5,0,True,False,356.0
+3,28,3,malicious-0 malicious-2 malicious-3,10,41,7,0,True,False,396.0
+3,29,1,malicious-1,8,45,3,0,False,False,356.0
+3,30,2,malicious-2 malicious-3,7,42,6,0,True,False,376.0
+3,31,0,,7,45,3,0,True,False,336.0
+3,32,2,malicious-2 malicious-3,9,42,6,0,True,False,376.0
+3,33,2,malicious-1 malicious-2,10,43,5,0,True,False,376.0
+3,34,0,,11,43,5,0,True,False,336.0
+3,35,1,malicious-0,13,40,8,0,True,False,356.0
+3,36,0,,8,47,1,0,False,False,336.0
+3,37,1,malicious-1,10,44,4,0,True,False,356.0
+3,38,2,malicious-0 malicious-2,8,44,4,0,True,False,376.0
+3,39,0,,10,44,4,0,True,False,336.0
+3,40,1,malicious-2,5,46,2,0,True,False,356.0
+3,41,1,malicious-1,9,43,5,0,True,False,356.0
+3,42,2,malicious-0 malicious-2,11,42,6,0,False,False,376.0
+3,43,1,malicious-3,8,44,4,0,True,False,356.0
+3,44,1,malicious-0,7,44,4,2,False,False,356.0
+3,45,1,malicious-3,7,44,4,0,True,False,356.0
+3,46,2,malicious-0 malicious-3,11,41,7,0,True,False,376.0
+3,47,1,malicious-1,14,42,6,0,True,False,356.0
+3,48,2,malicious-0 malicious-2,11,40,8,0,True,False,376.0
+3,49,2,malicious-2 malicious-3,13,42,6,0,True,False,376.0
+3,50,0,,6,45,3,0,True,False,336.0
+3,51,3,malicious-0 malicious-1 malicious-3,18,36,12,0,True,False,396.0
+3,52,2,malicious-0 malicious-1,9,42,6,0,True,False,376.0
+3,53,0,,9,47,1,0,True,False,336.0
+3,54,3,malicious-0 malicious-1 malicious-2,9,41,7,0,True,False,396.0
+3,55,2,malicious-2 malicious-3,11,42,6,1,True,False,376.0
+3,56,2,malicious-0 malicious-2,9,40,8,0,True,False,376.0
+3,57,2,malicious-0 malicious-3,7,42,6,1,True,False,376.0
+3,58,2,malicious-0 malicious-3,12,43,5,0,True,False,376.0
+3,59,2,malicious-0 malicious-1,12,41,7,0,True,False,376.0
+3,60,2,malicious-1 malicious-3,15,40,8,2,True,False,376.0
+3,61,0,,6,47,1,0,False,False,336.0
+3,62,1,malicious-0,9,45,3,0,True,False,356.0
+3,63,1,malicious-0,7,44,4,0,True,False,356.0
+3,64,2,malicious-2 malicious-3,9,44,4,0,False,False,376.0
+3,65,3,malicious-0 malicious-1 malicious-3,9,41,7,0,True,False,396.0
+3,66,1,malicious-1,6,46,2,0,False,False,356.0
+3,67,1,malicious-0,8,43,5,0,False,False,356.0
+3,68,0,,5,46,2,0,True,False,336.0
+3,69,1,malicious-1,12,43,5,0,True,False,356.0
+3,70,1,malicious-3,12,43,5,0,True,False,356.0
+3,71,2,malicious-1 malicious-3,14,40,8,0,True,False,376.0
+3,72,1,malicious-0,10,44,4,0,True,False,356.0
+3,73,0,,4,46,2,0,False,False,336.0
+3,74,3,malicious-0 malicious-1 malicious-2,14,38,10,1,True,False,396.0
+3,75,2,malicious-1 malicious-3,10,43,5,0,True,False,376.0
+3,76,1,malicious-3,14,44,4,0,True,False,356.0
+3,77,1,malicious-2,8,44,4,0,True,False,356.0
+3,78,2,malicious-0 malicious-3,11,41,7,0,True,False,376.0
+3,79,2,malicious-1 malicious-3,11,41,7,0,True,False,376.0
+3,80,2,malicious-1 malicious-3,11,43,5,0,False,False,376.0
+3,81,2,malicious-0 malicious-3,14,40,8,1,True,False,376.0
+3,82,3,malicious-0 malicious-2 malicious-3,12,41,7,0,True,False,396.0
+3,83,1,malicious-2,11,44,4,1,False,False,356.0
+3,84,1,malicious-2,10,45,3,0,True,False,356.0
+3,85,0,,11,45,3,0,False,False,336.0
+3,86,0,,5,47,1,0,True,False,336.0
+3,87,0,,4,46,2,0,True,False,336.0
+3,88,1,malicious-1,9,43,5,0,True,False,356.0
+3,89,0,,10,44,4,0,True,False,336.0
+3,90,1,malicious-1,12,43,5,1,True,False,356.0
+3,91,0,,10,44,4,0,True,False,336.0
+3,92,1,malicious-2,11,45,3,0,True,False,356.0
+3,93,2,malicious-1 malicious-2,13,43,5,0,True,False,376.0
+3,94,4,malicious-0 malicious-1 malicious-2 malicious-3,14,38,10,3,True,False,416.0
+3,95,2,malicious-0 malicious-2,11,41,7,0,True,False,376.0
+3,96,1,malicious-3,9,43,5,0,False,False,356.0
+3,97,1,malicious-2,9,44,4,0,True,False,356.0
+3,98,0,,5,45,3,0,True,False,336.0
+3,99,0,,7,46,2,0,True,False,336.0
+5,0,3,malicious-0 malicious-1 malicious-2,18,72,8,2,True,False,620.0
+5,1,0,,13,76,4,0,True,False,560.0
+5,2,2,malicious-0 malicious-3,12,74,6,0,True,False,600.0
+5,3,2,malicious-0 malicious-1,21,71,9,1,True,False,600.0
+5,4,3,malicious-0 malicious-1 malicious-2,17,68,12,7,False,False,620.0
+5,5,3,malicious-0 malicious-1 malicious-3,20,67,13,6,True,False,620.0
+5,6,2,malicious-2 malicious-3,16,71,9,0,True,False,600.0
+5,7,2,malicious-1 malicious-3,14,73,7,0,True,False,600.0
+5,8,2,malicious-0 malicious-2,19,70,10,4,True,False,600.0
+5,9,3,malicious-0 malicious-1 malicious-3,25,67,13,9,True,False,620.0
+5,10,2,malicious-2 malicious-3,21,68,12,1,True,False,600.0
+5,11,3,malicious-0 malicious-2 malicious-3,17,67,13,7,True,False,620.0
+5,12,1,malicious-2,20,71,9,5,False,False,580.0
+5,13,1,malicious-2,18,73,7,0,True,False,580.0
+5,14,1,malicious-0,13,73,7,2,True,False,580.0
+5,15,1,malicious-2,19,72,8,5,True,False,580.0
+5,16,0,,17,73,7,0,False,False,560.0
+5,17,4,malicious-0 malicious-1 malicious-2 malicious-3,16,67,13,2,True,False,640.0
+5,18,4,malicious-0 malicious-1 malicious-2 malicious-3,19,69,11,3,True,False,640.0
+5,19,1,malicious-1,20,72,8,5,True,False,580.0
+5,20,3,malicious-1 malicious-2 malicious-3,25,65,15,4,True,False,620.0
+5,21,3,malicious-1 malicious-2 malicious-3,15,71,9,2,True,False,620.0
+5,22,3,malicious-0 malicious-2 malicious-3,19,72,8,0,False,False,620.0
+5,23,1,malicious-0,14,76,4,0,False,False,580.0
+5,24,2,malicious-1 malicious-3,16,71,9,3,True,False,600.0
+5,25,2,malicious-0 malicious-2,9,73,7,1,False,False,600.0
+5,26,1,malicious-3,20,73,7,0,True,False,580.0
+5,27,3,malicious-0 malicious-1 malicious-3,17,70,10,0,True,False,620.0
+5,28,3,malicious-0 malicious-2 malicious-3,14,71,9,2,True,False,620.0
+5,29,1,malicious-1,12,75,5,0,True,False,580.0
+5,30,3,malicious-1 malicious-2 malicious-3,14,72,8,3,True,False,620.0
+5,31,0,,12,76,4,0,True,False,560.0
+5,32,4,malicious-0 malicious-1 malicious-2 malicious-3,19,69,11,1,True,False,640.0
+5,33,3,malicious-1 malicious-2 malicious-3,21,71,9,6,True,False,620.0
+5,34,2,malicious-1 malicious-2,15,73,7,0,True,False,600.0
+5,35,3,malicious-0 malicious-2 malicious-3,20,67,13,1,True,False,620.0
+5,36,1,malicious-0,16,74,6,0,True,False,580.0
+5,37,1,malicious-1,19,73,7,1,True,False,580.0
+5,38,2,malicious-0 malicious-2,19,68,12,5,True,False,600.0
+5,39,0,,16,74,6,0,True,False,560.0
+5,40,2,malicious-2 malicious-3,14,73,7,2,True,False,600.0
+5,41,2,malicious-1 malicious-3,15,71,9,2,True,False,600.0
+5,42,3,malicious-0 malicious-1 malicious-2,18,70,10,2,False,False,620.0
+5,43,1,malicious-3,13,74,6,3,True,False,580.0
+5,44,3,malicious-0 malicious-1 malicious-2,16,69,11,5,True,False,620.0
+5,45,1,malicious-3,12,74,6,1,True,False,580.0
+5,46,2,malicious-0 malicious-3,16,70,10,0,True,False,600.0
+5,47,2,malicious-0 malicious-1,20,72,8,1,True,False,600.0
+5,48,4,malicious-0 malicious-1 malicious-2 malicious-3,13,70,10,0,True,False,640.0
+5,49,2,malicious-2 malicious-3,17,72,8,2,True,False,600.0
+5,50,2,malicious-1 malicious-3,18,74,6,0,True,False,600.0
+5,51,3,malicious-0 malicious-1 malicious-3,25,62,18,5,True,False,620.0
+5,52,2,malicious-0 malicious-1,17,71,9,6,False,False,600.0
+5,53,0,,13,78,2,0,True,False,560.0
+5,54,4,malicious-0 malicious-1 malicious-2 malicious-3,19,66,14,4,True,False,640.0
+5,55,2,malicious-2 malicious-3,14,72,8,3,False,False,600.0
+5,56,2,malicious-0 malicious-2,14,70,10,3,True,False,600.0
+5,57,3,malicious-0 malicious-1 malicious-3,18,67,13,4,True,False,620.0
+5,58,2,malicious-0 malicious-3,17,75,5,3,True,False,600.0
+5,59,2,malicious-0 malicious-1,21,71,9,3,True,False,600.0
+5,60,3,malicious-1 malicious-2 malicious-3,23,69,11,8,True,False,620.0
+5,61,0,,8,78,2,0,True,False,560.0
+5,62,1,malicious-0,16,73,7,2,True,False,580.0
+5,63,3,malicious-0 malicious-2 malicious-3,12,72,8,0,True,False,620.0
+5,64,2,malicious-2 malicious-3,13,74,6,1,True,False,600.0
+5,65,3,malicious-0 malicious-1 malicious-3,13,73,7,3,True,False,620.0
+5,66,2,malicious-0 malicious-1,12,73,7,2,False,False,600.0
+5,67,1,malicious-0,13,73,7,1,True,False,580.0
+5,68,2,malicious-2 malicious-3,15,74,6,0,True,False,600.0
+5,69,2,malicious-1 malicious-2,19,71,9,3,True,False,600.0
+5,70,2,malicious-0 malicious-3,18,71,9,1,True,False,600.0
+5,71,3,malicious-0 malicious-1 malicious-3,22,66,14,2,True,False,620.0
+5,72,2,malicious-0 malicious-1,13,74,6,1,True,False,600.0
+5,73,1,malicious-3,11,75,5,0,False,False,580.0
+5,74,3,malicious-0 malicious-1 malicious-2,23,67,13,7,True,False,620.0
+5,75,2,malicious-1 malicious-3,17,72,8,4,True,False,600.0
+5,76,1,malicious-3,17,73,7,0,True,False,580.0
+5,77,3,malicious-1 malicious-2 malicious-3,18,69,11,2,True,False,620.0
+5,78,2,malicious-0 malicious-3,15,72,8,2,True,False,600.0
+5,79,3,malicious-1 malicious-2 malicious-3,16,72,8,0,True,False,620.0
+5,80,2,malicious-1 malicious-3,14,73,7,0,False,False,600.0
+5,81,2,malicious-0 malicious-3,23,70,10,6,True,False,600.0
+5,82,4,malicious-0 malicious-1 malicious-2 malicious-3,20,69,11,4,True,False,640.0
+5,83,3,malicious-0 malicious-2 malicious-3,19,70,10,2,True,False,620.0
+5,84,2,malicious-1 malicious-2,16,73,7,2,True,False,600.0
+5,85,2,malicious-0 malicious-1,19,72,8,0,True,False,600.0
+5,86,1,malicious-2,12,77,3,0,True,False,580.0
+5,87,0,,9,77,3,0,True,False,560.0
+5,88,2,malicious-1 malicious-2,13,72,8,1,True,False,600.0
+5,89,1,malicious-2,17,73,7,0,True,False,580.0
+5,90,2,malicious-1 malicious-2,20,71,9,3,True,False,600.0
+5,91,0,,18,73,7,0,True,False,560.0
+5,92,1,malicious-2,18,77,3,1,True,False,580.0
+5,93,2,malicious-1 malicious-2,21,70,10,2,True,False,600.0
+5,94,4,malicious-0 malicious-1 malicious-2 malicious-3,18,68,12,6,True,False,640.0
+5,95,2,malicious-0 malicious-2,16,71,9,3,True,False,600.0
+5,96,1,malicious-3,11,74,6,1,True,False,580.0
+5,97,2,malicious-1 malicious-2,13,74,6,2,True,False,600.0
+5,98,2,malicious-1 malicious-2,14,72,8,0,True,False,600.0
+5,99,2,malicious-1 malicious-3,20,70,10,0,True,False,600.0
+8,0,3,malicious-0 malicious-1 malicious-2,26,117,11,5,True,False,956.0
+8,1,0,,23,121,7,0,True,False,896.0
+8,2,2,malicious-0 malicious-3,19,119,9,4,True,False,936.0
+8,3,2,malicious-0 malicious-1,30,116,12,6,True,False,936.0
+8,4,4,malicious-0 malicious-1 malicious-2 malicious-3,28,111,17,16,True,False,976.0
+8,5,4,malicious-0 malicious-1 malicious-2 malicious-3,29,111,17,11,True,False,976.0
+8,6,2,malicious-2 malicious-3,25,116,12,6,True,False,936.0
+8,7,3,malicious-0 malicious-1 malicious-3,25,115,13,4,True,False,956.0
+8,8,2,malicious-0 malicious-2,28,115,13,9,True,False,936.0
+8,9,3,malicious-0 malicious-1 malicious-3,37,110,18,18,True,False,956.0
+8,10,3,malicious-0 malicious-2 malicious-3,33,109,19,8,True,False,956.0
+8,11,3,malicious-0 malicious-2 malicious-3,26,115,13,12,True,False,956.0
+8,12,3,malicious-0 malicious-1 malicious-2,32,112,16,8,True,False,956.0
+8,13,2,malicious-1 malicious-2,30,115,13,1,True,False,936.0
+8,14,3,malicious-0 malicious-1 malicious-3,25,116,12,4,True,False,956.0
+8,15,1,malicious-2,27,116,12,7,True,False,916.0
+8,16,4,malicious-0 malicious-1 malicious-2 malicious-3,32,113,15,1,True,False,976.0
+8,17,4,malicious-0 malicious-1 malicious-2 malicious-3,26,110,18,7,True,False,976.0
+8,18,4,malicious-0 malicious-1 malicious-2 malicious-3,36,106,22,18,True,False,976.0
+8,19,2,malicious-1 malicious-3,35,113,15,9,True,False,936.0
+8,20,3,malicious-1 malicious-2 malicious-3,31,110,18,8,True,False,956.0
+8,21,3,malicious-1 malicious-2 malicious-3,22,117,11,7,True,False,956.0
+8,22,3,malicious-0 malicious-2 malicious-3,32,114,14,13,False,False,956.0
+8,23,1,malicious-0,23,122,6,3,False,False,916.0
+8,24,2,malicious-1 malicious-3,25,114,14,7,True,False,936.0
+8,25,3,malicious-0 malicious-1 malicious-2,19,117,11,6,True,False,956.0
+8,26,2,malicious-2 malicious-3,34,116,12,4,True,False,936.0
+8,27,4,malicious-0 malicious-1 malicious-2 malicious-3,24,114,14,5,True,False,976.0
+8,28,4,malicious-0 malicious-1 malicious-2 malicious-3,27,113,15,14,True,False,976.0
+8,29,2,malicious-1 malicious-2,19,121,7,3,True,False,936.0
+8,30,3,malicious-1 malicious-2 malicious-3,18,119,9,7,True,False,956.0
+8,31,1,malicious-2,20,120,8,0,True,False,916.0
+8,32,4,malicious-0 malicious-1 malicious-2 malicious-3,30,110,18,10,True,False,976.0
+8,33,3,malicious-1 malicious-2 malicious-3,29,115,13,12,True,False,956.0
+8,34,2,malicious-1 malicious-2,22,117,11,2,True,False,936.0
+8,35,4,malicious-0 malicious-1 malicious-2 malicious-3,28,110,18,6,True,False,976.0
+8,36,2,malicious-0 malicious-3,26,115,13,5,True,False,936.0
+8,37,1,malicious-1,28,118,10,4,True,False,916.0
+8,38,3,malicious-0 malicious-2 malicious-3,29,111,17,9,True,False,956.0
+8,39,3,malicious-1 malicious-2 malicious-3,31,116,12,1,True,False,956.0
+8,40,3,malicious-1 malicious-2 malicious-3,23,115,13,4,True,False,956.0
+8,41,3,malicious-1 malicious-2 malicious-3,21,116,12,5,True,False,956.0
+8,42,3,malicious-0 malicious-1 malicious-2,28,112,16,11,True,False,956.0
+8,43,2,malicious-0 malicious-3,26,113,15,8,True,False,936.0
+8,44,4,malicious-0 malicious-1 malicious-2 malicious-3,24,113,15,10,True,False,976.0
+8,45,1,malicious-3,15,122,6,2,True,False,916.0
+8,46,2,malicious-0 malicious-3,26,116,12,8,True,False,936.0
+8,47,3,malicious-0 malicious-1 malicious-2,34,113,15,8,True,False,956.0
+8,48,4,malicious-0 malicious-1 malicious-2 malicious-3,21,117,11,8,True,False,976.0
+8,49,3,malicious-0 malicious-2 malicious-3,29,113,15,10,True,False,956.0
+8,50,3,malicious-1 malicious-2 malicious-3,27,116,12,5,True,False,956.0
+8,51,3,malicious-0 malicious-1 malicious-3,34,107,21,13,True,False,956.0
+8,52,3,malicious-0 malicious-1 malicious-2,29,111,17,13,True,False,956.0
+8,53,1,malicious-3,22,121,7,0,True,False,916.0
+8,54,4,malicious-0 malicious-1 malicious-2 malicious-3,26,109,19,10,True,False,976.0
+8,55,3,malicious-0 malicious-2 malicious-3,20,115,13,7,True,False,956.0
+8,56,3,malicious-0 malicious-2 malicious-3,29,112,16,12,True,False,956.0
+8,57,3,malicious-0 malicious-1 malicious-3,25,113,15,10,True,False,956.0
+8,58,2,malicious-0 malicious-3,27,121,7,11,True,False,936.0
+8,59,2,malicious-0 malicious-1,31,114,14,8,True,False,936.0
+8,60,3,malicious-1 malicious-2 malicious-3,31,113,15,12,True,False,956.0
+8,61,2,malicious-2 malicious-3,14,123,5,0,True,False,936.0
+8,62,3,malicious-0 malicious-1 malicious-2,29,113,15,4,True,False,956.0
+8,63,3,malicious-0 malicious-2 malicious-3,21,114,14,6,True,False,956.0
+8,64,2,malicious-2 malicious-3,28,113,15,11,True,False,936.0
+8,65,4,malicious-0 malicious-1 malicious-2 malicious-3,32,111,17,19,True,False,976.0
+8,66,3,malicious-0 malicious-1 malicious-2,21,113,15,7,False,False,956.0
+8,67,2,malicious-0 malicious-2,24,116,12,7,True,False,936.0
+8,68,3,malicious-0 malicious-2 malicious-3,29,115,13,5,True,False,956.0
+8,69,3,malicious-1 malicious-2 malicious-3,27,113,15,5,True,False,956.0
+8,70,4,malicious-0 malicious-1 malicious-2 malicious-3,25,114,14,1,True,False,976.0
+8,71,4,malicious-0 malicious-1 malicious-2 malicious-3,37,108,20,10,True,False,976.0
+8,72,2,malicious-0 malicious-1,23,120,8,4,True,False,936.0
+8,73,3,malicious-0 malicious-2 malicious-3,21,116,12,2,True,False,956.0
+8,74,3,malicious-0 malicious-1 malicious-2,34,110,18,15,True,False,956.0
+8,75,3,malicious-1 malicious-2 malicious-3,30,113,15,10,True,False,956.0
+8,76,2,malicious-0 malicious-3,21,118,10,2,True,False,936.0
+8,77,3,malicious-1 malicious-2 malicious-3,26,112,16,8,True,False,956.0
+8,78,4,malicious-0 malicious-1 malicious-2 malicious-3,29,113,15,5,True,False,976.0
+8,79,3,malicious-1 malicious-2 malicious-3,28,114,14,8,True,False,956.0
+8,80,2,malicious-1 malicious-3,24,119,9,3,True,False,936.0
+8,81,2,malicious-0 malicious-3,35,112,16,14,True,False,936.0
+8,82,4,malicious-0 malicious-1 malicious-2 malicious-3,33,112,16,17,True,False,976.0
+8,83,3,malicious-0 malicious-2 malicious-3,29,114,14,9,True,False,956.0
+8,84,2,malicious-1 malicious-2,25,117,11,7,True,False,936.0
+8,85,3,malicious-0 malicious-1 malicious-2,33,111,17,8,True,False,956.0
+8,86,1,malicious-2,19,119,9,3,True,False,916.0
+8,87,3,malicious-0 malicious-2 malicious-3,18,119,9,0,True,False,956.0
+8,88,3,malicious-0 malicious-1 malicious-2,25,113,15,7,True,False,956.0
+8,89,2,malicious-2 malicious-3,28,114,14,5,True,False,936.0
+8,90,3,malicious-0 malicious-1 malicious-2,30,115,13,7,True,False,956.0
+8,91,1,malicious-0,28,116,12,0,True,False,916.0
+8,92,2,malicious-2 malicious-3,27,119,9,2,True,False,936.0
+8,93,4,malicious-0 malicious-1 malicious-2 malicious-3,31,112,16,9,True,False,976.0
+8,94,4,malicious-0 malicious-1 malicious-2 malicious-3,26,111,17,14,True,False,976.0
+8,95,3,malicious-0 malicious-2 malicious-3,23,116,12,6,True,False,956.0
+8,96,3,malicious-0 malicious-2 malicious-3,20,117,11,3,True,False,956.0
+8,97,2,malicious-1 malicious-2,24,118,10,8,True,False,936.0
+8,98,3,malicious-1 malicious-2 malicious-3,25,114,14,8,True,False,956.0
+8,99,4,malicious-0 malicious-1 malicious-2 malicious-3,29,113,15,4,True,False,976.0
+10,0,3,malicious-0 malicious-1 malicious-2,31,148,12,7,True,False,1180.0
+10,1,1,malicious-0,37,148,12,0,True,False,1140.0
+10,2,3,malicious-0 malicious-2 malicious-3,23,148,12,5,True,False,1180.0
+10,3,2,malicious-0 malicious-1,35,146,14,9,True,False,1160.0
+10,4,4,malicious-0 malicious-1 malicious-2 malicious-3,32,141,19,20,True,False,1200.0
+10,5,4,malicious-0 malicious-1 malicious-2 malicious-3,30,142,18,12,True,False,1200.0
+10,6,2,malicious-2 malicious-3,31,146,14,8,True,False,1160.0
+10,7,3,malicious-0 malicious-1 malicious-3,28,144,16,7,True,False,1180.0
+10,8,4,malicious-0 malicious-1 malicious-2 malicious-3,36,140,20,12,True,False,1200.0
+10,9,3,malicious-0 malicious-1 malicious-3,42,140,20,20,True,False,1180.0
+10,10,3,malicious-0 malicious-2 malicious-3,39,136,24,12,True,False,1180.0
+10,11,3,malicious-0 malicious-2 malicious-3,34,143,17,19,True,False,1180.0
+10,12,3,malicious-0 malicious-1 malicious-2,37,142,18,13,True,False,1180.0
+10,13,3,malicious-1 malicious-2 malicious-3,34,144,16,4,True,False,1180.0
+10,14,3,malicious-0 malicious-1 malicious-3,31,144,16,7,True,False,1180.0
+10,15,2,malicious-2 malicious-3,35,145,15,10,True,False,1160.0
+10,16,4,malicious-0 malicious-1 malicious-2 malicious-3,41,141,19,7,True,False,1200.0
+10,17,4,malicious-0 malicious-1 malicious-2 malicious-3,38,139,21,19,True,False,1200.0
+10,18,4,malicious-0 malicious-1 malicious-2 malicious-3,42,135,25,24,True,False,1200.0
+10,19,3,malicious-0 malicious-1 malicious-3,46,136,24,17,True,False,1180.0
+10,20,3,malicious-1 malicious-2 malicious-3,37,141,19,11,True,False,1180.0
+10,21,3,malicious-1 malicious-2 malicious-3,27,147,13,11,True,False,1180.0
+10,22,3,malicious-0 malicious-2 malicious-3,36,145,15,17,False,False,1180.0
+10,23,2,malicious-0 malicious-1,31,152,8,5,False,False,1160.0
+10,24,3,malicious-0 malicious-1 malicious-3,31,143,17,8,True,False,1180.0
+10,25,3,malicious-0 malicious-1 malicious-2,24,148,12,11,True,False,1180.0
+10,26,2,malicious-2 malicious-3,46,142,18,9,True,False,1160.0
+10,27,4,malicious-0 malicious-1 malicious-2 malicious-3,32,140,20,12,True,False,1200.0
+10,28,4,malicious-0 malicious-1 malicious-2 malicious-3,36,142,18,23,True,False,1200.0
+10,29,2,malicious-1 malicious-2,28,148,12,8,True,False,1160.0
+10,30,3,malicious-1 malicious-2 malicious-3,26,146,14,13,True,False,1180.0
+10,31,2,malicious-0 malicious-2,26,148,12,0,True,False,1160.0
+10,32,4,malicious-0 malicious-1 malicious-2 malicious-3,36,137,23,16,True,False,1200.0
+10,33,3,malicious-1 malicious-2 malicious-3,34,144,16,16,True,False,1180.0
+10,34,3,malicious-0 malicious-1 malicious-2,30,144,16,8,True,False,1180.0
+10,35,4,malicious-0 malicious-1 malicious-2 malicious-3,37,138,22,13,True,False,1200.0
+10,36,2,malicious-0 malicious-3,31,145,15,9,False,False,1160.0
+10,37,2,malicious-1 malicious-3,33,148,12,5,True,False,1160.0
+10,38,3,malicious-0 malicious-2 malicious-3,32,141,19,11,True,False,1180.0
+10,39,3,malicious-1 malicious-2 malicious-3,37,146,14,5,True,False,1180.0
+10,40,3,malicious-1 malicious-2 malicious-3,29,143,17,8,True,False,1180.0
+10,41,4,malicious-0 malicious-1 malicious-2 malicious-3,32,143,17,11,True,False,1200.0
+10,42,3,malicious-0 malicious-1 malicious-2,35,140,20,18,True,False,1180.0
+10,43,2,malicious-0 malicious-3,34,143,17,11,True,False,1160.0
+10,44,4,malicious-0 malicious-1 malicious-2 malicious-3,29,141,19,15,True,False,1200.0
+10,45,3,malicious-0 malicious-1 malicious-3,19,152,8,3,True,False,1180.0
+10,46,3,malicious-0 malicious-1 malicious-3,32,143,17,11,True,False,1180.0
+10,47,3,malicious-0 malicious-1 malicious-2,42,141,19,16,True,False,1180.0
+10,48,4,malicious-0 malicious-1 malicious-2 malicious-3,32,144,16,19,True,False,1200.0
+10,49,4,malicious-0 malicious-1 malicious-2 malicious-3,35,140,20,13,True,False,1200.0
+10,50,3,malicious-1 malicious-2 malicious-3,34,145,15,8,True,False,1180.0
+10,51,3,malicious-0 malicious-1 malicious-3,44,135,25,19,True,False,1180.0
+10,52,3,malicious-0 malicious-1 malicious-2,35,141,19,18,True,False,1180.0
+10,53,1,malicious-3,29,150,10,3,True,False,1140.0
+10,54,4,malicious-0 malicious-1 malicious-2 malicious-3,34,138,22,18,True,False,1200.0
+10,55,3,malicious-0 malicious-2 malicious-3,26,143,17,11,True,False,1180.0
+10,56,3,malicious-0 malicious-2 malicious-3,38,138,22,19,True,False,1180.0
+10,57,3,malicious-0 malicious-1 malicious-3,32,143,17,14,True,False,1180.0
+10,58,2,malicious-0 malicious-3,34,150,10,15,True,False,1160.0
+10,59,2,malicious-0 malicious-1,37,144,16,13,True,False,1160.0
+10,60,3,malicious-1 malicious-2 malicious-3,40,142,18,17,True,False,1180.0
+10,61,2,malicious-2 malicious-3,16,154,6,2,False,False,1160.0
+10,62,3,malicious-0 malicious-1 malicious-2,40,141,19,12,True,False,1180.0
+10,63,3,malicious-0 malicious-2 malicious-3,29,142,18,11,True,False,1180.0
+10,64,4,malicious-0 malicious-1 malicious-2 malicious-3,36,137,23,13,True,False,1200.0
+10,65,4,malicious-0 malicious-1 malicious-2 malicious-3,35,141,19,22,True,False,1200.0
+10,66,3,malicious-0 malicious-1 malicious-2,25,143,17,10,False,False,1180.0
+10,67,2,malicious-0 malicious-2,31,146,14,11,True,False,1160.0
+10,68,3,malicious-0 malicious-2 malicious-3,39,143,17,14,True,False,1180.0
+10,69,3,malicious-1 malicious-2 malicious-3,34,143,17,11,True,False,1180.0
+10,70,4,malicious-0 malicious-1 malicious-2 malicious-3,32,142,18,8,True,False,1200.0
+10,71,4,malicious-0 malicious-1 malicious-2 malicious-3,44,136,24,17,True,False,1200.0
+10,72,2,malicious-0 malicious-1,29,148,12,6,True,False,1160.0
+10,73,3,malicious-0 malicious-2 malicious-3,26,146,14,5,True,False,1180.0
+10,74,3,malicious-0 malicious-1 malicious-2,40,138,22,20,True,False,1180.0
+10,75,3,malicious-1 malicious-2 malicious-3,40,139,21,17,True,False,1180.0
+10,76,3,malicious-0 malicious-1 malicious-3,28,148,12,4,True,False,1180.0
+10,77,3,malicious-1 malicious-2 malicious-3,35,139,21,12,True,False,1180.0
+10,78,4,malicious-0 malicious-1 malicious-2 malicious-3,31,143,17,7,True,False,1200.0
+10,79,3,malicious-1 malicious-2 malicious-3,33,143,17,12,True,False,1180.0
+10,80,2,malicious-1 malicious-3,32,147,13,7,True,False,1160.0
+10,81,4,malicious-0 malicious-1 malicious-2 malicious-3,41,141,19,16,True,False,1200.0
+10,82,4,malicious-0 malicious-1 malicious-2 malicious-3,41,138,22,25,True,False,1200.0
+10,83,4,malicious-0 malicious-1 malicious-2 malicious-3,39,139,21,17,True,False,1200.0
+10,84,2,malicious-1 malicious-2,34,143,17,12,True,False,1160.0
+10,85,3,malicious-0 malicious-1 malicious-2,40,141,19,14,True,False,1180.0
+10,86,1,malicious-2,29,148,12,7,True,False,1140.0
+10,87,3,malicious-0 malicious-2 malicious-3,27,146,14,7,True,False,1180.0
+10,88,3,malicious-0 malicious-1 malicious-2,31,142,18,11,True,False,1180.0
+10,89,2,malicious-2 malicious-3,38,143,17,10,True,False,1160.0
+10,90,3,malicious-0 malicious-1 malicious-2,39,143,17,13,True,False,1180.0
+10,91,1,malicious-0,35,145,15,2,True,False,1140.0
+10,92,2,malicious-2 malicious-3,33,148,12,4,True,False,1160.0
+10,93,4,malicious-0 malicious-1 malicious-2 malicious-3,37,141,19,15,True,False,1200.0
+10,94,4,malicious-0 malicious-1 malicious-2 malicious-3,36,136,24,24,True,False,1200.0
+10,95,3,malicious-0 malicious-2 malicious-3,27,146,14,10,True,False,1180.0
+10,96,3,malicious-0 malicious-2 malicious-3,31,143,17,13,True,False,1180.0
+10,97,2,malicious-1 malicious-2,28,149,11,9,True,False,1160.0
+10,98,4,malicious-0 malicious-1 malicious-2 malicious-3,31,143,17,13,True,False,1200.0
+10,99,4,malicious-0 malicious-1 malicious-2 malicious-3,37,142,18,10,True,False,1200.0
+15,0,3,malicious-0 malicious-1 malicious-2,46,222,18,17,True,False,1740.0
+15,1,2,malicious-0 malicious-1,55,219,21,4,True,False,1720.0
+15,2,3,malicious-0 malicious-2 malicious-3,41,222,18,18,True,False,1740.0
+15,3,2,malicious-0 malicious-1,48,220,20,15,True,False,1720.0
+15,4,4,malicious-0 malicious-1 malicious-2 malicious-3,47,213,27,35,True,False,1760.0
+15,5,4,malicious-0 malicious-1 malicious-2 malicious-3,47,214,26,29,True,False,1760.0
+15,6,3,malicious-0 malicious-2 malicious-3,50,215,25,17,True,False,1740.0
+15,7,3,malicious-0 malicious-1 malicious-3,43,215,25,19,True,False,1740.0
+15,8,4,malicious-0 malicious-1 malicious-2 malicious-3,60,208,32,31,True,False,1760.0
+15,9,4,malicious-0 malicious-1 malicious-2 malicious-3,57,210,30,31,True,False,1760.0
+15,10,4,malicious-0 malicious-1 malicious-2 malicious-3,60,207,33,30,True,False,1760.0
+15,11,4,malicious-0 malicious-1 malicious-2 malicious-3,51,218,22,33,True,False,1760.0
+15,12,4,malicious-0 malicious-1 malicious-2 malicious-3,50,211,29,23,True,False,1760.0
+15,13,3,malicious-1 malicious-2 malicious-3,48,214,26,14,True,False,1740.0
+15,14,4,malicious-0 malicious-1 malicious-2 malicious-3,39,218,22,14,True,False,1760.0
+15,15,3,malicious-0 malicious-2 malicious-3,49,217,23,16,True,False,1740.0
+15,16,4,malicious-0 malicious-1 malicious-2 malicious-3,58,212,28,24,True,False,1760.0
+15,17,4,malicious-0 malicious-1 malicious-2 malicious-3,60,209,31,41,True,False,1760.0
+15,18,4,malicious-0 malicious-1 malicious-2 malicious-3,62,205,35,44,True,False,1760.0
+15,19,3,malicious-0 malicious-1 malicious-3,63,206,34,30,True,False,1740.0
+15,20,3,malicious-1 malicious-2 malicious-3,53,213,27,23,True,False,1740.0
+15,21,4,malicious-0 malicious-1 malicious-2 malicious-3,44,217,23,26,True,False,1760.0
+15,22,3,malicious-0 malicious-2 malicious-3,55,217,23,29,True,False,1740.0
+15,23,2,malicious-0 malicious-1,45,227,13,12,True,False,1720.0
+15,24,4,malicious-0 malicious-1 malicious-2 malicious-3,46,216,24,21,True,False,1760.0
+15,25,4,malicious-0 malicious-1 malicious-2 malicious-3,41,219,21,26,True,False,1760.0
+15,26,3,malicious-0 malicious-2 malicious-3,62,212,28,16,True,False,1740.0
+15,27,4,malicious-0 malicious-1 malicious-2 malicious-3,48,210,30,28,True,False,1760.0
+15,28,4,malicious-0 malicious-1 malicious-2 malicious-3,55,216,24,42,True,False,1760.0
+15,29,3,malicious-0 malicious-1 malicious-2,43,221,19,16,True,False,1740.0
+15,30,4,malicious-0 malicious-1 malicious-2 malicious-3,42,219,21,26,True,False,1760.0
+15,31,4,malicious-0 malicious-1 malicious-2 malicious-3,42,219,21,9,True,False,1760.0
+15,32,4,malicious-0 malicious-1 malicious-2 malicious-3,52,212,28,32,True,False,1760.0
+15,33,3,malicious-1 malicious-2 malicious-3,54,215,25,27,True,False,1740.0
+15,34,3,malicious-0 malicious-1 malicious-2,45,216,24,22,True,False,1740.0
+15,35,4,malicious-0 malicious-1 malicious-2 malicious-3,57,206,34,33,True,False,1760.0
+15,36,3,malicious-0 malicious-2 malicious-3,45,220,20,17,True,False,1740.0
+15,37,3,malicious-0 malicious-1 malicious-3,47,222,18,13,True,False,1740.0
+15,38,3,malicious-0 malicious-2 malicious-3,42,214,26,19,True,False,1740.0
+15,39,4,malicious-0 malicious-1 malicious-2 malicious-3,57,215,25,21,True,False,1760.0
+15,40,4,malicious-0 malicious-1 malicious-2 malicious-3,44,215,25,22,True,False,1760.0
+15,41,4,malicious-0 malicious-1 malicious-2 malicious-3,48,217,23,27,True,False,1760.0
+15,42,3,malicious-0 malicious-1 malicious-2,52,211,29,34,True,False,1740.0
+15,43,3,malicious-0 malicious-2 malicious-3,45,217,23,20,True,False,1740.0
+15,44,4,malicious-0 malicious-1 malicious-2 malicious-3,48,211,29,34,True,False,1760.0
+15,45,3,malicious-0 malicious-1 malicious-3,28,229,11,10,True,False,1740.0
+15,46,4,malicious-0 malicious-1 malicious-2 malicious-3,49,213,27,23,True,False,1760.0
+15,47,3,malicious-0 malicious-1 malicious-2,61,210,30,29,True,False,1740.0
+15,48,4,malicious-0 malicious-1 malicious-2 malicious-3,49,213,27,36,True,False,1760.0
+15,49,4,malicious-0 malicious-1 malicious-2 malicious-3,55,213,27,33,True,False,1760.0
+15,50,3,malicious-1 malicious-2 malicious-3,45,222,18,15,True,False,1740.0
+15,51,4,malicious-0 malicious-1 malicious-2 malicious-3,59,206,34,29,True,False,1760.0
+15,52,4,malicious-0 malicious-1 malicious-2 malicious-3,58,207,33,37,True,False,1760.0
+15,53,2,malicious-0 malicious-3,44,228,12,7,True,False,1720.0
+15,54,4,malicious-0 malicious-1 malicious-2 malicious-3,55,208,32,39,True,False,1760.0
+15,55,3,malicious-0 malicious-2 malicious-3,39,216,24,22,True,False,1740.0
+15,56,4,malicious-0 malicious-1 malicious-2 malicious-3,59,205,35,39,True,False,1760.0
+15,57,3,malicious-0 malicious-1 malicious-3,55,215,25,31,True,False,1740.0
+15,58,3,malicious-0 malicious-1 malicious-3,53,220,20,22,True,False,1740.0
+15,59,2,malicious-0 malicious-1,49,221,19,17,True,False,1720.0
+15,60,4,malicious-0 malicious-1 malicious-2 malicious-3,54,215,25,28,True,False,1760.0
+15,61,2,malicious-2 malicious-3,31,227,13,8,True,False,1720.0
+15,62,3,malicious-0 malicious-1 malicious-2,55,214,26,24,True,False,1740.0
+15,63,4,malicious-0 malicious-1 malicious-2 malicious-3,47,208,32,25,True,False,1760.0
+15,64,4,malicious-0 malicious-1 malicious-2 malicious-3,45,213,27,22,True,False,1760.0
+15,65,4,malicious-0 malicious-1 malicious-2 malicious-3,50,211,29,37,True,False,1760.0
+15,66,3,malicious-0 malicious-1 malicious-2,32,219,21,16,True,False,1740.0
+15,67,3,malicious-0 malicious-2 malicious-3,44,221,19,18,True,False,1740.0
+15,68,3,malicious-0 malicious-2 malicious-3,55,215,25,27,True,False,1740.0
+15,69,4,malicious-0 malicious-1 malicious-2 malicious-3,50,215,25,24,True,False,1760.0
+15,70,4,malicious-0 malicious-1 malicious-2 malicious-3,46,217,23,22,True,False,1760.0
+15,71,4,malicious-0 malicious-1 malicious-2 malicious-3,63,208,32,36,True,False,1760.0
+15,72,3,malicious-0 malicious-1 malicious-2,48,222,18,16,True,False,1740.0
+15,73,3,malicious-0 malicious-2 malicious-3,38,220,20,16,True,False,1740.0
+15,74,3,malicious-0 malicious-1 malicious-2,52,212,28,31,True,False,1740.0
+15,75,3,malicious-1 malicious-2 malicious-3,52,215,25,29,True,False,1740.0
+15,76,3,malicious-0 malicious-1 malicious-3,53,217,23,21,True,False,1740.0
+15,77,3,malicious-1 malicious-2 malicious-3,63,208,32,31,True,False,1740.0
+15,78,4,malicious-0 malicious-1 malicious-2 malicious-3,51,215,25,27,True,False,1760.0
+15,79,4,malicious-0 malicious-1 malicious-2 malicious-3,53,213,27,28,True,False,1760.0
+15,80,3,malicious-1 malicious-2 malicious-3,52,219,21,18,True,False,1740.0
+15,81,4,malicious-0 malicious-1 malicious-2 malicious-3,59,215,25,34,True,False,1760.0
+15,82,4,malicious-0 malicious-1 malicious-2 malicious-3,56,210,30,40,True,False,1760.0
+15,83,4,malicious-0 malicious-1 malicious-2 malicious-3,58,208,32,36,True,False,1760.0
+15,84,3,malicious-0 malicious-1 malicious-2,51,214,26,25,True,False,1740.0
+15,85,4,malicious-0 malicious-1 malicious-2 malicious-3,65,207,33,37,True,False,1760.0
+15,86,2,malicious-0 malicious-2,47,220,20,18,True,False,1720.0
+15,87,4,malicious-0 malicious-1 malicious-2 malicious-3,50,213,27,23,True,False,1760.0
+15,88,4,malicious-0 malicious-1 malicious-2 malicious-3,53,211,29,27,True,False,1760.0
+15,89,2,malicious-2 malicious-3,55,218,22,21,True,False,1720.0
+15,90,3,malicious-0 malicious-1 malicious-2,53,218,22,24,True,False,1740.0
+15,91,3,malicious-0 malicious-1 malicious-2,53,217,23,8,True,False,1740.0
+15,92,3,malicious-1 malicious-2 malicious-3,56,217,23,17,True,False,1740.0
+15,93,4,malicious-0 malicious-1 malicious-2 malicious-3,54,216,24,32,True,False,1760.0
+15,94,4,malicious-0 malicious-1 malicious-2 malicious-3,50,206,34,38,True,False,1760.0
+15,95,3,malicious-0 malicious-2 malicious-3,44,216,24,24,True,False,1740.0
+15,96,4,malicious-0 malicious-1 malicious-2 malicious-3,52,215,25,31,True,False,1760.0
+15,97,2,malicious-1 malicious-2,46,219,21,21,True,False,1720.0
+15,98,4,malicious-0 malicious-1 malicious-2 malicious-3,48,215,25,30,True,False,1760.0
+15,99,4,malicious-0 malicious-1 malicious-2 malicious-3,57,212,28,30,True,False,1760.0
+20,0,4,malicious-0 malicious-1 malicious-2 malicious-3,65,293,27,29,True,False,2320.0
+20,1,2,malicious-0 malicious-1,77,289,31,16,True,False,2280.0
+20,2,3,malicious-0 malicious-2 malicious-3,58,293,27,30,True,False,2300.0
+20,3,3,malicious-0 malicious-1 malicious-2,68,291,29,24,True,False,2300.0
+20,4,4,malicious-0 malicious-1 malicious-2 malicious-3,62,283,37,50,True,False,2320.0
+20,5,4,malicious-0 malicious-1 malicious-2 malicious-3,65,284,36,47,True,False,2320.0
+20,6,4,malicious-0 malicious-1 malicious-2 malicious-3,67,285,35,27,True,False,2320.0
+20,7,3,malicious-0 malicious-1 malicious-3,58,285,35,33,True,False,2300.0
+20,8,4,malicious-0 malicious-1 malicious-2 malicious-3,72,283,37,43,True,False,2320.0
+20,9,4,malicious-0 malicious-1 malicious-2 malicious-3,74,283,37,48,True,False,2320.0
+20,10,4,malicious-0 malicious-1 malicious-2 malicious-3,81,276,44,51,True,False,2320.0
+20,11,4,malicious-0 malicious-1 malicious-2 malicious-3,72,285,35,54,True,False,2320.0
+20,12,4,malicious-0 malicious-1 malicious-2 malicious-3,64,282,38,37,True,False,2320.0
+20,13,4,malicious-0 malicious-1 malicious-2 malicious-3,64,286,34,27,True,False,2320.0
+20,14,4,malicious-0 malicious-1 malicious-2 malicious-3,54,289,31,29,True,False,2320.0
+20,15,3,malicious-0 malicious-2 malicious-3,72,290,30,34,True,False,2300.0
+20,16,4,malicious-0 malicious-1 malicious-2 malicious-3,80,282,38,46,True,False,2320.0
+20,17,4,malicious-0 malicious-1 malicious-2 malicious-3,71,282,38,52,True,False,2320.0
+20,18,4,malicious-0 malicious-1 malicious-2 malicious-3,82,275,45,64,True,False,2320.0
+20,19,3,malicious-0 malicious-1 malicious-3,72,280,40,37,True,False,2300.0
+20,20,4,malicious-0 malicious-1 malicious-2 malicious-3,70,283,37,38,True,False,2320.0
+20,21,4,malicious-0 malicious-1 malicious-2 malicious-3,63,286,34,45,True,False,2320.0
+20,22,4,malicious-0 malicious-1 malicious-2 malicious-3,74,292,28,45,True,False,2320.0
+20,23,2,malicious-0 malicious-1,64,300,20,21,True,False,2280.0
+20,24,4,malicious-0 malicious-1 malicious-2 malicious-3,62,286,34,37,True,False,2320.0
+20,25,4,malicious-0 malicious-1 malicious-2 malicious-3,56,292,28,41,True,False,2320.0
+20,26,3,malicious-0 malicious-2 malicious-3,78,286,34,27,True,False,2300.0
+20,27,4,malicious-0 malicious-1 malicious-2 malicious-3,64,286,34,44,True,False,2320.0
+20,28,4,malicious-0 malicious-1 malicious-2 malicious-3,78,283,37,65,True,False,2320.0
+20,29,3,malicious-0 malicious-1 malicious-2,49,297,23,19,True,False,2300.0
+20,30,4,malicious-0 malicious-1 malicious-2 malicious-3,55,294,26,39,True,False,2320.0
+20,31,4,malicious-0 malicious-1 malicious-2 malicious-3,60,287,33,27,True,False,2320.0
+20,32,4,malicious-0 malicious-1 malicious-2 malicious-3,68,283,37,48,True,False,2320.0
+20,33,4,malicious-0 malicious-1 malicious-2 malicious-3,66,288,32,36,True,False,2320.0
+20,34,4,malicious-0 malicious-1 malicious-2 malicious-3,61,285,35,36,True,False,2320.0
+20,35,4,malicious-0 malicious-1 malicious-2 malicious-3,76,275,45,52,True,False,2320.0
+20,36,3,malicious-0 malicious-2 malicious-3,59,293,27,28,True,False,2300.0
+20,37,3,malicious-0 malicious-1 malicious-3,59,297,23,20,True,False,2300.0
+20,38,4,malicious-0 malicious-1 malicious-2 malicious-3,61,284,36,35,True,False,2320.0
+20,39,4,malicious-0 malicious-1 malicious-2 malicious-3,77,286,34,41,True,False,2320.0
+20,40,4,malicious-0 malicious-1 malicious-2 malicious-3,64,284,36,42,True,False,2320.0
+20,41,4,malicious-0 malicious-1 malicious-2 malicious-3,68,282,38,47,True,False,2320.0
+20,42,4,malicious-0 malicious-1 malicious-2 malicious-3,70,281,39,46,True,False,2320.0
+20,43,4,malicious-0 malicious-1 malicious-2 malicious-3,66,289,31,31,True,False,2320.0
+20,44,4,malicious-0 malicious-1 malicious-2 malicious-3,64,283,37,50,True,False,2320.0
+20,45,3,malicious-0 malicious-1 malicious-3,46,300,20,23,True,False,2300.0
+20,46,4,malicious-0 malicious-1 malicious-2 malicious-3,69,285,35,43,True,False,2320.0
+20,47,3,malicious-0 malicious-1 malicious-2,82,279,41,49,True,False,2300.0
+20,48,4,malicious-0 malicious-1 malicious-2 malicious-3,67,282,38,54,True,False,2320.0
+20,49,4,malicious-0 malicious-1 malicious-2 malicious-3,67,285,35,45,True,False,2320.0
+20,50,3,malicious-1 malicious-2 malicious-3,65,294,26,29,True,False,2300.0
+20,51,4,malicious-0 malicious-1 malicious-2 malicious-3,82,273,47,52,True,False,2320.0
+20,52,4,malicious-0 malicious-1 malicious-2 malicious-3,74,280,40,53,True,False,2320.0
+20,53,2,malicious-0 malicious-3,57,302,18,15,True,False,2280.0
+20,54,4,malicious-0 malicious-1 malicious-2 malicious-3,71,277,43,55,True,False,2320.0
+20,55,4,malicious-0 malicious-1 malicious-2 malicious-3,56,286,34,38,True,False,2320.0
+20,56,4,malicious-0 malicious-1 malicious-2 malicious-3,82,273,47,62,True,False,2320.0
+20,57,3,malicious-0 malicious-1 malicious-3,68,287,33,41,True,False,2300.0
+20,58,3,malicious-0 malicious-1 malicious-3,67,293,27,35,True,False,2300.0
+20,59,2,malicious-0 malicious-1,73,285,35,32,True,False,2280.0
+20,60,4,malicious-0 malicious-1 malicious-2 malicious-3,65,287,33,37,True,False,2320.0
+20,61,2,malicious-2 malicious-3,49,298,22,16,True,False,2280.0
+20,62,4,malicious-0 malicious-1 malicious-2 malicious-3,76,284,36,43,True,False,2320.0
+20,63,4,malicious-0 malicious-1 malicious-2 malicious-3,65,281,39,43,True,False,2320.0
+20,64,4,malicious-0 malicious-1 malicious-2 malicious-3,64,283,37,41,True,False,2320.0
+20,65,4,malicious-0 malicious-1 malicious-2 malicious-3,69,279,41,56,True,False,2320.0
+20,66,4,malicious-0 malicious-1 malicious-2 malicious-3,45,291,29,25,True,False,2320.0
+20,67,4,malicious-0 malicious-1 malicious-2 malicious-3,56,292,28,27,True,False,2320.0
+20,68,3,malicious-0 malicious-2 malicious-3,68,291,29,38,True,False,2300.0
+20,69,4,malicious-0 malicious-1 malicious-2 malicious-3,67,288,32,41,True,False,2320.0
+20,70,4,malicious-0 malicious-1 malicious-2 malicious-3,65,288,32,41,True,False,2320.0
+20,71,4,malicious-0 malicious-1 malicious-2 malicious-3,79,279,41,52,True,False,2320.0
+20,72,3,malicious-0 malicious-1 malicious-2,64,296,24,28,True,False,2300.0
+20,73,4,malicious-0 malicious-1 malicious-2 malicious-3,54,293,27,26,True,False,2320.0
+20,74,3,malicious-0 malicious-1 malicious-2,74,281,39,50,True,False,2300.0
+20,75,4,malicious-0 malicious-1 malicious-2 malicious-3,64,287,33,37,True,False,2320.0
+20,76,3,malicious-0 malicious-1 malicious-3,70,290,30,33,True,False,2300.0
+20,77,3,malicious-1 malicious-2 malicious-3,82,278,42,47,True,False,2300.0
+20,78,4,malicious-0 malicious-1 malicious-2 malicious-3,76,281,39,52,True,False,2320.0
+20,79,4,malicious-0 malicious-1 malicious-2 malicious-3,68,289,31,43,True,False,2320.0
+20,80,3,malicious-1 malicious-2 malicious-3,68,292,28,28,True,False,2300.0
+20,81,4,malicious-0 malicious-1 malicious-2 malicious-3,71,286,34,46,True,False,2320.0
+20,82,4,malicious-0 malicious-1 malicious-2 malicious-3,70,283,37,54,True,False,2320.0
+20,83,4,malicious-0 malicious-1 malicious-2 malicious-3,76,280,40,54,True,False,2320.0
+20,84,3,malicious-0 malicious-1 malicious-2,69,285,35,38,True,False,2300.0
+20,85,4,malicious-0 malicious-1 malicious-2 malicious-3,87,273,47,59,True,False,2320.0
+20,86,3,malicious-0 malicious-2 malicious-3,61,295,25,26,True,False,2300.0
+20,87,4,malicious-0 malicious-1 malicious-2 malicious-3,67,284,36,40,True,False,2320.0
+20,88,4,malicious-0 malicious-1 malicious-2 malicious-3,69,284,36,43,True,False,2320.0
+20,89,2,malicious-2 malicious-3,70,292,28,29,True,False,2280.0
+20,90,4,malicious-0 malicious-1 malicious-2 malicious-3,70,291,29,39,True,False,2320.0
+20,91,3,malicious-0 malicious-1 malicious-2,68,290,30,20,True,False,2300.0
+20,92,4,malicious-0 malicious-1 malicious-2 malicious-3,75,290,30,33,True,False,2320.0
+20,93,4,malicious-0 malicious-1 malicious-2 malicious-3,66,290,30,44,True,False,2320.0
+20,94,4,malicious-0 malicious-1 malicious-2 malicious-3,64,280,40,52,True,False,2320.0
+20,95,3,malicious-0 malicious-2 malicious-3,61,289,31,36,True,False,2300.0
+20,96,4,malicious-0 malicious-1 malicious-2 malicious-3,66,288,32,45,True,False,2320.0
+20,97,2,malicious-1 malicious-2,63,292,28,27,True,False,2280.0
+20,98,4,malicious-0 malicious-1 malicious-2 malicious-3,68,283,37,50,True,False,2320.0
+20,99,4,malicious-0 malicious-1 malicious-2 malicious-3,73,285,35,46,True,False,2320.0
