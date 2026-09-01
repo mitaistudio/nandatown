@@ -1,0 +1,103 @@
+name: Run auction rounds experiment
+
+on:
+  push:
+    branches:
+      - assessment/auction-round-budget
+  workflow_dispatch:
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NANDA Town
+        run: pip install "nest-core[plugins]"
+
+      - name: Verify installation
+        run: nest doctor
+
+      - name: Run baseline and experiment
+        run: |
+          mkdir -p traces results
+          nest run auction -o traces/auction_baseline.jsonl
+          nest run scenarios/claudia_auction_rounds_10.yaml -o traces/auction_rounds_10.jsonl
+          nest inspect traces/auction_baseline.jsonl > results/baseline-inspect.txt
+          nest inspect traces/auction_rounds_10.jsonl > results/experiment-inspect.txt
+
+      - name: Compare traces and validate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from nest_core.validators import validate_trace
+
+          traces = {
+              "Baseline (5 rounds)": Path("traces/auction_baseline.jsonl"),
+              "Experiment (10 rounds)": Path("traces/auction_rounds_10.jsonl"),
+          }
+
+          lines = [
+              "# Auction rounds experiment results",
+              "",
+              "| Measure | Baseline (5) | Experiment (10) |",
+              "|---|---:|---:|",
+          ]
+          summaries = {}
+          for label, path in traces.items():
+              events = [
+                  json.loads(line)
+                  for line in path.read_text().splitlines()
+                  if line.strip()
+              ]
+              messages = [
+                  str(event.get("msg", "")).rsplit("|sig:", 1)[0]
+                  for event in events
+                  if event.get("kind") == "send"
+              ]
+              bids = [message for message in messages if message.startswith("bid:")]
+              wins = [message for message in messages if message.startswith("won:")]
+              summaries[label] = {
+                  "events": len(events),
+                  "sends": len(messages),
+                  "bids": len(bids),
+                  "zero_bids": sum(message.endswith(":0") for message in bids),
+                  "wins": len(wins),
+                  "zero_price_wins": sum(message.endswith(":0") for message in wins),
+              }
+
+          for key, title in [
+              ("events", "Total trace events"),
+              ("sends", "Send events"),
+              ("bids", "Bids submitted"),
+              ("zero_bids", "Zero-dollar bids"),
+              ("wins", "Winner notifications"),
+              ("zero_price_wins", "Zero-price winner notifications"),
+          ]:
+              values = [summaries[label][key] for label in traces]
+              lines.append(f"| {title} | {values[0]} | {values[1]} |")
+
+          lines.extend(["", "## Validators", ""])
+          for label, path in traces.items():
+              lines.append(f"### {label}")
+              for result in validate_trace(path, "auction"):
+                  status = "PASS" if result.passed else "FAIL"
+                  lines.append(f"- {status} **{result.name}**: {result.detail}")
+              lines.append("")
+
+          Path("results/summary.md").write_text("\n".join(lines))
+          print("\n".join(lines))
+          PY
+
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: auction-rounds-evidence
+          path: |
+            traces/*.jsonl
+            results/*
