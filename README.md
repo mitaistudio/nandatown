@@ -4,9 +4,63 @@
 [![CI](https://github.com/projnanda/nandatown/actions/workflows/ci.yml/badge.svg)](https://github.com/projnanda/nandatown/actions/workflows/ci.yml)
 [![Status: Alpha](https://img.shields.io/badge/Status-Alpha-orange.svg)]()
 
+# MIT AI Studio Assessment | NANDA Town — Catalog Size Experiment
 
+## Choice
 
-# Nanda Town
+I modified `task.config.catalog_size`, stepping it down from the baseline of **200 → 20**. Everything else was held constant.
+
+Catalog size felt like the highest-leverage knob available: in a marketplace, the size of the option set is usually the thing that determines whether buyers and sellers can find each other at all.
+
+---
+
+## Hypothesis
+
+I hypothesized that *reducing the number of available items would make it easier for agents to find the right match*, thereby improving the overall `deal_rate`. The logic borrowed from real markets: a smaller assortment narrows the optionality, which makes it easier to close deals within the same number of rounds.
+
+---
+
+## Evidence
+
+Nothing moved. 
+
+| Run | `catalog_size` | `rounds` | `deal_rate` | Unique pairs | Messages |
+|---|---|---|---|---|---|
+| Baseline | 200 | 10 | 0.5320 | 467 | 2,000 |
+| Test 1 | 20 | 10 | 0.5320 | 467 | 2,000 |
+| Test 2 | 2 | 10 | 0.5320 | 467 | 2,000 |
+
+A 100x reduction in the option set produced a bit-for-bit identical result across every metric I tracked. Even the message volume was unchanged.
+
+---
+
+## Investigation
+
+I was surprised and thought my configuration wasn't saving, or I did something wrong. 
+So I did it again, dropping from 20 → 2, expecting a drastic change, but nothing happened again.
+
+To debug further, I tested changing a different variable, `rounds`, **10 → 1**:
+
+| Run | `rounds` | `deal_rate` | Unique pairs |
+|---|---|---|---|
+| Baseline | 10 | 0.5320 | 467 |
+| Control | 1 | ~0.54 | 50 |
+
+This led to an expected decrease in network volume from 467 to 50, as it was one round, but also *an improvement in deal rate (up to 54%)*, which I found fascinating. That meant what I did was not wrong, but that the category size doesn't matter in this simulation; rounds did because they led to a take-it-or-leave-it deal with little room to shop around or counteroffer. 
+
+---
+
+## Takeaway
+
+* Catalog size doesn't matter in the simulation, which is different from the real world, because agents evaluate deals as deterministic price math against a fixed random seed.* This completely ignores a real-life important factor, consumer preference, which is different for all.
+
+No agent likes one item more than another, so adding or removing options doesn't change anyone's decision. Two items or two hundred, the arithmetic resolves the same way.
+
+In the real world, assortment matters precisely *because* preference is heterogeneous and non-deterministic: more options mean more chances to hit someone's specific preferences, plus real- life large marketplace issues like choice overload and search friction. None of that exists here.
+
+---
+
+# Nanda Town Instructions
 
 
 **You have an agent protocol. Nanda Town tells you whether it actually works.**
