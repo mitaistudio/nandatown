@@ -64,6 +64,22 @@ Note also that `bidder-17` does **not** appear in the FAIL list. The one agent
 actually harmed by the dropped message is invisible to the validator, which  
 only knows about bidders who bid.
 
+## Reproduce
+
+```bash
+nest run auction -o traces/auction_baseline.jsonl
+nest run auction_drop01.yaml -o traces/auction_drop01.jsonl
+
+python -c "
+from pathlib import Path
+from nest_core.validators import validate_trace
+for r in validate_trace(Path('traces/auction_drop01.jsonl'), 'auction'):
+    print(('PASS' if r.passed else 'FAIL'), r.name, '-', r.detail)
+"
+```
+
+Both traces are included in this directory.
+
 ## What I would build next
 
 A new scenario: population genetics. Agents carry traits and reproduce over
