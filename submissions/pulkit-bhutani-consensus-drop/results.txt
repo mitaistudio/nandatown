@@ -1,0 +1,29 @@
+== traces/consensus.jsonl
+event kinds: {'receive': 171, 'send': 171, 'start': 20, 'stop': 20}
+  round  1  propose           send      19
+  round  1  result  aborted   send      19
+  round  1  vote    accept    send      12
+  round  1  vote    reject    send       7
+  round  2  propose           send      19
+  round  2  result  aborted   send      19
+  round  2  vote    accept    send      11
+  round  2  vote    reject    send       8
+  round  3  propose           send      19
+  round  3  result  committed send      19
+  round  3  vote    accept    send      13
+  round  3  vote    reject    send       6
+validators:
+   PASS consensus_agreement - checked 1 committed rounds
+   PASS consensus_validity - all 1 committed values were proposed
+   PASS consensus_no_conflict - checked 1 rounds
+== traces/consensus_drop30.jsonl
+event kinds: {'dropped': 14, 'receive': 13, 'send': 27, 'start': 20, 'stop': 20}
+  round  1  propose           dropped   11
+  round  1  propose           send      19
+  round  1  vote    accept    send       5
+  round  1  vote    reject    dropped    3
+  round  1  vote    reject    send       3
+validators:
+   PASS consensus_agreement - checked 0 committed rounds
+   PASS consensus_validity - all 0 committed values were proposed
+   PASS consensus_no_conflict - checked 0 rounds
