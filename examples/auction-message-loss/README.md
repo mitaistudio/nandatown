@@ -4,19 +4,25 @@
 
 ## Hypothesis
 
-1% message loss would cause roughly 1% degradation — perhaps one of the five
-auctions resolving oddly, with `auction_winner_highest` failing if the
-auctioneer awarded an item to the highest bid that *arrived* rather than the
-highest bid actually made. I expected the other two validators to keep passing.
+I chose `message_drop` because the auction scenario ships three invariants —
+`winner_highest`, `single_winner`, and `all_notified` — so I could see which
+breaks first, and I picked a deliberately tiny rate to test whether damage
+scales proportionally.
+
+My hypothesis: 1% loss would cause minimal degradation, with a few auctions
+hanging, since the auctioneer waits for all 19 bidders to reply and each
+message carries a 1% chance of being dropped.
 
 ## What happened
 
-|                | baseline                          | 1% drop              |
-| -------------- | --------------------------------- | -------------------- |
-| sends          | 285                               | 37                   |
-| message types  | `auction:95 bid:95 lost:90 won:5` | `auction:19 bid:18`  |
-| dropped        | 0                                 | 1                    |
-| validators     | 3 PASS                            | 2 PASS, 1 FAIL       |
+
+|               | baseline                          | 1% drop             |
+| ------------- | --------------------------------- | ------------------- |
+| sends         | 285                               | 37                  |
+| message types | `auction:95 bid:95 lost:90 won:5` | `auction:19 bid:18` |
+| dropped       | 0                                 | 1                   |
+| validators    | 3 PASS                            | 2 PASS, 1 FAIL      |
+
 
 Exactly **one** message was dropped — the announcement to `bidder-17`:
 
@@ -54,35 +60,30 @@ evidence that survives the outage.
 A property anchored on the thing that is missing cannot detect that it is
 missing.
 
-Note also that `bidder-17` does **not** appear in the FAIL list. The one agent
-actually harmed by the dropped message is invisible to the validator, which
+Note also that `bidder-17` does **not** appear in the FAIL list. The one agent  
+actually harmed by the dropped message is invisible to the validator, which  
 only knows about bidders who bid.
 
-## Reproduce
+## What I would build next
 
-```bash
-nest run auction -o traces/auction_baseline.jsonl
-nest run auction_drop01.yaml -o traces/auction_drop01.jsonl
-
-python -c "
-from pathlib import Path
-from nest_core.validators import validate_trace
-for r in validate_trace(Path('traces/auction_drop01.jsonl'), 'auction'):
-    print(('PASS' if r.passed else 'FAIL'), r.name, '-', r.detail)
-"
-```
-
-Both traces are included in this directory.
-
-## Suggested follow-up
-
-A coverage guard for validators: fail any validator that reports zero examined
-cases instead of passing it. Every property assertion should have to prove it
-inspected something.
+A new scenario: population genetics. Agents carry traits and reproduce over
+rounds, with `mutation_rate`, `breeding_rate`, and `death_rate` as
+`task.config` settings. Metrics would track genotype and phenotype
+distribution and population size, and a validator could assert that no agent
+inherits a trait neither parent carried. 3Blue1Brown-style simulations show
+how much emergent behaviour comes from a few tunable rates — the same shape as
+this experiment, where one rate change caused a total collapse. It reuses
+NANDA Town's existing agent, round, and trace machinery on a non-market
+domain.
 
 ## AI use
 
-Claude Code (Opus 5) — reviewed the repo and assignment, explained the
-scenarios, located the auctioneer's wait-for-all-bids logic and the validator
-sources, and drafted this write-up. I ran every command myself and checked the
-claims against the traces.
+Claude Code (Opus 5). I asked it to review the repo and the assignment and
+summarise how the scenarios work, then to explain them at an ELI5 level and
+give pros and cons of each before I picked one. I ran every shell command
+myself with the `!` prefix so it could read the output and help debug. I kept
+prodding it to dig deeper into why and how things happened — it located the
+auctioneer's wait-for-all-bids logic and the validator sources, and walked
+through how the baseline was supposed to run versus how mine failed. It also
+reviewed the branch and pushed the PR via the `gh` CLI. All runs were mine and
+every claim here was checked against the traces.
