@@ -1,0 +1,13 @@
+base_commit=87ed39313d4678908708282a1ca32e11831271c6
+Python 3.14.7
+Nanda Town doctor
+========================================
+  [OK] Python 3.14.7
+  [OK] nest-core
+  [OK] scenario loader
+  [OK] plugin registry
+  [OK] scenario runner
+  [OK] simulator
+  [OK] all 12 default plugins resolve
+========================================
+7/7 checks passed
