@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+# Consensus scenario, quorum raised from 0.667 to 0.9.
+#
+# This is scenarios/consensus.yaml with exactly one setting changed:
+#   task.config.quorum: 0.667 -> 0.9
+# (plus a distinct output.trace path so it does not overwrite the baseline).
+#
+# Followers accept with p=0.7, so 19 followers yield ~13 accepts per round.
+# A 0.9 quorum needs 18/19. The run never commits: 5 rounds, all aborted,
+# 285 messages instead of the baseline's 171 -- and all three consensus
+# validators still PASS, vacuously, because they only check safety over
+# committed rounds and there are none.
+name: consensus_quorum_cliff
+description: "Leader-based quorum voting with a 0.9 quorum: safety intact, liveness gone."
+
+tier: 1
+seed: 42
+
+agents:
+  count: 20
+  brain: state-machine
+  roles:
+    - name: leader
+      count: 1
+    - name: follower
+      count: 19
+
+layers:
+  transport: in_memory
+  comms: nest_native
+  identity: did_key
+  registry: in_memory
+  auth: jwt
+  trust: score_average
+  payments: prepaid_credits
+  coordination: contract_net
+  negotiation: alternating_offers
+  memory: blackboard
+  privacy: noop
+  datafacts: datafacts_v1
+
+task:
+  type: consensus
+  config:
+    rounds: 5
+    quorum: 0.9
+
+failures:
+  message_drop: 0.0
+
+duration: "ticks: 10000"
+
+metrics:
+  - success_rate
+  - message_count
+  - agent_count
+
+output:
+  trace: ./traces/consensus_quorum_cliff.jsonl
