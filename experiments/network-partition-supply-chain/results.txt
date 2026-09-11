@@ -1,0 +1,92 @@
+Baseline: nest run supply_chain (no failures)
+========================================================
+Metrics:
+  agent_count          4.0000
+  success_rate         1.0000
+  delivery_rate        1.0000
+  dropped_count        0.0000
+  message_count        120.0000
+  unique_pairs         4.0000
+
+nest inspect: 128 events, 60 correlation ids, 60 send / 60 receive.
+Every agent sent and received exactly 15 messages:
+  supplier-0: sent=15 recv=15 | manufacturer-0: sent=15 recv=15
+  distributor-0: sent=15 recv=15 | retailer-0: sent=15 recv=15
+
+Validators:
+  PASS supply_chain_pipeline - all hops present
+  PASS supply_chain_no_lost  - 15/15 materials delivered
+
+
+Modified: nest run experiments/network-partition-supply-chain/scenario.yaml
+(failures.network_partition.groups: [[supplier-0, manufacturer-0],
+ [distributor-0, retailer-0]] -- splits the chain in half between hop 2
+ and hop 3; everything else identical, same seed=42)
+========================================================
+Metrics:
+  agent_count          4.0000
+  success_rate         0.5000
+  delivery_rate        0.5000
+  dropped_count        15.0000
+  message_count        45.0000
+  unique_pairs         2.0000
+
+nest inspect: 68 events, 30 correlation ids, 30 send / 15 receive / 15 dropped.
+  supplier-0: sent=15 recv=0  | manufacturer-0: sent=15 recv=15
+  distributor-0: sent=0 recv=0 | retailer-0: sent=0 recv=0
+
+Validators:
+  PASS supply_chain_pipeline - all hops present            <- see note below
+  FAIL supply_chain_no_lost  - 15 materials sent but 0 delivered
+
+
+Root-cause / surprise investigation
+========================================================
+distributor-0 and retailer-0 do not merely fail to receive goods -- they
+never send or receive ANYTHING (0/0), because the partition sits between
+manufacturer-0 and distributor-0: the second half of the chain simply
+never activates.
+
+More interesting: supply_chain_pipeline still reports PASS even though
+the chain totally collapsed. Reading its implementation
+(packages/nest-core/nest_core/validators.py:720) shows it only checks
+that DELIVERED items have a valid material -> product -> shipment
+history. When zero items are delivered, the loop over "delivered" items
+is empty, so there is nothing to flag -- the check passes vacuously.
+Only supply_chain_no_lost (which compares sent vs. delivered counts)
+catches the total failure. A validator named "pipeline" cannot, by
+itself, tell "everything worked" apart from "nothing happened at all."
+
+
+Bonus: same experiment on Tier 2 (LLM-backed) supply_chain
+========================================================
+Config: tier: 2, agents.brain: shell, agents.llm_provider: openai,
+same network_partition as above, task.config.rounds: 2 (kept low for
+API cost). Ran twice: once with the partition, once with failures: {}
+(a no-failure control), same seed.
+
+Result: BOTH runs produced identical output --
+  Total events: 8   Messages: 0   Correlation IDs: 0
+  every agent: sent=0 recv=0
+
+Since the partitioned and unpartitioned runs are indistinguishable, the
+partition is not the cause. Traced to nest_shell/agent.py:125 --
+ShellAgent.on_start only sends a message when self._role == "buyer":
+
+    async def on_start(self, ctx: AgentContext) -> None:
+        if self._role == "buyer":
+            ...  # only path that ever sends anything
+
+shell_supply_chain_factory (nest_shell/factories.py:451) creates agents
+with roles "supplier"/"manufacturer"/"distributor"/"retailer" -- none of
+which is "buyer" -- so on_start is a no-op for all four, regardless of
+scenario config. Corroborating evidence: packages/nest-shell/tests/test_shell.py
+has passing tests for shell_marketplace_factory, shell_auction_factory,
+and shell_voting_factory, but zero test coverage for
+shell_supply_chain_factory (or shell_consensus_factory /
+shell_reputation_factory), even though role-specific system prompts were
+written for all of them in factories.py. This looks like an unfinished
+feature: the prompts exist, but the shared on_start trigger was never
+extended past the buyer/seller (marketplace) case. No API calls were
+made in either tier-2 run (no message ever triggers the LLM backend), so
+this cost $0 to discover.
