@@ -67,8 +67,10 @@ rounds tallied before stopping - and that matches too:
 ## What surprised me
 
 I went looking for how loss interacts with the quorum and found something
-bigger. The QuickStart suggests trying `failures.message_drop: 0.0 -> 0.05`
-and watching the rate degrade. On `consensus` it does not degrade. It stops.
+bigger. The QuickStart suggests `failures.message_drop: 0.0 -> 0.05` as a first
+experiment - in the `marketplace` context, watching `delivery_rate` and
+`deal_rate`. Carrying that same knob over to `consensus` is the obvious next
+move, and there it does not degrade the rate. It stops the run entirely.
 
 | message_drop | rounds tallied (seed 42) | trace events |
 |-------------:|-------------------------:|-------------:|
@@ -108,6 +110,28 @@ The deeper point: **quorum is a liveness knob that only matters when the network
 is perfect.** A protocol needing unanimity to evaluate a 2/3 threshold does not
 tolerate 2/3 - it tolerates nothing.
 
+## `success_rate` does not measure success
+
+Before trusting my own numbers I checked them against the tool's built-in
+metrics, and they disagree:
+
+| run | outcome | reported `success_rate` | `delivery_rate` |
+|---|---|---:|---:|
+| baseline, quorum 0.667 | commits in round 3 | 1.0000 | 1.0000 |
+| quorum 0.8 | **never commits** | **1.0000** | 1.0000 |
+| `message_drop: 0.05` | **deadlocked** | 0.9167 | 0.9167 |
+
+`success_rate` is numerically identical to `delivery_rate` in every run: it
+measures whether *messages arrived*, not whether *consensus was reached*. A run
+that commits nothing reports a perfect score, and the deadlocked run scores 0.92
+only because 1 message in 12 was dropped - its 0.92 reflects the drop rate, not
+the total protocol failure.
+
+This matters for reading the rest of this report: my commit rates come from
+parsing `result:` messages out of the trace (`analyze.py`), not from
+`success_rate`. If you run `nest report` on both arms you will see 1.0000 twice.
+That is the metric being blind, not a contradiction of the numbers above.
+
 ## The validators pass anyway
 
 This is the part I would flag to the team:
@@ -127,6 +151,11 @@ ship green.
 
 The repo's own docs warn that validators are "regression signals, not formal
 proofs." This is a concrete instance: the signal is real but one-sided.
+
+Taken with the metric above, `consensus` currently has **no automatic signal of
+any kind** that distinguishes a healthy run from one that never reaches
+agreement. The headline metric says 1.0, all three validators say PASS, and the
+exit code is 0.
 
 ## What I would build next
 
