@@ -1,0 +1,38 @@
+[
+ {
+  "drop": 0.0,
+  "n": 60,
+  "observed_tally_rate": 1.0,
+  "predicted_(1-d)^38": 1.0
+ },
+ {
+  "drop": 0.005,
+  "n": 60,
+  "observed_tally_rate": 0.7666666666666667,
+  "predicted_(1-d)^38": 0.826565107974722
+ },
+ {
+  "drop": 0.01,
+  "n": 60,
+  "observed_tally_rate": 0.65,
+  "predicted_(1-d)^38": 0.682554595010387
+ },
+ {
+  "drop": 0.02,
+  "n": 60,
+  "observed_tally_rate": 0.5166666666666667,
+  "predicted_(1-d)^38": 0.46407788832877
+ },
+ {
+  "drop": 0.05,
+  "n": 60,
+  "observed_tally_rate": 0.13333333333333333,
+  "predicted_(1-d)^38": 0.14239574134637467
+ },
+ {
+  "drop": 0.1,
+  "n": 60,
+  "observed_tally_rate": 0.016666666666666666,
+  "predicted_(1-d)^38": 0.01824800363140075
+ }
+]
