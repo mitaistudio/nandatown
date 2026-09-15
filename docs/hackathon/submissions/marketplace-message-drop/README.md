@@ -1,127 +1,207 @@
-# Marketplace under a 5% message drop
+# Marketplace under a 5 percent message drop
 
-**One-knob failure-injection experiment on the built-in `marketplace` scenario.**
+A one setting failure injection experiment on the built in `marketplace`
+scenario. The only behavioral change is `failures.message_drop`, raised from
+0.0 to 0.05. Everything here can be reproduced from this folder; see the
+Reproduce section at the bottom.
 
-TL;DR — raising `failures.message_drop` from 0.0 to 0.05 (the only changed
-setting):
+## The market mechanism we observed first
 
-1. **Stalled 65% of buyers permanently** (predicted analytically before running:
-   ~64%). The buyer protocol is a serial chain with no retry and no timeout, so
-   a 5% per-message loss compounds to `1 − 0.95²⁰ ≈ 64%` chance of death per
-   10-round session. Market volume fell ~35–40%, not 5%.
-2. **The rate metrics said the opposite.** `delivery_rate` read a healthy 0.95
-   and `deal_rate` significantly *improved* (+0.04). Rates mask absorbing-state
-   collapse; only volumes tell the truth.
-3. **The `marketplace_all_responded` validator flipped to FAIL in 30/30 seeds —
-   but only sees 43% of the damage** (it counts dropped *buys*; dropped
-   *responses* stall buyers invisibly).
-4. **Price formation didn't move (pre-registered null, H2):** accepted-price
-   dispersion on identical products stayed at σ ≈ 22.0 in both conditions.
-   Packet loss can't destroy price information that was never transmitted —
-   quantitative evidence that this marketplace has no price discovery at all.
+Before changing anything I ran the baseline once and read the agent code in
+`packages/nest-core/nest_core/scenarios_builtin/marketplace.py` to understand
+what kind of market this actually is.
 
-## What I changed, and why this knob
+Fifty buyers and fifty sellers each start with 1000 credits. Trade is purely
+bilateral. In every round, each buyer looks up sellers in the registry, picks
+one at random, and offers a random price between 10 and 100 for the current
+product label; the first round always offers exactly 50. The seller accepts
+when the offer clears its own private minimum price, which ranges from 10 to
+55 depending on the seller, and when it has not already sold that product
+label to someone else. Acceptance sends back `sold`, refusal sends back
+`reject`, the buyer pays on `sold`, files a trust report either way, and moves
+on to the next round, up to ten rounds.
 
-Baseline = the unmodified [`scenarios/marketplace.yaml`](../../../../scenarios/marketplace.yaml).
-Variant = [`scenarios/marketplace_drop05.yaml`](../../../../scenarios/marketplace_drop05.yaml),
-identical except `failures.message_drop: 0.05` (plus its own name/trace path).
+Two properties of this mechanism stood out from that reading, and both were
+confirmed in the baseline trace.
 
-I read `nest_core/scenarios_builtin/marketplace.py` before choosing. Each buyer
-runs up to 10 rounds of *send buy → wait for response → advance*; there is no
-retry and no timeout, so one lost message anywhere in a ~20-leg chain kills that
-buyer for the rest of the run. `message_drop` is the supported setting that
-targets exactly that weak joint. (Side finding from the same read:
-`task.config.catalog_size` is a decoy — no code reads it; only `rounds` is
-wired up.)
+**First, the same product trades at many different prices at the same time.**
+There is no order book, no posted price, and no information that ever crosses
+from one buyer and seller pair to another. Each pair negotiates in complete
+isolation, and the offer itself is a private random draw. The consequence is
+visible in the seed 42 baseline trace, where each product label sells in a
+single round across many sellers at once:
 
-## Hypotheses (written down before running)
+| product | sales | mean price | std dev | min | max |
+|---|---|---|---|---|---|
+| product-0 | 27 | 50.0 | 0.0 | 50 | 50 |
+| product-1 | 25 | 68.1 | 24.4 | 31 | 99 |
+| product-2 | 24 | 60.9 | 24.7 | 17 | 99 |
+| product-3 | 26 | 56.0 | 22.8 | 19 | 99 |
+| product-4 | 30 | 64.8 | 21.5 | 13 | 99 |
+| product-5 | 21 | 66.2 | 21.1 | 31 | 96 |
+| product-6 | 30 | 61.6 | 24.5 | 14 | 98 |
+| product-7 | 27 | 64.4 | 22.2 | 25 | 99 |
+| product-8 | 28 | 66.9 | 23.3 | 16 | 100 |
+| product-9 | 28 | 68.3 | 19.5 | 39 | 96 |
 
-- **H1 (robustness).** Per round, a buyer survives with p = 0.95² = 0.9025;
-  completing 10 rounds has probability 0.9025¹⁰ ≈ 0.36 → **~64% of buyers
-  stall**; expected buys/buyer = Σₖ 0.9025ᵏ ≈ 6.6 → **~330 buys** (from 500)
-  and **~1,250 messages** (from 2,000). `delivery_rate` ≈ 0.95 and `deal_rate`
-  ≈ flat (direction ambiguous: stalls also relieve product contention).
-  `marketplace_all_responded` FAILs, counting only the dropped buys (~16).
-- **H2 (price formation, null).** Same-product accepted prices already span
-  ~10–100 (σ ≈ 23) in the baseline because offers are private uniform draws and
-  no price information crosses between bilateral pairs. Dropping messages
-  removes *participants*, not *information*, so dispersion should be unchanged
-  (overlapping CIs).
+The identical good clears at 13 credits and at 99 credits in the same round.
+The one exception proves the rule: product-0 shows zero dispersion only
+because the first round price is hardcoded to 50 in the agent code. In
+economic terms the law of one price fails completely, and it fails by
+construction: this marketplace has no price discovery mechanism at all. We
+treated this as the failing behavior worth probing.
 
-## Results — 30 paired seeds, mean ± 95% CI
+**Second, a buyer that loses one message is dead forever.** A buyer only
+advances to its next round when a reply actually arrives. Completing ten
+rounds therefore requires roughly twenty consecutive successful deliveries:
+ten buy requests traveling to sellers, and ten replies traveling back. Nothing
+retries and nothing times out. Lose any single leg and that buyer waits
+silently for the rest of the simulation.
 
-Both conditions ran on the same 30 seeds (42, 1–29). Full per-run data in
-[`results.json`](results.json); table produced by [`experiment.py`](experiment.py).
+Two smaller findings from the same code reading, recorded for honesty. The
+setting `task.config.catalog_size: 200` that ships in the scenario YAML is
+read by no code anywhere; only `task.config.rounds` is actually used, so we
+left `catalog_size` untouched and did not build any claim on it. And the trust
+layer records evidence but gates nothing here: buyers file reports about
+sellers, while the only trust check in the code is sellers screening buyers,
+about whom nobody ever files a report.
 
-| metric | baseline | drop05 | paired diff |
+## What I changed and why
+
+The baseline is the unmodified `scenarios/marketplace.yaml`. The variant,
+`scenarios/marketplace_drop05.yaml`, is identical except that
+`failures.message_drop` rises from 0.0 to 0.05, which makes every message
+delivery fail independently with probability five percent. The file also
+carries its own name and trace path so the baseline file stays untouched, but
+the drop rate is the only setting that changes behavior.
+
+I chose this setting because it strikes exactly the second weakness above.
+If a buyer's survival requires twenty deliveries in a row, then a five
+percent loss rate should not subtract five percent from outcomes. It should
+compound: each round survives with probability 0.95 times 0.95, which is
+0.9025, and ten rounds survive with probability 0.9025 to the tenth power,
+which is about 0.36. The damage should therefore be an order of magnitude
+larger than the loss rate suggests.
+
+## Hypotheses, written down before running
+
+**H1, robustness.** About 64 percent of buyers stall permanently. Expected
+buy requests fall from 500 to about 330, and total messages from 2000 to
+about 1250. The transport level metric `delivery_rate` still reads a healthy
+0.95, and the per transaction metric `deal_rate` stays roughly flat, with the
+direction genuinely ambiguous, because stalled buyers also stop competing for
+products. The `marketplace_all_responded` validator fails, but it should count
+only the buy requests that were dropped, missing the buyers whose replies
+were dropped.
+
+**H2, price formation, a preregistered null.** The price dispersion measured
+above should not move at all. Dropping messages removes participants from the
+market, but prices here are private random draws; there is no price
+information traveling between pairs for the network to destroy. If dispersion
+stays unchanged under failure, the pricing anomaly is structural to the
+mechanism, not an artifact of network conditions.
+
+## Results: 30 paired seeds, mean ± 95 percent confidence interval
+
+Both configurations ran on the same 30 seeds, namely 42 and 1 through 29.
+Full per run data is in `results.json`; the table is produced by
+`experiment.py`.
+
+| metric | baseline | drop05 | paired difference |
 |---|---|---|---|
-| buys | 500.00 ± 0.00 | 323.93 ± 10.73 | −176.07 ± 10.73 |
-| solds | 265.07 ± 2.97 | 184.07 ± 6.02 | −81.00 ± 6.87 |
+| buy requests | 500.00 ± 0.00 | 323.93 ± 10.73 | −176.07 ± 10.73 |
+| sales | 265.07 ± 2.97 | 184.07 ± 6.02 | −81.00 ± 6.87 |
 | rejects | 234.93 ± 2.97 | 123.20 ± 6.00 | −111.73 ± 5.37 |
-| unanswered | 0.00 | 16.67 ± 1.14 | +16.67 ± 1.14 |
+| unanswered requests | 0.00 | 16.67 ± 1.14 | +16.67 ± 1.14 |
 | messages | 2000.00 ± 0.00 | 1229.67 ± 45.83 | −770.33 ± 45.83 |
-| dropped | 0.00 | 32.73 ± 1.71 | +32.73 ± 1.71 |
-| stalled buyers (of 50) | 0.00 | 32.73 ± 1.71 | +32.73 ± 1.71 |
-| mean rounds completed (of 10) | 10.00 | 5.82 ± 0.25 | −4.18 ± 0.25 |
-| deal_rate | 0.53 ± 0.01 | 0.57 ± 0.01 | **+0.04 ± 0.01** |
+| dropped messages | 0.00 | 32.73 ± 1.71 | +32.73 ± 1.71 |
+| stalled buyers, of 50 | 0.00 | 32.73 ± 1.71 | +32.73 ± 1.71 |
+| mean rounds completed, of 10 | 10.00 | 5.82 ± 0.25 | −4.18 ± 0.25 |
+| deal_rate | 0.53 ± 0.01 | 0.57 ± 0.01 | +0.04 ± 0.01 |
 | delivery_rate | 1.00 | 0.95 ± 0.00 | −0.05 ± 0.00 |
-| price_mean (products 1–9) | 65.17 ± 0.49 | 64.93 ± 0.75 | −0.24 ± 0.51 |
-| price_sd (products 1–9) | 21.97 ± 0.24 | 21.99 ± 0.38 | +0.02 ± 0.30 |
+| accepted price mean, products 1 to 9 | 65.17 ± 0.49 | 64.93 ± 0.75 | −0.24 ± 0.51 |
+| accepted price std dev, products 1 to 9 | 21.97 ± 0.24 | 21.99 ± 0.38 | +0.02 ± 0.30 |
 
-Validators: all three PASS in 30/30 baseline seeds; `marketplace_all_responded`
-**FAILs in 30/30** drop seeds (seed 42: "15 unanswered buy requests"), the
-other two still pass. H1 confirmed on every count; H2's null holds (both price
-CIs straddle zero).
+H1 was confirmed on every count. 65 percent of buyers stalled against a
+prediction of 64; on average 17.3 of 50 buyers finished all ten rounds
+against a predicted 17.9. All three validators pass in 30 of 30 baseline
+seeds. Under drop, `marketplace_all_responded` fails in 30 of 30 seeds, while
+the other two validators still pass; at seed 42 it reports exactly
+"15 unanswered buy requests".
 
-## What surprised me, and how I investigated it
+H2's null also held. Both price rows show paired differences whose intervals
+straddle zero, and the per run dispersion ranges of the two conditions
+overlap almost completely. Network failure moved every volume number and no
+price number. The pricing failure of this marketplace is structural.
 
-- **`deal_rate` went *up* under failure** (+0.04, CI excludes 0), and sales
-  fell −31% instead of the predicted −38%. Investigation: I joined each
-  `reject:` in the seed-42 traces to its originating `buy:` offer to classify
-  causes. Price-too-low rejects stayed flat (21.8% → 20.1% per buy) while
-  already-sold (contention) rejects fell 25.0% → 17.8%: stalled buyers stop
-  competing for the same per-seller product labels, so survivors succeed more
-  often. A per-transaction success metric can *improve* while the market dies.
-- **`dropped == stalled_buyers` exactly, in every run** (identical columns
-  above; verifiable per run in `results.json`). Explanation: with no retry,
-  every dropped message kills exactly one buyer chain, and a dead buyer
-  generates no further traffic to drop. The drop counter *is* a death counter.
-- **The validator undercounts.** Seed-42 forensics: 35 stalled buyers = 15
-  whose *buy* was dropped (exactly the validator's "15 unanswered") + 20 whose
-  awaited *response* was dropped — invisible to `all_responded`, which checks
-  send events only. It detects 15/35 = 43% of stalls.
+## What surprised us, and how each surprise was investigated
+
+**The market's own success metric improved while the market collapsed.**
+`deal_rate`, the fraction of buy requests that end in a sale, rose from 0.53
+to 0.57, and it rose in every single one of the 30 seed pairs. To find out
+why, I joined every `reject` in the seed 42 traces back to the buy offer that
+caused it, which splits rejections into two causes. Rejections because the
+offer was below the seller's minimum price stayed essentially flat, 21.8
+percent of buys at baseline and 20.1 percent under drop, as expected for
+independent random offers. Rejections because the seller had already sold
+that product fell from 25.0 percent to 17.8 percent. The explanation is
+contention relief: dead buyers stop competing for the same product labels, so
+the surviving buyers succeed more often. A per transaction success rate can
+improve precisely because participants are dying.
+
+**Every dropped message killed exactly one buyer.** In all 60 runs, the
+number of dropped messages equals the number of stalled buyers, exactly and
+without exception; this can be checked per run in `results.json`. The reason
+follows from the mechanism: a lost buy or a lost reply each kills the one
+buyer waiting on it, and a dead buyer never sends or receives anything again,
+so it can never be involved in a second drop. In a protocol with no retry,
+the transport's drop counter is literally a death counter.
+
+**The failing validator sees less than half of the damage.** At seed 42 the
+drop run has 35 stalled buyers. Classifying each one against the drop events
+in the trace: 15 stalled because their own buy request was dropped, and 20
+stalled because the seller's reply was dropped on the way back. The validator
+reported exactly 15 unanswered requests, matching the first group and
+completely missing the second, because it works by pairing buy send events
+with response send events, and a dropped reply was still sent. It detects 15
+of 35 stalls, about 43 percent. A validator can correctly turn red while
+badly underestimating how much is broken.
 
 ## Limits
 
-Tier-1 state machines on the zero-latency in-memory transport (virtual time
-stays 0; "same round" is the simultaneity notion), single process, one
-scenario. Findings characterize this reference mechanism, not any real market;
-validators here are regression signals, not proofs — this experiment is a
-worked example of the gap between the two.
+All agents are tier 1 state machines on the zero latency in memory transport,
+so virtual time stays at zero and a round is the meaningful unit of
+simultaneity. Everything runs in a single process. The findings characterize
+this reference mechanism, not any real market. The repo's own documentation
+warns that validators are regression signals rather than proofs, and this
+experiment is a worked, quantified example of that gap.
 
 ## Reproduce
 
 ```bash
 uv sync
-# full experiment (2 conditions x 30 seeds, ~90 s) — prints the table above
+
+# full experiment, 2 conditions x 30 seeds, about 90 seconds
 uv run python docs/hackathon/submissions/marketplace-message-drop/experiment.py
 
 # or a single standard run of the variant
 uv run nest run scenarios/marketplace_drop05.yaml
 ```
 
-Runs are deterministic: your seed-42 traces should hash to
-`54c0870fbf7c2700…` (baseline) and `29015428ffaaa4cb…` (drop05) — full sha256
-in `results.json`; the same two traces ship here as
-`trace_seed42_*.jsonl.gz` (gzipped with `mtime=0`).
+Runs are deterministic. Your seed 42 traces should hash to
+`54c0870fbf7c2700...` for baseline and `29015428ffaaa4cb...` for drop05, with
+full sha256 values in `results.json`. The same two traces ship in this folder
+as `trace_seed42_baseline.jsonl.gz` and `trace_seed42_drop05.jsonl.gz`,
+gzipped with mtime set to zero so the archives are byte reproducible.
 
 ## Tools and help
 
-Built with **Claude Code** (Anthropic): it explored the codebase with me,
+Built with Claude Code from Anthropic. It explored the codebase with me,
+explained the simulator and validator internals against the actual source,
 drafted `experiment.py` and the analyses, and ran the simulations under my
-direction. The experimental choices — the marketplace scenario, the
-`message_drop` knob, the pre-registered chain-survival math, the paired-seed
-CI design, and the price-dispersion (law-of-one-price) angle — came out of an
-iterative dialogue where I questioned the mechanism design and Claude verified
-each answer against the code and traces. I ran the experiment and inspected
-the outputs myself. No other tutorials, templates, or human help.
+direction. The experimental choices came out of an iterative dialogue: I
+questioned how the market mechanism works, which surfaced the varying price
+observation and the unused `catalog_size` setting, then we preregistered the
+predictions and demanded trace level evidence for every surprise. I ran the
+experiment and inspected the outputs myself. No other tutorials, templates,
+libraries beyond the repo's own stack, or human help.
