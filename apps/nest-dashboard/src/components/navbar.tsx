@@ -20,6 +20,7 @@ const items: NavItem[] = [
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/visualizer", label: "Visualizer" },
   { href: "/agents", label: "Agents (demo)" },
+  { href: "/skills", label: "Skills Registry" },
   {
     href: "",
     label: "NandaHacks",
@@ -28,7 +29,6 @@ const items: NavItem[] = [
         href: "https://nandahack.media.mit.edu",
         label: "NandaHack x HCLTech",
       },
-      { href: "/skills", label: "Skills Registry", sub: true },
       {
         href: "/pravahack",
         label: "NandaHack x Prava: Agentic Commerce Hackathon",
@@ -137,7 +137,7 @@ export function Navbar() {
       <div className="sticky top-0 z-50 md:hidden">
         <div className="flex h-14 items-center justify-between border-b border-cream-400/60 bg-cream-100/85 px-5 backdrop-blur-xl">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Nanda Town — home">
-            <Image src="/brand/nandatown-logo.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+            <Image src="/brand/nanda-logo-color.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
             <span className="font-display text-[1.15rem] leading-none tracking-tight text-ink-900">Nanda Town</span>
           </Link>
           <button
@@ -155,7 +155,7 @@ export function Navbar() {
         {mobileOpen && (
           <div className="absolute inset-x-0 top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-cream-400/60 bg-cream-100 px-3 py-4 shadow-lg">
             <NavList pathname={pathname} onNavigate={() => setMobileOpen(false)} />
-            <div className="mt-4 border-t border-cream-400/60 px-3 pt-4">
+            <div className="mt-4 flex items-center gap-5 border-t border-cream-400/60 px-3 pt-4">
               <a
                 href="https://github.com/projnanda/nandatown"
                 target="_blank"
@@ -163,6 +163,14 @@ export function Navbar() {
                 className="text-[0.85rem] font-medium text-ink-500 transition-colors hover:text-ink-900"
               >
                 GitHub
+              </a>
+              <a
+                href="https://nanda.town"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[0.85rem] font-medium text-ink-500 transition-colors hover:text-ink-900"
+              >
+                nanda.town
               </a>
             </div>
           </div>
@@ -178,7 +186,7 @@ export function Navbar() {
         {collapsed ? (
           <div className="flex flex-col items-center gap-3 px-2 pt-5">
             <Link href="/" aria-label="Nanda Town — home">
-              <Image src="/brand/nandatown-logo.png" alt="" width={30} height={30} priority className="h-[30px] w-[30px] object-contain" />
+              <Image src="/brand/nanda-logo-color.png" alt="" width={30} height={30} priority className="h-[30px] w-[30px] object-contain" />
             </Link>
             <button type="button" onClick={toggle} className={toggleBtnCls} aria-label="Expand sidebar" title="Expand sidebar">
               &raquo;
@@ -187,7 +195,7 @@ export function Navbar() {
         ) : (
           <div className="flex items-start justify-between px-5 pt-6 pb-4">
             <Link href="/" className="flex items-center gap-3" aria-label="Nanda Town by Project NANDA — home">
-              <Image src="/brand/nandatown-logo.png" alt="" width={34} height={34} priority className="h-[34px] w-[34px] object-contain" />
+              <Image src="/brand/nanda-logo-color.png" alt="" width={34} height={34} priority className="h-[34px] w-[34px] object-contain" />
               <span className="flex flex-col">
                 <span className="font-display text-[1.25rem] leading-none tracking-tight text-ink-900">Nanda Town</span>
                 <span className="mt-1.5 font-mono text-[9px] uppercase leading-none tracking-[0.18em] text-ink-300">by Project NANDA</span>
@@ -208,7 +216,7 @@ export function Navbar() {
         )}
 
         {!collapsed && (
-          <div className="border-t border-cream-400/60 px-5 py-4">
+          <div className="flex items-center gap-5 border-t border-cream-400/60 px-5 py-4">
             <a
               href="https://github.com/projnanda/nandatown"
               target="_blank"
@@ -216,6 +224,14 @@ export function Navbar() {
               className="text-[0.85rem] font-medium text-ink-500 transition-colors hover:text-ink-900"
             >
               GitHub
+            </a>
+            <a
+              href="https://nanda.town"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.85rem] font-medium text-ink-500 transition-colors hover:text-ink-900"
+            >
+              nanda.town
             </a>
           </div>
         )}
