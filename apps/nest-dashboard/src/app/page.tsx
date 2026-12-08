@@ -1,7 +1,20 @@
 import Link from 'next/link';
 import { loadDataset } from '@/lib/hackathon';
+import { TownPreview } from '@/components/town-preview';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  alternates: { canonical: '/' },
+};
 
 const REPO_URL = 'https://github.com/projnanda/nandatown';
+
+const PROJECT_LINKS = [
+  { label: 'projectnanda.org', href: 'https://projectnanda.org' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/projectnanda/' },
+  { label: 'Substack', href: 'https://projectnanda.substack.com' },
+];
 
 const LAYERS = [
   'Transport',
@@ -40,8 +53,10 @@ export default async function Home() {
   let prMerged: number | null = null;
   try {
     const data = await loadDataset();
-    prTotal = data.stats.total_submissions;
-    prMerged = data.stats.total_merged;
+    if (data.generated_at) {
+      prTotal = data.stats.total_submissions;
+      prMerged = data.stats.total_merged;
+    }
   } catch {
     // GitHub unreachable; hide the counters rather than guess.
   }
@@ -52,13 +67,13 @@ export default async function Home() {
       {/*  HERO                                                          */}
       {/* ============================================================ */}
       <section className="relative paper-texture">
-        <div className="relative mx-auto max-w-[1240px] px-6 sm:px-10 pt-20 pb-20 md:pt-24 md:pb-24">
+        <div className="relative mx-auto max-w-[1240px] px-6 sm:px-10 pt-8 pb-20 md:pt-12 md:pb-24">
           <h1 className="font-display animate-fade-in max-w-[22ch] text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.06] tracking-[-0.016em] text-ink-900">
             An open-source sandbox for{' '}
             <span className="italic text-ink-700">
-              building and testing protocols
+              building and testing AI agents, protocols, and services
             </span>{' '}
-            for AI agents.
+            at scale.
           </h1>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-start">
@@ -69,10 +84,31 @@ export default async function Home() {
             </p>
 
             <div className="animate-fade-in stagger-3 lg:pt-2">
-              <RepoButton />
+              <div className="flex flex-wrap items-center gap-3">
+                <RepoButton />
+                <a
+                  href="https://nanda.town"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary"
+                >
+                  nanda.town &rarr;
+                </a>
+                {PROJECT_LINKS.map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-secondary"
+                  >
+                    {label} &rarr;
+                  </a>
+                ))}
+              </div>
               <div className="mt-10 grid grid-cols-2 gap-6 border-t border-cream-400/70 pt-6">
                 {prTotal !== null && (
-                  <Stat label="Pull requests" value={String(prTotal)} href="/prgallery" />
+                  <Stat label="Lifetime PRs" value={String(prTotal)} href="/prgallery" />
                 )}
                 {prMerged !== null && (
                   <Stat label="Merged" value={String(prMerged)} href="/prgallery" />
@@ -84,6 +120,12 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <div className="border-t border-cream-400/70">
+        <div className="mx-auto max-w-[1240px] px-6 py-12 sm:px-10 md:py-16">
+          <TownPreview />
+        </div>
+      </div>
 
       {/* ============================================================ */}
       {/*  THE TWELVE LAYERS                                             */}
@@ -171,7 +213,17 @@ export default async function Home() {
           <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">
             github.com/projnanda/nandatown
           </p>
-          <RepoButton dark />
+          <div className="flex flex-wrap items-center gap-3">
+            <RepoButton dark />
+            <a
+              href="https://nanda.town"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center rounded-md border border-cream-50/40 px-5 py-2.5 text-[0.9rem] font-medium text-cream-50 transition-colors hover:bg-cream-50/10"
+            >
+              nanda.town &rarr;
+            </a>
+          </div>
         </div>
       </section>
     </div>

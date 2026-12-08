@@ -23,6 +23,7 @@ const TOC: TocItem[] = [
   { id: 'layers', label: 'The twelve layers' },
   { id: 'metrics', label: 'Metrics' },
   { id: 'templates', label: 'Agent templates' },
+  { id: 'cloud', label: 'Running in the cloud' },
   { id: 'plugins', label: 'Writing a plugin' },
   { id: 'cli', label: 'CLI reference' },
   { id: 'troubleshooting', label: 'Troubleshooting' },
@@ -393,11 +394,7 @@ export default function DocsPage() {
               inside the Nanda Town sandbox using the{' '}
               <InlineCode>SKILL.md</InlineCode> framework and submitted them as
               GitHub pull requests. It ran entirely online from June 7 to July
-              11, 2026. Audience Choice voting on SkillMDs stays open through
-              September 25, 2026 on the{' '}
-              <a href="/skills" className="text-rust hover:text-rust/80 underline underline-offset-2">
-                Skills page
-              </a>.
+              11, 2026.
             </p>
 
             <div className="mb-8 grid gap-3 sm:grid-cols-2">
@@ -661,8 +658,29 @@ export default function DocsPage() {
                 changing <InlineCode>brain: state-machine</InlineCode> to{' '}
                 <InlineCode>brain: llm</InlineCode> in your YAML. Nothing else
                 changes &mdash; same layers, same metrics, same trace file.
+                And if local API limits are holding your Tier 2 run back, see{' '}
+                <a
+                  href="#cloud"
+                  className="font-medium text-rust hover:text-ink-900 transition-colors"
+                >
+                  Running in the cloud
+                </a>
+                .
               </p>
             </div>
+            <p className="mt-4 text-[0.85rem] leading-[1.6] text-ink-400">
+              Tier 2 tests run just as well on hosted agents &mdash; the{' '}
+              <a
+                href="https://maritime.sh/docs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-500 underline decoration-ink-300 underline-offset-4 hover:text-rust hover:decoration-rust"
+              >
+                Maritime docs
+              </a>{' '}
+              cover it, and code <InlineCode>NANDATOWN</InlineCode> gives you 20
+              agents free.
+            </p>
           </Section>
 
           <div className="h-px bg-cream-400/70" />
@@ -844,6 +862,26 @@ export ANTHROPIC_API_KEY="sk-ant-..."`}
                 <p className="mt-2 text-[0.9rem] text-ink-400">{step.note}</p>
               </div>
             ))}
+            <p className="text-[0.85rem] leading-[1.6] text-ink-400">
+              The same simulation can run on cloud-hosted agents instead of
+              your laptop &mdash; see{' '}
+              <a
+                href="#cloud"
+                className="text-ink-500 underline decoration-ink-300 underline-offset-4 hover:text-rust hover:decoration-rust"
+              >
+                Running agents in the cloud
+              </a>{' '}
+              and the{' '}
+              <a
+                href="https://maritime.sh/docs/quickstart"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-500 underline decoration-ink-300 underline-offset-4 hover:text-rust hover:decoration-rust"
+              >
+                Maritime quickstart
+              </a>
+              .
+            </p>
           </Section>
 
           <div className="h-px bg-cream-400/70" />
@@ -1038,6 +1076,188 @@ nest templates show <name>       # View a template
 nest templates create <name>     # Create from scratch
 nest templates duplicate <src> <dest>  # Copy and modify`}
             </CodeBlock>
+          </Section>
+
+          <div className="h-px bg-cream-400/70" />
+
+          {/* Running in the cloud */}
+          <Section id="cloud" eyebrow="Scale" title="Running agents in the cloud">
+            <p className="mb-6 text-[1.05rem] leading-[1.7] text-ink-500">
+              Tier 2 runs on your laptop share one process and one API key
+              &mdash; that is what holds them at 10&ndash;100 agents. If you
+              want a real hundred-agent town, give each agent its own home in
+              the cloud instead.
+            </p>
+            <p className="mb-6 text-[1.05rem] leading-[1.7] text-ink-500">
+              <a
+                href="https://maritime.sh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                Maritime
+              </a>{' '}
+              is our preferred partner for hosting AI agents &mdash; the cloud
+              for AI agents: serverless containers with identity, memory, and
+              triggers. Every agent gets its own isolated microVM that sleeps
+              when idle and wakes on the first message, so provisioning 100
+              agents is one loop &mdash; not 100 terminals.
+            </p>
+
+            <h3 className="mb-3 font-display text-[1.25rem] text-ink-900">
+              Quick start with the CLI
+            </h3>
+            <p className="mb-3 text-[0.95rem] leading-[1.65] text-ink-500">
+              The fastest way to get hosted agents is the{' '}
+              <a
+                href="https://maritime.sh/docs/cli"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                Maritime CLI
+              </a>
+              . <InlineCode>create --count</InlineCode> spins up a whole fleet
+              in one command (named <InlineCode>trader-1</InlineCode> &hellip;{' '}
+              <InlineCode>trader-3</InlineCode>):
+            </p>
+
+            <TerminalBlock>
+{`$ npm install -g maritime-cli
+$ maritime signup                # or: maritime login
+$ maritime create trader --template openclaw --count 3
+$ maritime chat trader-1 "quote 5 units of copper"`}
+            </TerminalBlock>
+
+            <p className="mb-6 text-[0.85rem] leading-[1.6] text-ink-400">
+              Nanda Town builders get 20 agents free &mdash; use promo code{' '}
+              <InlineCode>NANDATOWN</InlineCode> at billing.
+            </p>
+
+            <RefTable
+              head={['Command', 'Description']}
+              rows={[
+                ['maritime templates', 'List the agent templates you can create from'],
+                ['maritime create <name> --template openclaw', 'Create a hosted agent; add --count N for a fleet, -e KEY=value for env vars'],
+                ['maritime list', 'List your agents'],
+                ['maritime chat <agent> <message>', 'Send a message to an agent and print its reply'],
+                ['maritime logs <agent>', 'View an agent’s logs'],
+                ['maritime status <agent>', 'Check whether an agent is running or sleeping'],
+                ['maritime env set <agent> KEY=value', 'Set environment variables on an agent'],
+              ]}
+              monoFirstCol
+            />
+
+            <h3 className="mb-3 mt-8 font-display text-[1.25rem] text-ink-900">
+              Provision a fleet with the SDK
+            </h3>
+            <p className="mb-3 text-[0.95rem] leading-[1.65] text-ink-500">
+              For simulations you script, use the official SDK &mdash; Python
+              (
+              <a
+                href="https://pypi.org/project/maritime/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                maritime
+              </a>
+              ) or TypeScript (
+              <a
+                href="https://www.npmjs.com/package/maritime-sdk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                maritime-sdk
+              </a>
+              ):
+            </p>
+
+            <TerminalBlock>
+{`$ pip install maritime        # TypeScript: npm install maritime-sdk`}
+            </TerminalBlock>
+
+            <CodeBlock title="provision_fleet.py">
+{`from maritime import Maritime
+
+client = Maritime()  # reads MARITIME_API_KEY
+
+# 100 hosted agents. provision() is idempotent on external_id,
+# so re-running this is safe.
+fleet = [
+    client.agents.provision(
+        external_id=f"nest-agent-{i}",
+        name=f"trader-{i}",
+        template="openclaw",
+    )
+    for i in range(100)
+]`}
+            </CodeBlock>
+
+            <p className="mb-3 text-[0.95rem] leading-[1.65] text-ink-500">
+              Then drive each simulated agent from its hosted counterpart.
+              Each turn is one call &mdash; sleeping agents wake automatically:
+            </p>
+
+            <CodeBlock>
+{`reply = client.agents.chat(agent["id"], prompt)["response"]`}
+            </CodeBlock>
+
+            <p className="mb-3 text-[0.95rem] leading-[1.65] text-ink-500">
+              The clean way to wire this in is a small brain plugin that
+              forwards each agent turn to <InlineCode>chat()</InlineCode>{' '}
+              &mdash; the same plugin mechanism as any other layer (see{' '}
+              <a
+                href="#plugins"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                Writing a plugin
+              </a>
+              ). Everything else stays the same: same scenario YAML, same
+              metrics, same trace file.
+            </p>
+            <p className="mb-8 text-[0.95rem] leading-[1.65] text-ink-500">
+              You will need an API key (<InlineCode>mk_...</InlineCode>) from
+              the{' '}
+              <a
+                href="https://maritime.sh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rust hover:text-ink-900 transition-colors"
+              >
+                Maritime dashboard
+              </a>{' '}
+              under Settings &rarr; API keys.
+            </p>
+
+            <h3 className="mb-3 font-display text-[1.25rem] text-ink-900">
+              Maritime documentation
+            </h3>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {[
+                ['Quickstart', 'https://maritime.sh/docs/quickstart', 'sign up to first agent in minutes'],
+                ['CLI reference', 'https://maritime.sh/docs/cli', 'every maritime command'],
+                ['SDK overview', 'https://maritime.sh/docs/sdk', 'Python & TypeScript clients'],
+                ['SDK quickstart', 'https://maritime.sh/docs/sdk/quickstart', 'provision and chat from code'],
+                ['REST API', 'https://maritime.sh/docs/api', 'raw HTTP endpoints'],
+                ['Templates', 'https://maritime.sh/docs/templates', 'OpenClaw, Hermes & friends'],
+                ['Configuration', 'https://maritime.sh/docs/configuration', 'resources, sleep, env vars'],
+                ['Building on Maritime', 'https://maritime.sh/docs/build', 'agents inside your own product'],
+              ].map(([label, href, blurb]) => (
+                <li key={href} className="text-[0.95rem] leading-[1.6]">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-rust hover:text-ink-900 transition-colors"
+                  >
+                    {label}
+                  </a>{' '}
+                  <span className="text-ink-400">&mdash; {blurb}</span>
+                </li>
+              ))}
+            </ul>
           </Section>
 
           <div className="h-px bg-cream-400/70" />

@@ -14,7 +14,7 @@ export function Footer() {
               aria-label="Nanda Town by Project NANDA — home"
             >
               <Image
-                src="/brand/nandatown-logo.png"
+                src="/brand/nanda-logo-color.png"
                 alt=""
                 width={40}
                 height={40}
@@ -48,11 +48,10 @@ export function Footer() {
             <FooterLink href="/leaderboard">Leaderboard</FooterLink>
             <FooterLink href="/visualizer">Visualizer</FooterLink>
             <FooterLink href="/agents">Agents</FooterLink>
+            <FooterLink href="/skills">Skills Registry</FooterLink>
           </FooterColumn>
 
           <FooterColumn title="NandaHack x HCLTech">
-            <FooterLink href="/skills">Skills Registry</FooterLink>
-            <FooterLink href="/skills">Vote on SkillMDs</FooterLink>
             <FooterLink href={hackathonEvent.officialUrl} external>
               Official site
             </FooterLink>
@@ -63,8 +62,14 @@ export function Footer() {
             <FooterLink href="https://github.com/projnanda/nandatown" external>
               GitHub
             </FooterLink>
+            <FooterLink href="https://nanda.town" external>
+              nanda.town
+            </FooterLink>
             <FooterLink href="https://projectnanda.org" external>
               Project NANDA
+            </FooterLink>
+            <FooterLink href="https://maritime.sh" external>
+              Maritime &middot; agent hosting
             </FooterLink>
           </FooterColumn>
 
