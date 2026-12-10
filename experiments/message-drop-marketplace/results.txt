@@ -1,0 +1,58 @@
+Baseline: nest run marketplace (failures.message_drop: 0.0)
+========================================================
+Metrics:
+  agent_count          100.0000
+  deal_rate            0.5320
+  delivery_rate        1.0000
+  dropped_count        0.0000
+  mean_rounds_to_deal  1.0226
+  message_count        2000.0000
+  rejection_rate       0.4680
+  success_rate         1.0000
+  unique_pairs         467.0000
+
+Validators:
+  PASS marketplace_no_double_sell   - checked 266 sales
+  PASS marketplace_all_responded    - all 500 requests answered
+  PASS marketplace_price_agreement
+
+nest inspect: 2200 events, 1000 correlation ids, 1000 send / 1000 receive,
+buyers each issued exactly 10 buy requests (500 buyer-initiated corrs total).
+
+
+Modified: nest run experiments/message-drop-marketplace/scenario.yaml
+(failures.message_drop: 0.05, everything else identical, same seed=42)
+========================================================
+Metrics:
+  agent_count          100.0000
+  deal_rate            0.5724
+  delivery_rate        0.9410
+  dropped_count        35.0000
+  mean_rounds_to_deal  1.0115
+  message_count        1151.0000
+  rejection_rate       0.3783
+  success_rate         0.9410
+  unique_pairs         286.0000
+
+Validators:
+  PASS marketplace_no_double_sell   - checked 174 sales
+  FAIL marketplace_all_responded    - 15 unanswered buy requests
+  PASS marketplace_price_agreement
+
+nest inspect: 1386 events, 593 correlation ids (all length 2: one send +
+one receive/dropped), 593 send / 558 receive / 35 dropped.
+Only 304 of the 500 possible buyer-initiated requests were ever sent;
+per-buyer request counts range from 2 to 10 instead of a uniform 10.
+
+
+Root-cause check (raw trace inspection)
+========================================================
+Example, buyer-1 (traces/marketplace_drop05.jsonl):
+  corr-2:  buyer-1 -> seller-25  buy   (delivered, sale confirmed)
+  corr-97: buyer-1 -> seller-35  buy   (DROPPED)
+  buyer-1: stop   <- no further buy requests issued (would have been 8 more)
+
+The reference "state-machine" buyer brain sends its next buy request only
+after resolving the previous one. It has no timeout/retry for a dropped
+message, so a dropped buy request permanently ends that buyer's session
+instead of just losing that one round.
