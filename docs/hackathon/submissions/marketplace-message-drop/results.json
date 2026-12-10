@@ -1,0 +1,1280 @@
+{
+ "design": {
+  "conditions": {
+   "baseline": "scenarios/marketplace.yaml",
+   "drop05": "scenarios/marketplace_drop05.yaml"
+  },
+  "seeds": [
+   42,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "n": 30,
+  "ci": "mean +/- t(0.975, df=29) * sd / sqrt(30)"
+ },
+ "summary": {
+  "buys": {
+   "baseline": [
+    500.0,
+    0.0
+   ],
+   "drop05": [
+    323.93333333333334,
+    10.730090100245523
+   ],
+   "paired_diff": [
+    -176.06666666666666,
+    10.730090100245523
+   ]
+  },
+  "solds": {
+   "baseline": [
+    265.06666666666666,
+    2.9690503622606075
+   ],
+   "drop05": [
+    184.06666666666666,
+    6.0210621649232055
+   ],
+   "paired_diff": [
+    -81.0,
+    6.866318024850787
+   ]
+  },
+  "rejects": {
+   "baseline": [
+    234.93333333333334,
+    2.9690503622606075
+   ],
+   "drop05": [
+    123.2,
+    6.002244883681286
+   ],
+   "paired_diff": [
+    -111.73333333333333,
+    5.373058007549371
+   ]
+  },
+  "unanswered": {
+   "baseline": [
+    0.0,
+    0.0
+   ],
+   "drop05": [
+    16.666666666666668,
+    1.1448529578156128
+   ],
+   "paired_diff": [
+    16.666666666666668,
+    1.1448529578156128
+   ]
+  },
+  "messages": {
+   "baseline": [
+    2000.0,
+    0.0
+   ],
+   "drop05": [
+    1229.6666666666667,
+    45.829374050097556
+   ],
+   "paired_diff": [
+    -770.3333333333334,
+    45.829374050097556
+   ]
+  },
+  "dropped": {
+   "baseline": [
+    0.0,
+    0.0
+   ],
+   "drop05": [
+    32.733333333333334,
+    1.712186760232571
+   ],
+   "paired_diff": [
+    32.733333333333334,
+    1.712186760232571
+   ]
+  },
+  "stalled_buyers": {
+   "baseline": [
+    0.0,
+    0.0
+   ],
+   "drop05": [
+    32.733333333333334,
+    1.712186760232571
+   ],
+   "paired_diff": [
+    32.733333333333334,
+    1.712186760232571
+   ]
+  },
+  "mean_rounds": {
+   "baseline": [
+    10.0,
+    0.0
+   ],
+   "drop05": [
+    5.824,
+    0.24531693230097917
+   ],
+   "paired_diff": [
+    -4.176,
+    0.24531693230097917
+   ]
+  },
+  "deal_rate": {
+   "baseline": [
+    0.5301333333333333,
+    0.005938100724521214
+   ],
+   "drop05": [
+    0.5684806286844009,
+    0.005530324538796718
+   ],
+   "paired_diff": [
+    0.03834729535106746,
+    0.005340348464365142
+   ]
+  },
+  "delivery_rate": {
+   "baseline": [
+    1.0,
+    0.0
+   ],
+   "drop05": [
+    0.9470920071851545,
+    0.004487187636379053
+   ],
+   "paired_diff": [
+    -0.052907992814845484,
+    0.004487187636379053
+   ]
+  },
+  "price_mean": {
+   "baseline": [
+    65.1705912547602,
+    0.4933571131608952
+   ],
+   "drop05": [
+    64.92913153781916,
+    0.7527346131943933
+   ],
+   "paired_diff": [
+    -0.24145971694104443,
+    0.5082088248458819
+   ]
+  },
+  "price_sd": {
+   "baseline": [
+    21.969308868561765,
+    0.2400068827558358
+   ],
+   "drop05": [
+    21.99341810236207,
+    0.37920082387696685
+   ],
+   "paired_diff": [
+    0.024109233800304962,
+    0.3034390214739887
+   ]
+  }
+ },
+ "validator_failed_seeds": {
+  "baseline": {},
+  "drop05": {
+   "marketplace_all_responded": 30
+  }
+ },
+ "seed42": {
+  "per_product_prices_baseline": {
+   "product-0": {
+    "n": 27.0,
+    "mean": 50,
+    "sd": 0.0,
+    "min": 50.0,
+    "max": 50.0
+   },
+   "product-1": {
+    "n": 25.0,
+    "mean": 68.12,
+    "sd": 24.35556062449258,
+    "min": 31.0,
+    "max": 99.0
+   },
+   "product-2": {
+    "n": 24.0,
+    "mean": 60.916666666666664,
+    "sd": 24.712110508758684,
+    "min": 17.0,
+    "max": 99.0
+   },
+   "product-3": {
+    "n": 26.0,
+    "mean": 55.96153846153846,
+    "sd": 22.832399381984835,
+    "min": 19.0,
+    "max": 99.0
+   },
+   "product-4": {
+    "n": 30.0,
+    "mean": 64.8,
+    "sd": 21.538097761232624,
+    "min": 13.0,
+    "max": 99.0
+   },
+   "product-5": {
+    "n": 21.0,
+    "mean": 66.23809523809524,
+    "sd": 21.11138262147878,
+    "min": 31.0,
+    "max": 96.0
+   },
+   "product-6": {
+    "n": 30.0,
+    "mean": 61.56666666666667,
+    "sd": 24.48318681833738,
+    "min": 14.0,
+    "max": 98.0
+   },
+   "product-7": {
+    "n": 27.0,
+    "mean": 64.4074074074074,
+    "sd": 22.238669127409683,
+    "min": 25.0,
+    "max": 99.0
+   },
+   "product-8": {
+    "n": 28.0,
+    "mean": 66.85714285714286,
+    "sd": 23.270891507082222,
+    "min": 16.0,
+    "max": 100.0
+   },
+   "product-9": {
+    "n": 28.0,
+    "mean": 68.28571428571429,
+    "sd": 19.54075919306284,
+    "min": 39.0,
+    "max": 96.0
+   }
+  },
+  "trace_sha256_baseline": "54c0870fbf7c2700f1dd73210131444d20066b47b091ae18c987d7773cf56e9d",
+  "validator_detail_drop05": [
+   "marketplace_all_responded: 15 unanswered buy requests"
+  ],
+  "per_product_prices_drop05": {
+   "product-0": {
+    "n": 24.0,
+    "mean": 50,
+    "sd": 0.0,
+    "min": 50.0,
+    "max": 50.0
+   },
+   "product-1": {
+    "n": 21.0,
+    "mean": 63.61904761904762,
+    "sd": 24.483619402523374,
+    "min": 31.0,
+    "max": 99.0
+   },
+   "product-2": {
+    "n": 21.0,
+    "mean": 61.857142857142854,
+    "sd": 24.916431755541794,
+    "min": 17.0,
+    "max": 99.0
+   },
+   "product-3": {
+    "n": 18.0,
+    "mean": 56.05555555555556,
+    "sd": 22.009282058532172,
+    "min": 19.0,
+    "max": 99.0
+   },
+   "product-4": {
+    "n": 22.0,
+    "mean": 64.63636363636364,
+    "sd": 23.384051248957114,
+    "min": 13.0,
+    "max": 99.0
+   },
+   "product-5": {
+    "n": 14.0,
+    "mean": 59.92857142857143,
+    "sd": 19.076623978513137,
+    "min": 31.0,
+    "max": 95.0
+   },
+   "product-6": {
+    "n": 15.0,
+    "mean": 61.266666666666666,
+    "sd": 21.621638191756844,
+    "min": 31.0,
+    "max": 98.0
+   },
+   "product-7": {
+    "n": 14.0,
+    "mean": 62.785714285714285,
+    "sd": 23.534519888317806,
+    "min": 28.0,
+    "max": 99.0
+   },
+   "product-8": {
+    "n": 12.0,
+    "mean": 65,
+    "sd": 26.430010490831336,
+    "min": 16.0,
+    "max": 96.0
+   },
+   "product-9": {
+    "n": 13.0,
+    "mean": 79.61538461538461,
+    "sd": 17.666061915145196,
+    "min": 42.0,
+    "max": 99.0
+   }
+  },
+  "trace_sha256_drop05": "29015428ffaaa4cbe92e455609c31706e47acc1497094a87beaa8b54bfc3bfda",
+  "stall_forensics_drop05": {
+   "response_dropped": 20,
+   "buy_dropped": 15,
+   "other": 0
+  }
+ },
+ "per_run": {
+  "baseline": [
+   {
+    "seed": 42.0,
+    "buys": 500.0,
+    "solds": 266.0,
+    "rejects": 234.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.532,
+    "delivery_rate": 1.0,
+    "price_mean": 64.1213389121339,
+    "price_sd": 22.66243710068798
+   },
+   {
+    "seed": 1.0,
+    "buys": 500.0,
+    "solds": 259.0,
+    "rejects": 241.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.518,
+    "delivery_rate": 1.0,
+    "price_mean": 64.00873362445415,
+    "price_sd": 22.401047764181005
+   },
+   {
+    "seed": 2.0,
+    "buys": 500.0,
+    "solds": 265.0,
+    "rejects": 235.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.53,
+    "delivery_rate": 1.0,
+    "price_mean": 65.70258620689656,
+    "price_sd": 20.973336860963382
+   },
+   {
+    "seed": 3.0,
+    "buys": 500.0,
+    "solds": 247.0,
+    "rejects": 253.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.494,
+    "delivery_rate": 1.0,
+    "price_mean": 65.98181818181818,
+    "price_sd": 22.304649398880358
+   },
+   {
+    "seed": 4.0,
+    "buys": 500.0,
+    "solds": 249.0,
+    "rejects": 251.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.498,
+    "delivery_rate": 1.0,
+    "price_mean": 64.03636363636363,
+    "price_sd": 21.57578859238166
+   },
+   {
+    "seed": 5.0,
+    "buys": 500.0,
+    "solds": 258.0,
+    "rejects": 242.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.516,
+    "delivery_rate": 1.0,
+    "price_mean": 68.31063829787234,
+    "price_sd": 21.56527790521829
+   },
+   {
+    "seed": 6.0,
+    "buys": 500.0,
+    "solds": 260.0,
+    "rejects": 240.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.52,
+    "delivery_rate": 1.0,
+    "price_mean": 64.34347826086956,
+    "price_sd": 22.008916932236648
+   },
+   {
+    "seed": 7.0,
+    "buys": 500.0,
+    "solds": 258.0,
+    "rejects": 242.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.516,
+    "delivery_rate": 1.0,
+    "price_mean": 65.98684210526316,
+    "price_sd": 22.12529006517997
+   },
+   {
+    "seed": 8.0,
+    "buys": 500.0,
+    "solds": 273.0,
+    "rejects": 227.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.546,
+    "delivery_rate": 1.0,
+    "price_mean": 66.99590163934427,
+    "price_sd": 22.850830990611232
+   },
+   {
+    "seed": 9.0,
+    "buys": 500.0,
+    "solds": 265.0,
+    "rejects": 235.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.53,
+    "delivery_rate": 1.0,
+    "price_mean": 66.56302521008404,
+    "price_sd": 22.017499237334572
+   },
+   {
+    "seed": 10.0,
+    "buys": 500.0,
+    "solds": 263.0,
+    "rejects": 237.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.526,
+    "delivery_rate": 1.0,
+    "price_mean": 65.97854077253218,
+    "price_sd": 23.446094879592557
+   },
+   {
+    "seed": 11.0,
+    "buys": 500.0,
+    "solds": 260.0,
+    "rejects": 240.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.52,
+    "delivery_rate": 1.0,
+    "price_mean": 64.20851063829787,
+    "price_sd": 21.86133289571911
+   },
+   {
+    "seed": 12.0,
+    "buys": 500.0,
+    "solds": 269.0,
+    "rejects": 231.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.538,
+    "delivery_rate": 1.0,
+    "price_mean": 64.92946058091286,
+    "price_sd": 22.970433970457503
+   },
+   {
+    "seed": 13.0,
+    "buys": 500.0,
+    "solds": 270.0,
+    "rejects": 230.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.54,
+    "delivery_rate": 1.0,
+    "price_mean": 63.68181818181818,
+    "price_sd": 21.906487415178393
+   },
+   {
+    "seed": 14.0,
+    "buys": 500.0,
+    "solds": 274.0,
+    "rejects": 226.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.548,
+    "delivery_rate": 1.0,
+    "price_mean": 64.1188524590164,
+    "price_sd": 21.726465748116237
+   },
+   {
+    "seed": 15.0,
+    "buys": 500.0,
+    "solds": 268.0,
+    "rejects": 232.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.536,
+    "delivery_rate": 1.0,
+    "price_mean": 65.0376569037657,
+    "price_sd": 22.651605123145238
+   },
+   {
+    "seed": 16.0,
+    "buys": 500.0,
+    "solds": 282.0,
+    "rejects": 218.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.564,
+    "delivery_rate": 1.0,
+    "price_mean": 65.76744186046511,
+    "price_sd": 23.155710989021962
+   },
+   {
+    "seed": 17.0,
+    "buys": 500.0,
+    "solds": 265.0,
+    "rejects": 235.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.53,
+    "delivery_rate": 1.0,
+    "price_mean": 65.13247863247864,
+    "price_sd": 21.884293185995624
+   },
+   {
+    "seed": 18.0,
+    "buys": 500.0,
+    "solds": 267.0,
+    "rejects": 233.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.534,
+    "delivery_rate": 1.0,
+    "price_mean": 66.91596638655462,
+    "price_sd": 21.226557615832924
+   },
+   {
+    "seed": 19.0,
+    "buys": 500.0,
+    "solds": 266.0,
+    "rejects": 234.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.532,
+    "delivery_rate": 1.0,
+    "price_mean": 62.92307692307692,
+    "price_sd": 21.91170492703633
+   },
+   {
+    "seed": 20.0,
+    "buys": 500.0,
+    "solds": 270.0,
+    "rejects": 230.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.54,
+    "delivery_rate": 1.0,
+    "price_mean": 64.79253112033194,
+    "price_sd": 21.175420751035915
+   },
+   {
+    "seed": 21.0,
+    "buys": 500.0,
+    "solds": 254.0,
+    "rejects": 246.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.508,
+    "delivery_rate": 1.0,
+    "price_mean": 64.54824561403508,
+    "price_sd": 22.500559885177445
+   },
+   {
+    "seed": 22.0,
+    "buys": 500.0,
+    "solds": 268.0,
+    "rejects": 232.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.536,
+    "delivery_rate": 1.0,
+    "price_mean": 66.08823529411765,
+    "price_sd": 21.24293350450668
+   },
+   {
+    "seed": 23.0,
+    "buys": 500.0,
+    "solds": 269.0,
+    "rejects": 231.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.538,
+    "delivery_rate": 1.0,
+    "price_mean": 66.82448979591837,
+    "price_sd": 21.517382704400678
+   },
+   {
+    "seed": 24.0,
+    "buys": 500.0,
+    "solds": 273.0,
+    "rejects": 227.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.546,
+    "delivery_rate": 1.0,
+    "price_mean": 67.35102040816327,
+    "price_sd": 21.107823528692727
+   },
+   {
+    "seed": 25.0,
+    "buys": 500.0,
+    "solds": 266.0,
+    "rejects": 234.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.532,
+    "delivery_rate": 1.0,
+    "price_mean": 63.07983193277311,
+    "price_sd": 21.49747146286113
+   },
+   {
+    "seed": 26.0,
+    "buys": 500.0,
+    "solds": 264.0,
+    "rejects": 236.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.528,
+    "delivery_rate": 1.0,
+    "price_mean": 64.9353448275862,
+    "price_sd": 21.238292437986747
+   },
+   {
+    "seed": 27.0,
+    "buys": 500.0,
+    "solds": 282.0,
+    "rejects": 218.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.564,
+    "delivery_rate": 1.0,
+    "price_mean": 64.30196078431372,
+    "price_sd": 22.115814434668515
+   },
+   {
+    "seed": 28.0,
+    "buys": 500.0,
+    "solds": 258.0,
+    "rejects": 242.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.516,
+    "delivery_rate": 1.0,
+    "price_mean": 64.55411255411255,
+    "price_sd": 21.968858749431977
+   },
+   {
+    "seed": 29.0,
+    "buys": 500.0,
+    "solds": 264.0,
+    "rejects": 236.0,
+    "unanswered": 0.0,
+    "messages": 2000.0,
+    "dropped": 0.0,
+    "stalled_buyers": 0.0,
+    "mean_rounds": 10.0,
+    "deal_rate": 0.528,
+    "delivery_rate": 1.0,
+    "price_mean": 63.8974358974359,
+    "price_sd": 21.488947000320152
+   }
+  ],
+  "drop05": [
+   {
+    "seed": 42.0,
+    "buys": 304.0,
+    "solds": 174.0,
+    "rejects": 115.0,
+    "unanswered": 15.0,
+    "messages": 1151.0,
+    "dropped": 35.0,
+    "stalled_buyers": 35.0,
+    "mean_rounds": 5.38,
+    "deal_rate": 0.5723684210526315,
+    "delivery_rate": 0.9409780775716695,
+    "price_mean": 63.45333333333333,
+    "price_sd": 22.993312907859693
+   },
+   {
+    "seed": 1.0,
+    "buys": 337.0,
+    "solds": 193.0,
+    "rejects": 127.0,
+    "unanswered": 17.0,
+    "messages": 1281.0,
+    "dropped": 33.0,
+    "stalled_buyers": 33.0,
+    "mean_rounds": 6.08,
+    "deal_rate": 0.5727002967359051,
+    "delivery_rate": 0.9497716894977168,
+    "price_mean": 61.86503067484663,
+    "price_sd": 22.98000078904449
+   },
+   {
+    "seed": 2.0,
+    "buys": 307.0,
+    "solds": 177.0,
+    "rejects": 109.0,
+    "unanswered": 21.0,
+    "messages": 1152.0,
+    "dropped": 34.0,
+    "stalled_buyers": 34.0,
+    "mean_rounds": 5.46,
+    "deal_rate": 0.5765472312703583,
+    "delivery_rate": 0.9426644182124789,
+    "price_mean": 66.32191780821918,
+    "price_sd": 20.903698709676288
+   },
+   {
+    "seed": 3.0,
+    "buys": 317.0,
+    "solds": 175.0,
+    "rejects": 125.0,
+    "unanswered": 17.0,
+    "messages": 1199.0,
+    "dropped": 35.0,
+    "stalled_buyers": 35.0,
+    "mean_rounds": 5.64,
+    "deal_rate": 0.5520504731861199,
+    "delivery_rate": 0.9432739059967585,
+    "price_mean": 65.63087248322148,
+    "price_sd": 21.6951697804188
+   },
+   {
+    "seed": 4.0,
+    "buys": 331.0,
+    "solds": 184.0,
+    "rejects": 133.0,
+    "unanswered": 14.0,
+    "messages": 1266.0,
+    "dropped": 30.0,
+    "stalled_buyers": 30.0,
+    "mean_rounds": 6.02,
+    "deal_rate": 0.5558912386706949,
+    "delivery_rate": 0.9537037037037037,
+    "price_mean": 64.7741935483871,
+    "price_sd": 21.126258784319482
+   },
+   {
+    "seed": 5.0,
+    "buys": 347.0,
+    "solds": 195.0,
+    "rejects": 138.0,
+    "unanswered": 14.0,
+    "messages": 1332.0,
+    "dropped": 28.0,
+    "stalled_buyers": 28.0,
+    "mean_rounds": 6.38,
+    "deal_rate": 0.5619596541786743,
+    "delivery_rate": 0.9588235294117647,
+    "price_mean": 69.74418604651163,
+    "price_sd": 22.140532567545456
+   },
+   {
+    "seed": 6.0,
+    "buys": 373.0,
+    "solds": 210.0,
+    "rejects": 153.0,
+    "unanswered": 10.0,
+    "messages": 1447.0,
+    "dropped": 25.0,
+    "stalled_buyers": 25.0,
+    "mean_rounds": 6.96,
+    "deal_rate": 0.5630026809651475,
+    "delivery_rate": 0.9660326086956522,
+    "price_mean": 63.98888888888889,
+    "price_sd": 22.461883017740725
+   },
+   {
+    "seed": 7.0,
+    "buys": 300.0,
+    "solds": 162.0,
+    "rejects": 121.0,
+    "unanswered": 17.0,
+    "messages": 1130.0,
+    "dropped": 36.0,
+    "stalled_buyers": 36.0,
+    "mean_rounds": 5.28,
+    "deal_rate": 0.54,
+    "delivery_rate": 0.9382504288164666,
+    "price_mean": 65.06766917293233,
+    "price_sd": 22.182164378071516
+   },
+   {
+    "seed": 8.0,
+    "buys": 358.0,
+    "solds": 209.0,
+    "rejects": 131.0,
+    "unanswered": 18.0,
+    "messages": 1369.0,
+    "dropped": 27.0,
+    "stalled_buyers": 27.0,
+    "mean_rounds": 6.62,
+    "deal_rate": 0.5837988826815642,
+    "delivery_rate": 0.9613180515759312,
+    "price_mean": 65.52486187845304,
+    "price_sd": 22.6295208032864
+   },
+   {
+    "seed": 9.0,
+    "buys": 292.0,
+    "solds": 167.0,
+    "rejects": 106.0,
+    "unanswered": 19.0,
+    "messages": 1093.0,
+    "dropped": 37.0,
+    "stalled_buyers": 37.0,
+    "mean_rounds": 5.1,
+    "deal_rate": 0.571917808219178,
+    "delivery_rate": 0.9345132743362832,
+    "price_mean": 66.12056737588652,
+    "price_sd": 21.488360695736446
+   },
+   {
+    "seed": 10.0,
+    "buys": 356.0,
+    "solds": 193.0,
+    "rejects": 146.0,
+    "unanswered": 17.0,
+    "messages": 1366.0,
+    "dropped": 24.0,
+    "stalled_buyers": 24.0,
+    "mean_rounds": 6.64,
+    "deal_rate": 0.5421348314606742,
+    "delivery_rate": 0.9654676258992806,
+    "price_mean": 66.44242424242424,
+    "price_sd": 22.811890223096995
+   },
+   {
+    "seed": 11.0,
+    "buys": 345.0,
+    "solds": 191.0,
+    "rejects": 140.0,
+    "unanswered": 14.0,
+    "messages": 1322.0,
+    "dropped": 30.0,
+    "stalled_buyers": 30.0,
+    "mean_rounds": 6.3,
+    "deal_rate": 0.553623188405797,
+    "delivery_rate": 0.9556213017751479,
+    "price_mean": 63.43712574850299,
+    "price_sd": 22.30553038295245
+   },
+   {
+    "seed": 12.0,
+    "buys": 345.0,
+    "solds": 195.0,
+    "rejects": 132.0,
+    "unanswered": 18.0,
+    "messages": 1312.0,
+    "dropped": 32.0,
+    "stalled_buyers": 32.0,
+    "mean_rounds": 6.26,
+    "deal_rate": 0.5652173913043478,
+    "delivery_rate": 0.9523809523809523,
+    "price_mean": 63.112426035502956,
+    "price_sd": 23.585566599456826
+   },
+   {
+    "seed": 13.0,
+    "buys": 299.0,
+    "solds": 176.0,
+    "rejects": 106.0,
+    "unanswered": 17.0,
+    "messages": 1125.0,
+    "dropped": 37.0,
+    "stalled_buyers": 37.0,
+    "mean_rounds": 5.24,
+    "deal_rate": 0.5886287625418061,
+    "delivery_rate": 0.9363166953528399,
+    "price_mean": 63.46308724832215,
+    "price_sd": 22.98075678249936
+   },
+   {
+    "seed": 14.0,
+    "buys": 262.0,
+    "solds": 148.0,
+    "rejects": 91.0,
+    "unanswered": 23.0,
+    "messages": 962.0,
+    "dropped": 40.0,
+    "stalled_buyers": 40.0,
+    "mean_rounds": 4.44,
+    "deal_rate": 0.5648854961832062,
+    "delivery_rate": 0.9201596806387226,
+    "price_mean": 65.83193277310924,
+    "price_sd": 19.069595699202317
+   },
+   {
+    "seed": 15.0,
+    "buys": 317.0,
+    "solds": 182.0,
+    "rejects": 114.0,
+    "unanswered": 21.0,
+    "messages": 1190.0,
+    "dropped": 36.0,
+    "stalled_buyers": 36.0,
+    "mean_rounds": 5.62,
+    "deal_rate": 0.5741324921135647,
+    "delivery_rate": 0.9412724306688418,
+    "price_mean": 61.07006369426752,
+    "price_sd": 21.83830868629639
+   },
+   {
+    "seed": 16.0,
+    "buys": 292.0,
+    "solds": 165.0,
+    "rejects": 103.0,
+    "unanswered": 24.0,
+    "messages": 1078.0,
+    "dropped": 42.0,
+    "stalled_buyers": 42.0,
+    "mean_rounds": 5.0,
+    "deal_rate": 0.565068493150685,
+    "delivery_rate": 0.925,
+    "price_mean": 65.4965034965035,
+    "price_sd": 23.59931788399352
+   },
+   {
+    "seed": 17.0,
+    "buys": 333.0,
+    "solds": 191.0,
+    "rejects": 126.0,
+    "unanswered": 16.0,
+    "messages": 1270.0,
+    "dropped": 30.0,
+    "stalled_buyers": 30.0,
+    "mean_rounds": 6.06,
+    "deal_rate": 0.5735735735735735,
+    "delivery_rate": 0.9538461538461539,
+    "price_mean": 65.77018633540372,
+    "price_sd": 22.19916902926914
+   },
+   {
+    "seed": 18.0,
+    "buys": 306.0,
+    "solds": 180.0,
+    "rejects": 108.0,
+    "unanswered": 18.0,
+    "messages": 1149.0,
+    "dropped": 39.0,
+    "stalled_buyers": 39.0,
+    "mean_rounds": 5.34,
+    "deal_rate": 0.5882352941176471,
+    "delivery_rate": 0.9343434343434344,
+    "price_mean": 66.29801324503312,
+    "price_sd": 21.58233682188184
+   },
+   {
+    "seed": 19.0,
+    "buys": 322.0,
+    "solds": 181.0,
+    "rejects": 125.0,
+    "unanswered": 16.0,
+    "messages": 1221.0,
+    "dropped": 35.0,
+    "stalled_buyers": 35.0,
+    "mean_rounds": 5.74,
+    "deal_rate": 0.562111801242236,
+    "delivery_rate": 0.9442675159235668,
+    "price_mean": 63.626666666666665,
+    "price_sd": 21.96658434396418
+   },
+   {
+    "seed": 20.0,
+    "buys": 380.0,
+    "solds": 224.0,
+    "rejects": 144.0,
+    "unanswered": 12.0,
+    "messages": 1468.0,
+    "dropped": 28.0,
+    "stalled_buyers": 28.0,
+    "mean_rounds": 7.04,
+    "deal_rate": 0.5894736842105263,
+    "delivery_rate": 0.9625668449197861,
+    "price_mean": 65.57360406091371,
+    "price_sd": 20.51407962753585
+   },
+   {
+    "seed": 21.0,
+    "buys": 355.0,
+    "solds": 192.0,
+    "rejects": 149.0,
+    "unanswered": 14.0,
+    "messages": 1367.0,
+    "dropped": 25.0,
+    "stalled_buyers": 25.0,
+    "mean_rounds": 6.6,
+    "deal_rate": 0.5408450704225352,
+    "delivery_rate": 0.9640804597701149,
+    "price_mean": 64.69822485207101,
+    "price_sd": 21.799629948182883
+   },
+   {
+    "seed": 22.0,
+    "buys": 321.0,
+    "solds": 189.0,
+    "rejects": 119.0,
+    "unanswered": 13.0,
+    "messages": 1225.0,
+    "dropped": 33.0,
+    "stalled_buyers": 33.0,
+    "mean_rounds": 5.76,
+    "deal_rate": 0.5887850467289719,
+    "delivery_rate": 0.9475357710651828,
+    "price_mean": 65.88125,
+    "price_sd": 22.182312596714635
+   },
+   {
+    "seed": 23.0,
+    "buys": 336.0,
+    "solds": 192.0,
+    "rejects": 127.0,
+    "unanswered": 17.0,
+    "messages": 1278.0,
+    "dropped": 32.0,
+    "stalled_buyers": 32.0,
+    "mean_rounds": 6.08,
+    "deal_rate": 0.5714285714285714,
+    "delivery_rate": 0.9511450381679389,
+    "price_mean": 67.81065088757397,
+    "price_sd": 21.35386950944031
+   },
+   {
+    "seed": 24.0,
+    "buys": 357.0,
+    "solds": 200.0,
+    "rejects": 141.0,
+    "unanswered": 16.0,
+    "messages": 1369.0,
+    "dropped": 27.0,
+    "stalled_buyers": 27.0,
+    "mean_rounds": 6.6,
+    "deal_rate": 0.5602240896358543,
+    "delivery_rate": 0.9613180515759312,
+    "price_mean": 67.55813953488372,
+    "price_sd": 20.31253158049204
+   },
+   {
+    "seed": 25.0,
+    "buys": 274.0,
+    "solds": 157.0,
+    "rejects": 102.0,
+    "unanswered": 15.0,
+    "messages": 1031.0,
+    "dropped": 35.0,
+    "stalled_buyers": 35.0,
+    "mean_rounds": 4.78,
+    "deal_rate": 0.572992700729927,
+    "delivery_rate": 0.9343339587242027,
+    "price_mean": 59.770992366412216,
+    "price_sd": 20.888555897169436
+   },
+   {
+    "seed": 26.0,
+    "buys": 317.0,
+    "solds": 178.0,
+    "rejects": 123.0,
+    "unanswered": 16.0,
+    "messages": 1202.0,
+    "dropped": 34.0,
+    "stalled_buyers": 34.0,
+    "mean_rounds": 5.66,
+    "deal_rate": 0.5615141955835962,
+    "delivery_rate": 0.9449838187702265,
+    "price_mean": 65.27027027027027,
+    "price_sd": 22.23883793842716
+   },
+   {
+    "seed": 27.0,
+    "buys": 310.0,
+    "solds": 184.0,
+    "rejects": 106.0,
+    "unanswered": 20.0,
+    "messages": 1166.0,
+    "dropped": 34.0,
+    "stalled_buyers": 34.0,
+    "mean_rounds": 5.52,
+    "deal_rate": 0.5935483870967742,
+    "delivery_rate": 0.9433333333333334,
+    "price_mean": 65.27848101265823,
+    "price_sd": 23.432481516789235
+   },
+   {
+    "seed": 28.0,
+    "buys": 336.0,
+    "solds": 188.0,
+    "rejects": 133.0,
+    "unanswered": 15.0,
+    "messages": 1282.0,
+    "dropped": 32.0,
+    "stalled_buyers": 32.0,
+    "mean_rounds": 6.08,
+    "deal_rate": 0.5595238095238095,
+    "delivery_rate": 0.9512937595129376,
+    "price_mean": 63.098765432098766,
+    "price_sd": 21.86156611500047
+   },
+   {
+    "seed": 29.0,
+    "buys": 289.0,
+    "solds": 170.0,
+    "rejects": 103.0,
+    "unanswered": 16.0,
+    "messages": 1087.0,
+    "dropped": 37.0,
+    "stalled_buyers": 37.0,
+    "mean_rounds": 5.04,
+    "deal_rate": 0.5882352941176471,
+    "delivery_rate": 0.9341637010676157,
+    "price_mean": 65.8936170212766,
+    "price_sd": 22.67871945479776
+   }
+  ]
+ }
+}
