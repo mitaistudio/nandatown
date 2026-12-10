@@ -8,7 +8,7 @@ balances, protocol layers, and all other scenario settings are fixed.
 ## Prediction
 
 Zac chose to test the auction deadline. Codex selected the 7.0-second value
-and [recorded the hypothesis](https://github.com/zacbaylis/nandatown/commit/32c2b0a)
+and [recorded the hypothesis](https://github.com/zacbaylis/nandatown/commit/32c2b0ada874a655664a7c742ffa0128208705fc)
 before either run. After receiving the auction announcement, the highest
 bidder waits 6.0 simulated seconds before sending its 950-cent bid. A wider
 window should let it arrive in time. The prediction was that bidder-late would
@@ -26,11 +26,12 @@ extended case because it expects exactly two accepted bids and a rejection.
 The [baseline events](baseline-events.jsonl#L4-L9) and
 [extended events](extended-events.jsonl#L4-L9) are verbatim excerpts from the
 original bundles. Matching the send and delivery by message ID shows that the
-950-cent bid arrived at time 6.7 in both runs. The auction opened at time 0.5.
-The 3.0-second window therefore closed at 3.5 in
-the baseline, so event `ev-52` records a rejection with reason `task closed`.
-The extended auction closed at 7.5, so `ev-33` records the bid as accepted
-and `ev-34` records its award at 950 cents. Times are rounded to one decimal.
+950-cent bid arrived at 6.7 simulated seconds in both runs, rounded to one
+decimal. Both auctions opened at 0.5, so `close_after` moved the cutoff
+from 3.5 to 7.5. Baseline event `ev-52` records the rejection with reason
+`task closed`. Extended events `ev-33` and `ev-34` record the accepted
+bid and the 950-cent award. The excerpts also show payment and delivery for
+each winner (baseline `ev-37` and `ev-47`, extended `ev-40` and `ev-50`).
 
 The [bidding check](https://github.com/mitaistudio/nandatown/blob/cd58d758b902d5091d131b85603f1787ad692a11/src/nandatown/sim/validators.py#L1072-L1077)
 checks the built-in example's expected bid count and rejection. Its predicate
@@ -67,3 +68,5 @@ verdict. The stage results are in `result.json` and the full trace is in
 
 Codex set up the fork, prepared the variant, ran and checked both simulations,
 and drafted this README with reference to NANDA Town's docs and source.
+Claude reviewed the evidence and suggested making the cutoff calculation
+and rounding explicit.
