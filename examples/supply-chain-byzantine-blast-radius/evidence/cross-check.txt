@@ -1,0 +1,21 @@
+# Cross-check: does the same 25% Byzantine fraction behave this way everywhere?
+
+## marketplace (100 agents, buyer/seller mesh), seed 3
+$ nest run marketplace --seed 3
+PASS marketplace_no_double_sell - checked 247 sales
+PASS marketplace_all_responded - all 500 requests answered
+PASS marketplace_price_agreement - 
+
+$ nest run ./marketplace_byzantine.yaml --seed 3     # byzantine_agents: 0.25
+PASS marketplace_no_double_sell - checked 91 sales
+FAIL marketplace_all_responded - 11 unanswered buy requests
+PASS marketplace_price_agreement - 
+
+## Flooring check: is a small fraction really small on a 4-agent scenario?
+$ nest run ./supply_chain_byzantine.yaml --seed 3    # with byzantine_agents: 0.01
+flipped: supplier-0
+delivered sends: 0
+
+packages/nest-core/nest_core/sim/simulator.py:252  n_byzantine = max(1, int(len(all_ids) * self._byzantine_fraction))
+int(4 * 0.01) == 0, so max(1, 0) == 1. On a 4-agent scenario any fraction
+in (0, 0.25] corrupts exactly one agent, which is 25% of the network.
