@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copy of the built-in `reputation` scenario with a single experimental change:
+#   failures.message_drop  0.0 -> 0.05
+# `name` and `output.trace` are renamed so this can coexist with the original.
+name: reputation_message_drop
+description: "reputation scenario under 5% message loss: does detection survive an unreliable network?"
+
+tier: 1
+seed: 42
+
+agents:
+  count: 21
+  brain: state-machine
+  roles:
+    - name: honest
+      count: 16
+    - name: malicious
+      count: 4
+    - name: observer
+      count: 1
+
+layers:
+  transport: in_memory
+  comms: nest_native
+  identity: did_key
+  registry: in_memory
+  auth: jwt
+  trust: score_average
+  payments: prepaid_credits
+  coordination: contract_net
+  negotiation: alternating_offers
+  memory: blackboard
+  privacy: noop
+  datafacts: datafacts_v1
+
+task:
+  type: reputation
+  config:
+    rounds: 5
+    malicious_fraction: 0.2
+
+failures:
+  message_drop: 0.05
+
+duration: "ticks: 10000"
+
+metrics:
+  - success_rate
+  - message_count
+  - agent_count
+
+output:
+  trace: ./traces/reputation_message_drop.jsonl
