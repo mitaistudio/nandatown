@@ -1,0 +1,7 @@
+[project]
+name = "my-payments"
+version = "0.1.0"
+dependencies = ["nest-sdk"]
+
+[project.entry-points."nest.plugins.payments"]
+flat_fee = "my_payments.plugin:FlatFeePayments"
