@@ -1,0 +1,2538 @@
+[
+ {
+  "quorum": 0.667,
+  "seed": 1,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 2,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 3,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 4,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   12,
+   11,
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 5,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 6,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 7,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 8,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 9,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 10,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   10,
+   8,
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 11,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 12,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 13,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 14,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 15,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 16,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 17,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 18,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 19,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 20,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 21,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 22,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 23,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 24,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 25,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 26,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 27,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 28,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   8,
+   11,
+   11,
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 29,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   11,
+   12,
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 30,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 31,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 32,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 33,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   10,
+   12,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 34,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 35,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 36,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 37,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 38,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 39,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 40,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 41,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 42,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 43,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   7,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 44,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 45,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 46,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   9,
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 47,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 48,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 49,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 50,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 51,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 52,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 53,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 54,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 55,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 56,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   11,
+   12,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 57,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 58,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   9,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 59,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 60,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   12,
+   18
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 61,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   9,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 62,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 63,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   10,
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 64,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 65,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 66,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 67,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 68,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   10,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 69,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 70,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 71,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 72,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 73,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 74,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 75,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 76,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 77,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 78,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 79,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   9,
+   18
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 80,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 81,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 82,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 83,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 84,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 85,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 86,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 87,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 88,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 89,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   9,
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 90,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   10,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 91,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 92,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 93,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 94,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 95,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 96,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   14
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 97,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   11,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 98,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   10,
+   12,
+   11,
+   12,
+   18
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 99,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   15
+  ]
+ },
+ {
+  "quorum": 0.667,
+  "seed": 100,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   8,
+   12,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 1,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   12,
+   12,
+   13,
+   9
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 2,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   15,
+   14,
+   14,
+   8
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 3,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   9,
+   14,
+   12,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 4,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   11,
+   11,
+   14,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 5,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   15,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 6,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 7,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 8,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   14,
+   14,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 9,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   14,
+   13,
+   14,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 10,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   10,
+   8,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 11,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 12,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 13,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   13,
+   13,
+   13,
+   18
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 14,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   14,
+   11,
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 15,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 16,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   14,
+   13,
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 17,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   13,
+   15,
+   14,
+   11
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 18,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   13,
+   13,
+   13,
+   12
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 19,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 20,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   14,
+   14,
+   14,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 21,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 22,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   10,
+   12,
+   13,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 23,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   14,
+   12,
+   14,
+   10
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 24,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 25,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 26,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 27,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   15,
+   14,
+   12,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 28,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   8,
+   11,
+   11,
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 29,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   12,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 30,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   15,
+   13,
+   13,
+   12
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 31,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   15,
+   12,
+   12,
+   11
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 32,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   14,
+   14,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 33,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   10,
+   12,
+   14,
+   13,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 34,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   13,
+   14,
+   13,
+   10
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 35,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   12,
+   12,
+   11,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 36,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   7,
+   12,
+   14,
+   12
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 37,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   11,
+   14,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 38,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   11,
+   14,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 39,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   14,
+   13,
+   13,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 40,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   13,
+   10,
+   15,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 41,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   13,
+   11,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 42,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   11,
+   13,
+   10,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 43,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   7,
+   14,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 44,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   14,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 45,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   12,
+   10,
+   9,
+   11
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 46,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   9,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 47,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   14,
+   15,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 48,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   13,
+   13,
+   11,
+   11
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 49,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   11,
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 50,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   14,
+   12,
+   14,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 51,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   15,
+   14,
+   15,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 52,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 53,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   13,
+   14,
+   11,
+   6
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 54,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   11,
+   13,
+   13,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 55,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   14,
+   10,
+   9,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 56,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   12,
+   15,
+   12,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 57,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   15,
+   15,
+   14,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 58,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   9,
+   15,
+   15,
+   12
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 59,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   13,
+   14,
+   15,
+   18
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 60,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   12,
+   12,
+   18
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 61,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   9,
+   13,
+   14,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 62,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 63,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   10,
+   11,
+   14,
+   11,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 64,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 65,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 66,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 67,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 68,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   10,
+   13,
+   12,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 69,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   13,
+   12,
+   10,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 70,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   15,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 71,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   13,
+   15,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 72,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 73,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   9,
+   13,
+   12,
+   10
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 74,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   11,
+   15,
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 75,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   14,
+   13,
+   13,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 76,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 77,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 78,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   10,
+   13,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 79,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   9,
+   18
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 80,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   13,
+   14,
+   14,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 81,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   13,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 82,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 83,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 84,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   15,
+   11,
+   14,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 85,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   14,
+   12,
+   14,
+   13
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 86,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   15,
+   15,
+   12,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 87,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   13,
+   15,
+   13,
+   13,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 88,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   12,
+   13,
+   11,
+   10,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 89,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   9,
+   14,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 90,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 4,
+  "rounds_tallied": 4,
+  "accepts": [
+   10,
+   13,
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 91,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 1,
+  "rounds_tallied": 1,
+  "accepts": [
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 92,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   11,
+   14,
+   13,
+   11
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 93,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   13,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 94,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 2,
+  "rounds_tallied": 2,
+  "accepts": [
+   14,
+   16
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 95,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   14,
+   12,
+   15,
+   10,
+   12
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 96,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 3,
+  "rounds_tallied": 3,
+  "accepts": [
+   14,
+   14,
+   17
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 97,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   11,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 98,
+  "drop": 0.0,
+  "committed": true,
+  "commit_round": 5,
+  "rounds_tallied": 5,
+  "accepts": [
+   10,
+   12,
+   11,
+   12,
+   18
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 99,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   15,
+   15,
+   11,
+   9,
+   15
+  ]
+ },
+ {
+  "quorum": 0.8,
+  "seed": 100,
+  "drop": 0.0,
+  "committed": false,
+  "commit_round": null,
+  "rounds_tallied": 5,
+  "accepts": [
+   8,
+   12,
+   15,
+   14,
+   14
+  ]
+ }
+]
