@@ -1,0 +1,25 @@
+NEST Trace Summary
+========================================
+  Total events:       410
+  Agents:             20
+  Messages:           370
+  Correlation IDs:    185
+  Duration:           0.0 ticks
+
+Event breakdown:
+  receive                 185
+  send                    185
+  start                    20
+  stop                     20
+
+Top agents by sends:
+  proposer-0           sent=  90  recv=   5
+  coordinator-0        sent=   5  recv=  90
+  voter-0              sent=   5  recv=   5
+  voter-1              sent=   5  recv=   5
+  voter-2              sent=   5  recv=   5
+  voter-3              sent=   5  recv=   5
+  voter-4              sent=   5  recv=   5
+  voter-5              sent=   5  recv=   5
+  voter-6              sent=   5  recv=   5
+  voter-7              sent=   5  recv=   5
