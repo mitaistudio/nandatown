@@ -1,0 +1,8 @@
+--- baseline (message_drop 0.0) ---
+PASS supply_chain_pipeline - all hops present
+PASS supply_chain_no_lost - 15/15 materials delivered
+
+--- experiment (message_drop 0.05) ---
+PASS supply_chain_pipeline - all hops present
+FAIL supply_chain_no_lost - 5 of 15 materials not delivered (round 1: 1 of 3; round 3: 1 of 3; round 4: 1 of 3; round 5: 2 of 3)
+
