@@ -1,0 +1,9 @@
+{"event_id":"ev-18","run_id":"sim-8985b0760738","at":0.5,"observer":"auctioneer","kind":"task_announced","subject":"auction-print-001","detail":{"spec":{"item":"print-001"},"rule":"highest"}}
+{"event_id":"ev-27","run_id":"sim-8985b0760738","at":1.7000000000000002,"observer":"bidder-x","kind":"bid_placed","subject":"auction-print-001","detail":{"cents":700}}
+{"event_id":"ev-30","run_id":"sim-8985b0760738","at":1.9,"observer":"bidder-y","kind":"bid_placed","subject":"auction-print-001","detail":{"cents":900}}
+{"event_id":"ev-31","run_id":"sim-8985b0760738","at":3.5,"observer":"auctioneer","kind":"task_awarded","subject":"auction-print-001","detail":{"winner":"bidder-y","cents":900,"rule":"highest","bids":{"bidder-x":700,"bidder-y":900}}}
+{"event_id":"ev-37","run_id":"sim-8985b0760738","at":3.6,"observer":"town","kind":"payment_settled","subject":"auction-print-001","detail":{"from":"bidder-y","to":"auctioneer","cents":900}}
+{"event_id":"ev-47","run_id":"sim-8985b0760738","at":3.8000000000000003,"observer":"town","kind":"message_delivered","subject":"m-11","detail":{"to":"bidder-y","kind":"item_delivery"}}
+{"event_id":"ev-50","run_id":"sim-8985b0760738","at":6.6,"observer":"bidder-late","kind":"message_sent","subject":"m-12","detail":{"to":"auctioneer","kind":"auction_bid","conversation":"c-11","body":{"task_id":"auction-print-001","cents":950}}}
+{"event_id":"ev-51","run_id":"sim-8985b0760738","at":6.699999999999999,"observer":"town","kind":"message_delivered","subject":"m-12","detail":{"to":"auctioneer","kind":"auction_bid"}}
+{"event_id":"ev-52","run_id":"sim-8985b0760738","at":6.699999999999999,"observer":"town","kind":"bid_rejected","subject":"auction-print-001","detail":{"bidder":"bidder-late","cents":950,"reason":"task closed"}}

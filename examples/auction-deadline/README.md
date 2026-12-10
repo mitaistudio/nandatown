@@ -1,16 +1,69 @@
 # How the auction deadline changes the winner
 
-## Prediction recorded before either run
+This experiment uses the built-in auction at [course commit cd58d75](https://github.com/mitaistudio/nandatown/commit/cd58d758b902d5091d131b85603f1787ad692a11).
+The [variant](auction.yaml) changes only the auctioneer's close window from
+3.0 to 7.0 simulated seconds. The seed (42), agents, bid values, bid delays,
+balances, protocol layers, and all other scenario settings are fixed.
 
-Zac chose the built-in auction. With Codex's help, the experiment changes the
-auctioneer's close window from 3.0 to 7.0 simulated time units. The course
-revision, seed (42), participants, bid values, bid delays, balances, layers,
-and all other scenario settings stay fixed.
+## Prediction
 
-The third bidder has the highest configured bid (950 cents) and waits 6.0 time
-units before sending it. I expect its bid to arrive after the original cutoff
-and before the extended cutoff. The winner should change from bidder-y
-(900 cents) to bidder-late (950 cents), with one settlement at the winning
-price and delivery to the winner in each run. I expect the stock bidding
-check to flag the extended run because it expects two accepted bids and a
-rejection.
+Zac chose to test the auction deadline. Codex selected the 7.0-second value
+and [recorded the hypothesis](https://github.com/zacbaylis/nandatown/commit/32c2b0a)
+before either run. After receiving the auction announcement, the highest
+bidder waits 6.0 simulated seconds before sending its 950-cent bid. A wider
+window should let it arrive in time. The prediction was that bidder-late would
+replace bidder-y (900 cents) as the winner, with one payment and one delivery
+to the winner per run. The stock bidding check was expected to flag the
+extended case because it expects exactly two accepted bids and a rejection.
+
+## Results
+
+| Window | Bids accepted | Winner | Settled payment to auctioneer | Item delivered to | Town verdict |
+| --- | ---: | --- | --- | --- | --- |
+| 3.0 simulated seconds | 2 of 3 | bidder-y | One, 900 cents | bidder-y | Passed |
+| 7.0 simulated seconds | 3 of 3 | bidder-late | One, 950 cents | bidder-late | Failed at bidding |
+
+The [baseline events](baseline-events.jsonl#L4-L9) and
+[extended events](extended-events.jsonl#L4-L9) are verbatim excerpts from the
+original bundles. Matching the send and delivery by message ID shows that the
+950-cent bid arrived at time 6.7 in both runs. The auction opened at time 0.5.
+The 3.0-second window therefore closed at 3.5 in
+the baseline, so event `ev-52` records a rejection with reason `task closed`.
+The extended auction closed at 7.5, so `ev-33` records the bid as accepted
+and `ev-34` records its award at 950 cents. Times are rounded to one decimal.
+
+The [bidding check](https://github.com/mitaistudio/nandatown/blob/cd58d758b902d5091d131b85603f1787ad692a11/src/nandatown/sim/validators.py#L1072-L1077)
+checks the built-in example's expected bid count and rejection. Its predicate
+explains the failed verdict even though award, settlement, and delivery all
+passed. One seeded run per condition with scripted bids and fixed simulated
+latency gives no estimate of real-time bidding reliability.
+
+## Reproduce
+
+From the PR checkout with NANDA Town installed (`python -m pip install -e .` in
+a Python 3.11+ virtual environment), run:
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  export NANDATOWN_HOME="$scratch/home"
+  nandatown run auction --seed 42 --out "$scratch/baseline"
+  status=0
+  nandatown run examples/auction-deadline/auction.yaml --seed 42 --out "$scratch/extended" || status=$?
+  # The expected Failed verdict exits 1 and still writes an evidence bundle.
+  test "$status" -eq 1
+  nandatown verify "$scratch"/baseline/sim-*
+  nandatown verify "$scratch"/extended/sim-*
+)
+```
+
+Both original bundles verified on Python 3.13.15 with evaluator
+`lab-0.2.6`. Verification checks the bundle hashes and reproduces the recorded
+verdict. The stage results are in `result.json` and the full trace is in
+`events.jsonl`.
+
+## Help used
+
+Codex set up the fork, prepared the variant, ran and checked both simulations,
+and drafted this README with reference to NANDA Town's docs and source.
