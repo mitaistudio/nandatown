@@ -90,6 +90,8 @@ At t=0.80 only three ballots had been counted (`total: 3`), yet the counts add u
 
 **Conclusion.** Closing mid-vote can corrupt the result. In the side check, the published outcome (plum wins 2–1) was later rewritten into a 2–2 tie in the evidence, and every check passed. Two fixes would be: a "closed" check in `handle_ballot`, and copying event details when they are recorded.
 
+**Proposed fix (not built).** A stricter ballot box would (1) refuse any ballot after the close as `vote closed`, and (2) treat a double vote as disqualifying: the voter is banned and *both* ballots are discarded, not just the second. For (2) to change the result, the tally has to run after the double vote arrives. In this scenario that means `close_after` above 0.4, not the mid-vote 0.3 tested here. With seed 42 I would expect `apricot 2, plum 1` (voter-double's plum ballot removed). The `ballots` and `tally` validators would need to change too, because they expect every voter's first ballot to count. This is a protocol change, not a setting, so it is left as a proposal.
+
 **Limitations.** One seed, scripted voters, and simulated time. The side check adds a second change (the delay fault) to test an assumption, so it is not part of the one-setting experiment. The snapshot script is a diagnostic patch, not a proposed fix.
 
 ## Use of AI and other help
