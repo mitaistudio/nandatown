@@ -44,12 +44,57 @@ Overall: **PASSED**, with the same stage verdicts as the baseline. Only the timi
 
 ## Evidence
 
-_To be added after running._
+The hypothesis was committed (`dd3bb04`) before the changed scenario was run.
+
+```bash
+nandatown run voting --out runs/voting-baseline
+nandatown run experiments/voting-early-close/scenario.yaml --out runs/voting-early-close
+nandatown replay <bundle> --kind ballot_cast      # also ballot_rejected, vote_result
+nandatown verify <bundle>                         # both: "bundle verified"
+```
+
+| | Baseline (`close_after: 3.0`) | Changed (`close_after: 0.3`) |
+|---|---|---|
+| First ballots counted | 4 of 4 voters at t=0.70 (ev-35/37/39/41) | 4 of 4 voters at t=0.70 (ev-35/37/39/41) |
+| Result published | t=3.50, `apricot 2, plum 2, total 4` (ev-45) | t=0.80, `apricot 2, plum 2, total 4` (ev-42) |
+| Second ballot from voter-double | rejected at t=0.90, `already voted` (ev-44) | sent at t=0.80 (ev-47), arrives *after* the result, rejected at t=0.90, `already voted` (ev-57) |
+| Run length | 3.6 logical seconds | 0.9 logical seconds |
+| Stages | ballots, one_agent_one_vote, tally, result_broadcast, ledger_conserved: all Passed | the same: all Passed |
+
+Trace excerpt from the changed run:
+
+```
+t=0.80  ev-42  [ballot-box] vote_result vote {"counts": {"apricot": 2, "plum": 2}, "total": 4}
+t=0.80  ev-47  [voter-double] message_sent m-13 {"body": {"choice": "plum"}, ... "kind": "ballot"}
+t=0.90  ev-57  [ballot-box] ballot_rejected voter-double {"reason": "already voted"}
+```
+
+Every prediction held. The task outcome (a 2–2 tie) is unchanged. The ballot arriving after the close is refused only by the one-vote rule. The ballot box never records that the vote was closed, because [`handle_ballot`](../../src/nandatown/sim/agents.py#L322-L335) has no closed check.
 
 ## Investigation
 
-_To be added after running._
+**Assumption tested.** My hypothesis said that a *first* ballot arriving after the close would still be counted after the result was published. The main run could not show this, so I ran one side check. [`investigation/late-ballot.yaml`](investigation/late-ballot.yaml) is the changed scenario plus a 0.3 s `delay` fault on the first ballot (voter-1, apricot). This side check is not the experiment; it only tests that assumption.
+
+**What surprised me.** The run **passed**, and its trace contradicts itself:
+
+```
+t=0.80  ev-41  [ballot-box] vote_result vote {"counts": {"apricot": 2, "plum": 2}, "total": 3}
+t=1.00  ev-58  [ballot-box] ballot_cast voter-1 {"choice": "apricot"}
+```
+
+At t=0.80 only three ballots had been counted (`total: 3`), yet the counts add up to 4. Voter-1's apricot ballot, counted at t=1.00, appears in a result recorded at t=0.80.
+
+**Explanation.** [`tally`](../../src/nandatown/sim/agents.py#L337-L341) records `{"counts": self.counts, ...}`, which is a reference to the ballot box's live counter, not a copy. `total` is a number and is fixed when written; `counts` is not. The late ballot updates the counter, so it also changes the stored result event and the result messages already sent to voters. The [`tally` validator](../../src/nandatown/sim/validators.py#L1116-L1126) then compares this rewritten record with the voters' configured choices and passes.
+
+**Check of that explanation.** [`investigation/snapshot_check.py`](investigation/snapshot_check.py) reruns the side check, changing only one thing: each event's detail is copied at the moment it is written. The recorded result becomes `{"apricot": 1, "plum": 2}, "total": 3`: plum actually won the published vote. With that record, `tally` **fails** ("the tally must match the first ballot of every voter"). `nandatown verify` accepts the original bundle, because its hashes are taken at the end of the run, after the record was overwritten.
+
+**Conclusion.** Closing mid-vote can corrupt the result. In the side check, the published outcome (plum wins 2–1) was later rewritten into a 2–2 tie in the evidence, and every check passed. Two fixes would be: a "closed" check in `handle_ballot`, and copying event details when they are recorded.
+
+**Limitations.** One seed, scripted voters, and simulated time. The side check adds a second change (the delay fault) to test an assumption, so it is not part of the one-setting experiment. The snapshot script is a diagnostic patch, not a proposed fix.
 
 ## Use of AI and other help
 
-_To be completed._ Claude Code (Opus 5.5) set up the environment, ran the baseline, and drafted this hypothesis from the baseline timeline and the ballot box code. I reviewed and agreed with it before running.
+- **Claude Code (Opus 5.5)** set up the environment, explained the repository, ran the baseline and the changed scenario, drafted the hypothesis from the baseline timeline and the ballot box code, found the trace inconsistency in the side check, wrote the snapshot diagnostic, and drafted this README.
+- **My decisions:** testing the voting scenario, closing the vote *in the middle of voting* (after the first ballots, before the double vote) rather than before any ballot, and reviewing the hypothesis before it was committed.
+- **Docs used:** the NANDA Town README and the scenario files in `src/nandatown/sim/scenarios/`.
+- **Checked against the output:** in the side-check trace, ev-41 records `"total": 3` while its counts add up to 4.
