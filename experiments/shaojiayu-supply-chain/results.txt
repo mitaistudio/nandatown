@@ -1,0 +1,25 @@
+Only YAML difference: failures.message_drop 0.0 -> 0.10
+Repeat trace: byte-identical
+Independent replay of failure RNG: 9 of first 45 draws below 0.10
+
+baseline
+SHA256 f590a1b86827d0f97646dbd4e9f5a189a7f303cfb103b96c73f80f511ebe5796
+{'start': 4, 'send': 60, 'receive': 60, 'stop': 4}
+material: send=15, receive=15, dropped=0
+product: send=15, receive=15, dropped=0
+shipment: send=15, receive=15, dropped=0
+delivered: send=15, receive=15, dropped=0
+PASS supply_chain_pipeline: all hops present
+PASS supply_chain_no_lost: 15/15 materials delivered
+
+drop10
+SHA256 33cf776d58cefd71248e959a1ab43296dd3905da5500f533aa31bf5cece39adf
+{'start': 4, 'send': 45, 'receive': 36, 'dropped': 9, 'stop': 4}
+material: send=15, receive=12, dropped=3
+product: send=12, receive=10, dropped=2
+shipment: send=10, receive=8, dropped=2
+delivered: send=8, receive=6, dropped=2
+PASS supply_chain_pipeline: all hops present
+FAIL supply_chain_no_lost: 7 of 15 materials not delivered (round 1: 1 of 3; round 2: 1 of 3; round 3: 1 of 3; round 4: 3 of 3; round 5: 1 of 3)
+
+Personal reproduction: traces/my-baseline.jsonl and traces/my-drop10.jsonl are byte-identical to the included baseline and modified traces. Personal YAML matches scenario.yaml after parsing.
