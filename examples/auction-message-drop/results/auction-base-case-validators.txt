@@ -1,0 +1,3 @@
+PASS auction_winner_highest - checked 5 auctions
+PASS auction_single_winner - checked 5 items
+PASS auction_all_notified - all bidders notified for 5 items
