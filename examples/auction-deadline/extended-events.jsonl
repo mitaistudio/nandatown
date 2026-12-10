@@ -1,0 +1,9 @@
+{"event_id":"ev-18","run_id":"sim-e9428e165ec4","at":0.5,"observer":"auctioneer","kind":"task_announced","subject":"auction-print-001","detail":{"spec":{"item":"print-001"},"rule":"highest"}}
+{"event_id":"ev-27","run_id":"sim-e9428e165ec4","at":1.7000000000000002,"observer":"bidder-x","kind":"bid_placed","subject":"auction-print-001","detail":{"cents":700}}
+{"event_id":"ev-30","run_id":"sim-e9428e165ec4","at":1.9,"observer":"bidder-y","kind":"bid_placed","subject":"auction-print-001","detail":{"cents":900}}
+{"event_id":"ev-31","run_id":"sim-e9428e165ec4","at":6.6,"observer":"bidder-late","kind":"message_sent","subject":"m-6","detail":{"to":"auctioneer","kind":"auction_bid","conversation":"c-6","body":{"task_id":"auction-print-001","cents":950}}}
+{"event_id":"ev-32","run_id":"sim-e9428e165ec4","at":6.699999999999999,"observer":"town","kind":"message_delivered","subject":"m-6","detail":{"to":"auctioneer","kind":"auction_bid"}}
+{"event_id":"ev-33","run_id":"sim-e9428e165ec4","at":6.699999999999999,"observer":"bidder-late","kind":"bid_placed","subject":"auction-print-001","detail":{"cents":950}}
+{"event_id":"ev-34","run_id":"sim-e9428e165ec4","at":7.5,"observer":"auctioneer","kind":"task_awarded","subject":"auction-print-001","detail":{"winner":"bidder-late","cents":950,"rule":"highest","bids":{"bidder-late":950,"bidder-x":700,"bidder-y":900}}}
+{"event_id":"ev-40","run_id":"sim-e9428e165ec4","at":7.6,"observer":"town","kind":"payment_settled","subject":"auction-print-001","detail":{"from":"bidder-late","to":"auctioneer","cents":950}}
+{"event_id":"ev-50","run_id":"sim-e9428e165ec4","at":7.799999999999999,"observer":"town","kind":"message_delivered","subject":"m-12","detail":{"to":"bidder-late","kind":"item_delivery"}}
