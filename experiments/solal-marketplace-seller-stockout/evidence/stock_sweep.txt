@@ -1,0 +1,10 @@
+seller-b stock sweep (seed 42 unless noted), everything else as in scenario.yaml
+stock seed  verdict  first non-pass stages                         stranded escrow  refunds
+    1   42  failed   discovery:failed, negotiation:not_enough_evidence, settlement:not_enough_evidence, duplicate_recognized:not_enough_evidence, reputation:not_enough_evidence, memory_reuse:not_enough_evidence   3590        0
+    2   42  failed   settlement:not_enough_evidence, duplicate_recognized:failed, reputation:failed   3590        0
+    3   42  failed   settlement:not_enough_evidence, duplicate_recognized:failed, reputation:failed   3590        0
+    4   42  passed   -                                                  0        0
+   10   42  passed   -                                                  0        0
+    3    1  failed   settlement:not_enough_evidence, duplicate_recognized:failed, reputation:failed   3590        0
+    3    7  failed   settlement:not_enough_evidence, duplicate_recognized:failed, reputation:failed   3590        0
+    3   99  failed   settlement:not_enough_evidence, duplicate_recognized:failed, reputation:failed   3590        0
