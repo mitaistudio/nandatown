@@ -1,0 +1,21 @@
+ ev-14  t=0.5  message_sent         m-1                {"to": "seller-a", "kind": "quote_request", "conversation": "c-1", "body": {"sku": "widget"}}
+ ev-15  t=0.5  message_sent         m-2                {"to": "seller-b", "kind": "quote_request", "conversation": "c-2", "body": {"sku": "widget"}}
+ ev-22  t=1.5  negotiation_started  n-1                {"seller": "seller-b", "subject": "widget"}
+ ev-29  t=1.7000000000000002 offer_accepted       n-1                {"cents": 1795}
+ ev-30  t=1.7000000000000002 escrow_held          order-buyer-1-1    {"from": "buyer-1", "cents": 3590}
+ ev-31  t=1.7000000000000002 message_sent         m-7                {"to": "seller-b", "kind": "purchase_order", "conversation": "c-4", "body": {"nid": "n-1", "order_id": "order-
+ ev-33  t=1.8000000000000003 message_sent         m-8                {"to": "buyer-1", "kind": "delivery", "conversation": "c-4", "body": {"order_id": "order-buyer-1-1", "sku": "w
+ ev-36  t=1.9000000000000004 escrow_released      order-buyer-1-1    {"to": "seller-b", "cents": 3590}
+ ev-42  t=2.0000000000000004 duplicate_recognized order-buyer-1-1    {"kind": "delivery"}
+ ev-43  t=2.9000000000000004 message_sent         m-9                {"to": "seller-b", "kind": "quote_request", "conversation": "c-5", "body": {"sku": "widget"}}
+ ev-47  t=3.9000000000000004 negotiation_started  n-2                {"seller": "seller-b", "subject": "widget"}
+ ev-54  t=4.1  offer_accepted       n-2                {"cents": 1795}
+ ev-55  t=4.1  escrow_held          order-buyer-1-2    {"from": "buyer-1", "cents": 3590}
+ ev-56  t=4.1  message_sent         m-13               {"to": "seller-b", "kind": "purchase_order", "conversation": "c-7", "body": {"nid": "n-2", "order_id": "order-
+ ev-58  t=4.199999999999999 message_sent         m-14               {"to": "buyer-1", "kind": "order_rejected", "conversation": "c-7", "body": {"order_id": "order-buyer-1-2", "re
+ ev-60  t=4.299999999999999 message_unhandled    m-14               {"kind": "order_rejected"}
+ ev-61  t=4.299999999999999 run_finished         sim-a54629a9619c   {"logical_time": 4.299999999999999}
+
+kinds containing escrow/refund: ['escrow_held', 'escrow_released']
+balances: {'buyer-1': 2820, 'seller-a': 0, 'seller-b': 3590}
+escrow: {'order-buyer-1-1': {'from': 'buyer-1', 'cents': 3590, 'state': 'released'}, 'order-buyer-1-2': {'from': 'buyer-1', 'cents': 3590, 'state': 'held'}}

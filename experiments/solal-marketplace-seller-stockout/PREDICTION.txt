@@ -1,0 +1,16 @@
+Written 2026-12-15T22:26:52Z, BEFORE any run of the changed scenario.
+Drafted by Claude Code at Solal's request, from reading agents.py and payments.py (no run).
+
+Change: marketplace, seller-b stock 10 -> 3. Everything else fixed (seed 42, balances, faults).
+
+Prediction:
+- Round 1 unchanged: price 1795 agreed with seller-b, 3590 held and released, stock 3 -> 1.
+- Round 2: buyer goes back to the remembered seller-b only (seller-a not asked),
+  agrees 1795 again, holds 3590 in escrow BEFORE ordering, seller-b replies
+  order_rejected (stock 1 < 2).
+- Buyer has no handle_order_rejected: message_unhandled, no refund, no fallback to seller-a.
+- End state: buyer 2820, seller-b 3590, 3590 stranded in escrow.
+- Stages: discovery, negotiation, memory_reuse, privacy pass; settlement fails (or not
+  enough evidence); duplicate_recognized and reputation fail; ledger_conserved PASSES
+  because escrow counts as conserved. Verdict FAILED.
+- Open question: does any stage name the stranded escrow directly?
