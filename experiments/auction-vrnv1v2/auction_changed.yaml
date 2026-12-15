@@ -13,5 +13,5 @@ agents:
     config: {valuation_cents: 900, bid_delay: 1.2, balance_cents: 2000}
   - name: bidder-late
     role: bidder
-    config: {valuation_cents: 950, bid_delay: 6.0, balance_cents: 2000}
+    config: {valuation_cents: 950, bid_delay: 2.8, balance_cents: 2000}
 max_time: 60
