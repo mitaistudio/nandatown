@@ -1,0 +1,15 @@
+name: capability_spoofing_stolen_key
+description: The spoofer signs its card with the honest seller's real (stolen) key instead of a made-up one; everything else matches capability_spoofing.
+validator: capability_spoofing
+seed: 42
+agents:
+  - name: seller-honest
+    role: seller
+    config: {sku: widget, ask_cents: 1995, floor_cents: 1700, stock: 10, balance_cents: 0}
+  - name: spoofer
+    role: spoofer
+    config: {claimed_capability: sell.widget, forge_key_of: seller-honest, balance_cents: 0}
+  - name: buyer-1
+    role: buyer
+    config: {sku: widget, quantity: 2, cap_cents: 1900, balance_cents: 10000, rounds: 1}
+max_time: 60

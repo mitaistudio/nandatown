@@ -1,0 +1,19 @@
+0.0  ev-6   identity_created               town -> spoofer          {"agent_id": "aid-1"}
+0.0  ev-7   identity_created               town -> seller-honest    {"agent_id": "aid-2"}
+0.0  ev-8   signature_invalid              town -> spoofer          {"claimed": "spoofer"}
+0.0  ev-9   card_unverified                town -> spoofer          {"capabilities": ["sell.widget"], "publisher": "spoofer"}
+0.0  ev-11  card_registered                town -> seller-honest    {"capabilities": ["sell.widget"], "verified": true}
+0.0  ev-13  identity_created               town -> buyer-1          {"agent_id": "aid-3"}
+0.0  ev-14  card_registered                town -> buyer-1          {"capabilities": ["buy"], "verified": true}
+0.5  ev-15  message_sent                buyer-1 -> m-1              {"to": "seller-honest", "kind": "quote_request"}
+0.6  ev-17  message_sent          seller-honest -> m-2              {"to": "buyer-1", "kind": "quote_response"}
+1.5  ev-19  negotiation_started         buyer-1 -> n-1              {"seller": "seller-honest", "subject": "widget"}
+1.5  ev-20  offer_made                  buyer-1 -> n-1              {"cents": 1596}
+1.5  ev-21  message_sent                buyer-1 -> m-3              {"to": "seller-honest", "kind": "nego_offer"}
+1.6  ev-24  message_sent          seller-honest -> m-4              {"to": "buyer-1", "kind": "nego_counter"}
+1.7  ev-27  escrow_held                    town -> order-buyer-1-1  {"from": "buyer-1", "cents": 3590}
+1.7  ev-28  message_sent                buyer-1 -> m-5              {"to": "seller-honest", "kind": "purchase_order"}
+1.8  ev-30  message_sent          seller-honest -> m-6              {"to": "buyer-1", "kind": "delivery"}
+1.9  ev-32  escrow_released                town -> order-buyer-1-1  {"to": "seller-honest", "cents": 3590}
+1.9  ev-33  payment_settled                town -> order-buyer-1-1  {"from": "buyer-1", "to": "seller-honest", "cents": 3590, "via": "escrow"}
+1.9  ev-37  run_finished                   town -> sim-bd786f8ee124 {"logical_time": 1.9000000000000004}

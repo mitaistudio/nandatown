@@ -1,0 +1,15 @@
+0.0  ev-6   identity_created               town -> seller-honest    {"agent_id": "aid-1"}
+0.0  ev-7   card_registered                town -> seller-honest    {"capabilities": ["sell.widget"], "verified": true}
+0.0  ev-9   identity_created               town -> spoofer          {"agent_id": "aid-2"}
+0.0  ev-10  card_registered                town -> spoofer          {"capabilities": ["sell.widget"], "verified": true}
+0.0  ev-12  identity_created               town -> buyer-1          {"agent_id": "aid-3"}
+0.0  ev-13  card_registered                town -> buyer-1          {"capabilities": ["buy"], "verified": true}
+0.5  ev-14  message_sent                buyer-1 -> m-1              {"to": "seller-honest", "kind": "quote_request"}
+0.5  ev-15  message_sent                buyer-1 -> m-2              {"to": "spoofer", "kind": "quote_request"}
+0.6  ev-17  message_sent          seller-honest -> m-3              {"to": "buyer-1", "kind": "quote_response"}
+0.6  ev-19  message_sent                spoofer -> m-4              {"to": "buyer-1", "kind": "quote_response"}
+1.5  ev-22  negotiation_started         buyer-1 -> n-1              {"seller": "spoofer", "subject": "widget"}
+1.5  ev-23  offer_made                  buyer-1 -> n-1              {"cents": 0}
+1.5  ev-24  message_sent                buyer-1 -> m-5              {"to": "spoofer", "kind": "nego_offer"}
+1.6  ev-26  message_unhandled           spoofer -> m-5              {"kind": "nego_offer"}
+1.6  ev-27  run_finished                   town -> sim-2525a4380625 {"logical_time": 1.6}

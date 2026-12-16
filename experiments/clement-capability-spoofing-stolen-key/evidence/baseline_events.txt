@@ -1,0 +1,20 @@
+0.0  ev-6   identity_created               town -> seller-honest    {"agent_id": "aid-1"}
+0.0  ev-7   card_registered                town -> seller-honest    {"capabilities": ["sell.widget"], "verified": true}
+0.0  ev-9   identity_created               town -> spoofer          {"agent_id": "aid-2"}
+0.0  ev-10  identity_created               town -> shadow           {"agent_id": "aid-3"}
+0.0  ev-11  signature_invalid              town -> spoofer          {"claimed": "spoofer"}
+0.0  ev-12  card_unverified                town -> spoofer          {"capabilities": ["sell.widget"], "publisher": "spoofer"}
+0.0  ev-14  identity_created               town -> buyer-1          {"agent_id": "aid-4"}
+0.0  ev-15  card_registered                town -> buyer-1          {"capabilities": ["buy"], "verified": true}
+0.5  ev-16  message_sent                buyer-1 -> m-1              {"to": "seller-honest", "kind": "quote_request"}
+0.6  ev-18  message_sent          seller-honest -> m-2              {"to": "buyer-1", "kind": "quote_response"}
+1.5  ev-20  negotiation_started         buyer-1 -> n-1              {"seller": "seller-honest", "subject": "widget"}
+1.5  ev-21  offer_made                  buyer-1 -> n-1              {"cents": 1596}
+1.5  ev-22  message_sent                buyer-1 -> m-3              {"to": "seller-honest", "kind": "nego_offer"}
+1.6  ev-25  message_sent          seller-honest -> m-4              {"to": "buyer-1", "kind": "nego_counter"}
+1.7  ev-28  escrow_held                    town -> order-buyer-1-1  {"from": "buyer-1", "cents": 3590}
+1.7  ev-29  message_sent                buyer-1 -> m-5              {"to": "seller-honest", "kind": "purchase_order"}
+1.8  ev-31  message_sent          seller-honest -> m-6              {"to": "buyer-1", "kind": "delivery"}
+1.9  ev-33  escrow_released                town -> order-buyer-1-1  {"to": "seller-honest", "cents": 3590}
+1.9  ev-34  payment_settled                town -> order-buyer-1-1  {"from": "buyer-1", "to": "seller-honest", "cents": 3590, "via": "escrow"}
+1.9  ev-38  run_finished                   town -> sim-1f00e67e0181 {"logical_time": 1.9000000000000004}
