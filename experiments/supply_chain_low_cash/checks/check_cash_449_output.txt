@@ -1,0 +1,28 @@
+nandatown 0.2.0: Lab run of experiments/supply_chain_low_cash/checks/check_cash_449.yaml (deterministic, no model, no tokens)
+Traceback (most recent call last):
+  File "<repo>/.venv/bin/nandatown", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<repo>/src/nandatown/cli.py", line 1162, in main
+    return _call_stopping_on_sigterm(args.func, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/nandatown/cli.py", line 832, in _call_stopping_on_sigterm
+    return func(args)
+           ^^^^^^^^^^
+  File "<repo>/src/nandatown/cli.py", line 93, in cmd_run
+    bundle_dir, result = run_lab(name, args.out, seed=args.seed,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/nandatown/sim/runner.py", line 81, in run_lab
+    engine.run()
+  File "<repo>/src/nandatown/sim/engine.py", line 118, in run
+    fn()
+  File "<repo>/src/nandatown/sim/agents.py", line 470, in <lambda>
+    lambda t=task_id: self.award_task(t))
+                      ^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/nandatown/sim/agents.py", line 478, in award_task
+    self.api.escrow_hold(cents, ref=task_id)
+  File "<repo>/src/nandatown/sim/api.py", line 98, in escrow_hold
+    self._engine.layers["payments"].hold(self.name, cents, ref)
+  File "<repo>/src/nandatown/layers/payments.py", line 68, in hold
+    raise PaymentError(f"{frm} lacks {cents}")
+nandatown.layers.payments.PaymentError: maker lacks 450
