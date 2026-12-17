@@ -75,7 +75,8 @@ purchase. Escrow was never opened, so 0¢ moved: a denial of service, not theft.
 
 - Real key theft (publishing a card *named* `seller-honest` with its real key) cannot be expressed in YAML:
   `Spoofer` always publishes under its own name and `RivalForger` always signs with its own key. By the
-  code, such a card would pass `hmac.v1`, and even `index.owned.v1` would accept it as an owner update.
+  code, such a card would pass `hmac.v1`, and even `index.owned.v1` would accept it as an owner update
+  if it carried a higher card version.
   Nothing in the town detects a stolen key.
 - One seed, scripted agents; the evidence speaks only for this scenario and evaluator.
 
