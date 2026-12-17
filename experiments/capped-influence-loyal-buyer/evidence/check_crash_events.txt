@@ -1,0 +1,18 @@
+PaymentError caught: buyer-1 lacks 3590
+logical time at crash: 6.5
+events held in memory: 80
+run_finished recorded: False
+
+payments, reputation moves and the refusal, as recorded in memory:
+   ev-32 t=1.9 town      payment_settled    {'from': 'buyer-1', 'to': 'seller-honest', 'cents': 3590}
+   ev-34 t=1.9 buyer-1   reputation_updated {'reason': 'counted', 'outcome': 'good', 'delta': 1, 'score': 1}
+   ev-38 t=3.0 slanderer reputation_updated {'reason': 'observer_has_no_settled_trade', 'outcome': 'bad', 'delta': 0, 'score': 1}
+   ev-43 t=3.5 slanderer reputation_updated {'reason': 'observer_has_no_settled_trade', 'outcome': 'bad', 'delta': 0, 'score': 1}
+   ev-48 t=4.0 slanderer reputation_updated {'reason': 'observer_has_no_settled_trade', 'outcome': 'bad', 'delta': 0, 'score': 1}
+   ev-60 t=4.3 town      payment_settled    {'from': 'buyer-1', 'to': 'seller-honest', 'cents': 3590}
+   ev-62 t=4.3 buyer-1   reputation_updated {'reason': 'observer_cap_reached', 'outcome': 'good', 'delta': 0, 'score': 1}
+   ev-65 t=4.5 slanderer reputation_updated {'reason': 'observer_has_no_settled_trade', 'outcome': 'bad', 'delta': 0, 'score': 1}
+   ev-67 t=5.0 slanderer reputation_updated {'reason': 'observer_has_no_settled_trade', 'outcome': 'bad', 'delta': 0, 'score': 1}
+   ev-80 t=6.5 town      payment_rejected   {'cents': 3590, 'reason': 'insufficient funds'}
+
+balances at crash: {'seller-honest': 7180, 'buyer-1': 2820, 'slanderer': 0}

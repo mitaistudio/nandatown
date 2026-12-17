@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\.venv\Scripts\nandatown.exe\__main__.py", line 10, in <module>
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\cli.py", line 1162, in main
+    return _call_stopping_on_sigterm(args.func, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\cli.py", line 819, in _call_stopping_on_sigterm
+    return func(args)
+           ^^^^^^^^^^
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\cli.py", line 93, in cmd_run
+    bundle_dir, result = run_lab(name, args.out, seed=args.seed,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\runner.py", line 81, in run_lab
+    engine.run()
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\engine.py", line 118, in run
+    fn()
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\layers\transport.py", line 50, in deliver
+    engine.deliver(to, envelope)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\engine.py", line 101, in deliver
+    agent.on_message(envelope)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\agents.py", line 42, in on_message
+    handler(msg)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\agents.py", line 134, in handle_nego_counter
+    self._purchase(cents)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\agents.py", line 151, in _purchase
+    self.api.escrow_hold(unit_cents * qty, ref=order_id)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\sim\api.py", line 98, in escrow_hold
+    self._engine.layers["payments"].hold(self.name, cents, ref)
+  File "C:\Documents\MIT\1. Application\AI Studio MAS.664\nandatown\src\nandatown\layers\payments.py", line 68, in hold
+    raise PaymentError(f"{frm} lacks {cents}")
+nandatown.layers.payments.PaymentError: buyer-1 lacks 3590
+nandatown 0.2.0: Lab run of experiments/capped-influence-loyal-buyer/followup_rounds3.yaml (deterministic, no model, no tokens)
+exit code: 1
