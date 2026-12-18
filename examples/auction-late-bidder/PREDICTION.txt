@@ -1,0 +1,5 @@
+Written BEFORE running the changed scenario (baseline already seen: bidder-y wins at 900c, bidder-late's 950c bid rejected as late).
+Change: bidder-late bid_delay 6.0 -> 2.5 (seed 7, everything else identical).
+Prediction: auction closes at t=3.5 (0.5 open + close_after 3.0). Late bidder's bid now arrives before close.
+So bidder-late (950c, the highest valuation) should WIN and pay 950c; bidder-y and bidder-x should lose and be charged nothing.
+Validator should still PASS (one payment, losers not charged).
