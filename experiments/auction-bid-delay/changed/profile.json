@@ -1,0 +1,63 @@
+{
+  "name": "auction",
+  "description": "Sealed-bid auction with signed bids, a late bid rejected after close, exactly one payment by the winner, and losers never charged.",
+  "seed": 42,
+  "layers": {
+    "transport": "memory.v1",
+    "communication": "envelope.v1",
+    "identity": "keys.v1",
+    "registry": "index.v1",
+    "auth": "hmac.v1",
+    "trust": "reputation.v1",
+    "payments": "ledger.v1",
+    "coordination": "contractnet.v1",
+    "negotiation": "haggle.v1",
+    "memory": "kv.v1",
+    "privacy": "redact.v1",
+    "data_facts": "evidence.v1"
+  },
+  "agents": [
+    {
+      "name": "auctioneer",
+      "role": "auctioneer",
+      "config": {
+        "item": "print-001",
+        "close_after": 3.0,
+        "balance_cents": 0
+      }
+    },
+    {
+      "name": "bidder-x",
+      "role": "bidder",
+      "config": {
+        "valuation_cents": 700,
+        "bid_delay": 1.0,
+        "balance_cents": 2000
+      }
+    },
+    {
+      "name": "bidder-y",
+      "role": "bidder",
+      "config": {
+        "valuation_cents": 900,
+        "bid_delay": 1.2,
+        "balance_cents": 2000
+      }
+    },
+    {
+      "name": "bidder-late",
+      "role": "bidder",
+      "config": {
+        "valuation_cents": 950,
+        "bid_delay": 2.0,
+        "balance_cents": 2000
+      }
+    }
+  ],
+  "faults": [],
+  "redact_fields": [],
+  "max_time": 60.0,
+  "validator": "auction",
+  "plugin_files": [],
+  "adaptations": []
+}
