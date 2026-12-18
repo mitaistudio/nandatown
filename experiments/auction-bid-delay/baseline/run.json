@@ -1,0 +1,49 @@
+{
+  "run_id": "sim-6dfb07778d21",
+  "profile_name": "auction",
+  "profile_fingerprint": "sha256:b57987f152f262045572bf76d3c91defe8d37b16339043a574d96a4b95fb9396",
+  "created_at": 0.0,
+  "participants": [
+    {
+      "name": "auctioneer",
+      "role": "auctioneer"
+    },
+    {
+      "name": "bidder-x",
+      "role": "bidder"
+    },
+    {
+      "name": "bidder-y",
+      "role": "bidder"
+    },
+    {
+      "name": "bidder-late",
+      "role": "bidder"
+    }
+  ],
+  "releases": {
+    "nandatown": "0.2.0",
+    "evaluator": "lab-0.2.6",
+    "python": "3.13.9"
+  },
+  "config": {
+    "mode": "lab",
+    "seed": 42,
+    "layers": {
+      "transport": "memory.v1",
+      "communication": "envelope.v1",
+      "identity": "keys.v1",
+      "registry": "index.v1",
+      "auth": "hmac.v1",
+      "trust": "reputation.v1",
+      "payments": "ledger.v1",
+      "coordination": "contractnet.v1",
+      "negotiation": "haggle.v1",
+      "memory": "kv.v1",
+      "privacy": "redact.v1",
+      "data_facts": "evidence.v1"
+    },
+    "logical_time": 6.699999999999999,
+    "rerun_command": "nandatown run auction --seed 42"
+  }
+}

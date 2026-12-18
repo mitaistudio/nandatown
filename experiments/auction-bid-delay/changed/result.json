@@ -1,0 +1,67 @@
+{
+  "run_id": "sim-24f8d79b6723",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "announced",
+      "status": "passed",
+      "evidence": [
+        "ev-18"
+      ],
+      "note": ""
+    },
+    {
+      "name": "bidding",
+      "status": "failed",
+      "evidence": [
+        "ev-27",
+        "ev-30",
+        "ev-33"
+      ],
+      "note": "expected two on-time bids and the late bid rejected"
+    },
+    {
+      "name": "award",
+      "status": "passed",
+      "evidence": [
+        "ev-34"
+      ],
+      "note": ""
+    },
+    {
+      "name": "settlement",
+      "status": "passed",
+      "evidence": [
+        "ev-5",
+        "ev-18",
+        "ev-34",
+        "ev-40"
+      ],
+      "note": "one payment to the auctioneer for this task's recorded award"
+    },
+    {
+      "name": "delivery",
+      "status": "passed",
+      "evidence": [
+        "ev-50"
+      ],
+      "note": ""
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [
+        "ev-40"
+      ],
+      "note": "6000 cents conserved across every movement"
+    },
+    {
+      "name": "privacy",
+      "status": "not_tested",
+      "evidence": [],
+      "note": "no redaction declared by this scenario"
+    }
+  ],
+  "verdict": "failed",
+  "evaluated_at": 1797591150.837562
+}

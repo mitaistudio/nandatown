@@ -1,0 +1,21 @@
+{"intent_id": "in-1", "run_id": "sim-6dfb07778d21", "at": 0.0, "actor": "auctioneer", "action": "register", "payload": {"capabilities": ["auction.host"]}}
+{"intent_id": "in-2", "run_id": "sim-6dfb07778d21", "at": 0.0, "actor": "bidder-x", "action": "register", "payload": {"capabilities": ["auction.bid"]}}
+{"intent_id": "in-3", "run_id": "sim-6dfb07778d21", "at": 0.0, "actor": "bidder-y", "action": "register", "payload": {"capabilities": ["auction.bid"]}}
+{"intent_id": "in-4", "run_id": "sim-6dfb07778d21", "at": 0.0, "actor": "bidder-late", "action": "register", "payload": {"capabilities": ["auction.bid"]}}
+{"intent_id": "in-5", "run_id": "sim-6dfb07778d21", "at": 0.5, "actor": "auctioneer", "action": "announce", "payload": {"task_id": "auction-print-001", "rule": "highest"}}
+{"intent_id": "in-6", "run_id": "sim-6dfb07778d21", "at": 0.5, "actor": "auctioneer", "action": "lookup", "payload": {"capability": "auction.bid"}}
+{"intent_id": "in-7", "run_id": "sim-6dfb07778d21", "at": 0.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-late", "kind": "auction_open", "body": {"task_id": "auction-print-001", "item": "print-001"}}}
+{"intent_id": "in-8", "run_id": "sim-6dfb07778d21", "at": 0.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-x", "kind": "auction_open", "body": {"task_id": "auction-print-001", "item": "print-001"}}}
+{"intent_id": "in-9", "run_id": "sim-6dfb07778d21", "at": 0.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-y", "kind": "auction_open", "body": {"task_id": "auction-print-001", "item": "print-001"}}}
+{"intent_id": "in-10", "run_id": "sim-6dfb07778d21", "at": 1.6, "actor": "bidder-x", "action": "send", "payload": {"to": "auctioneer", "kind": "auction_bid", "body": {"task_id": "auction-print-001", "cents": 700}}}
+{"intent_id": "in-11", "run_id": "sim-6dfb07778d21", "at": 1.7999999999999998, "actor": "bidder-y", "action": "send", "payload": {"to": "auctioneer", "kind": "auction_bid", "body": {"task_id": "auction-print-001", "cents": 900}}}
+{"intent_id": "in-12", "run_id": "sim-6dfb07778d21", "at": 3.5, "actor": "auctioneer", "action": "award", "payload": {"task_id": "auction-print-001"}}
+{"intent_id": "in-13", "run_id": "sim-6dfb07778d21", "at": 3.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-y", "kind": "auction_won", "body": {"task_id": "auction-print-001", "cents": 900}}}
+{"intent_id": "in-14", "run_id": "sim-6dfb07778d21", "at": 3.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-late", "kind": "auction_result", "body": {"task_id": "auction-print-001", "winner": "bidder-y", "cents": 900}}}
+{"intent_id": "in-15", "run_id": "sim-6dfb07778d21", "at": 3.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-x", "kind": "auction_result", "body": {"task_id": "auction-print-001", "winner": "bidder-y", "cents": 900}}}
+{"intent_id": "in-16", "run_id": "sim-6dfb07778d21", "at": 3.5, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-y", "kind": "auction_result", "body": {"task_id": "auction-print-001", "winner": "bidder-y", "cents": 900}}}
+{"intent_id": "in-17", "run_id": "sim-6dfb07778d21", "at": 3.6, "actor": "bidder-y", "action": "pay", "payload": {"to": "auctioneer", "cents": 900, "memo": "auction-print-001"}}
+{"intent_id": "in-18", "run_id": "sim-6dfb07778d21", "at": 3.6, "actor": "bidder-y", "action": "send", "payload": {"to": "auctioneer", "kind": "auction_payment", "body": {"task_id": "auction-print-001", "cents": 900}}}
+{"intent_id": "in-19", "run_id": "sim-6dfb07778d21", "at": 3.7, "actor": "auctioneer", "action": "send", "payload": {"to": "bidder-y", "kind": "item_delivery", "body": {"task_id": "auction-print-001", "item": "print-001"}}}
+{"intent_id": "in-20", "run_id": "sim-6dfb07778d21", "at": 3.8000000000000003, "actor": "bidder-y", "action": "attest", "payload": {"subject": "auctioneer", "claim": "trade.outcome", "value": "good"}}
+{"intent_id": "in-21", "run_id": "sim-6dfb07778d21", "at": 6.6, "actor": "bidder-late", "action": "send", "payload": {"to": "auctioneer", "kind": "auction_bid", "body": {"task_id": "auction-print-001", "cents": 950}}}
