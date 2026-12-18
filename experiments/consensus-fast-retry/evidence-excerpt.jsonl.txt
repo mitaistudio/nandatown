@@ -1,0 +1,14 @@
+# Baseline consensus, run sim-d9bfbe6868c2 (selected events)
+{"event_id":"ev-23","run_id":"sim-d9bfbe6868c2","at":0.6,"observer":"town","kind":"message_dropped","subject":"m-4","detail":{"to":"proposer","kind":"prepare_ack","fault":"drop"}}
+{"event_id":"ev-28","run_id":"sim-d9bfbe6868c2","at":0.6,"observer":"town","kind":"message_dropped","subject":"m-6","detail":{"to":"proposer","kind":"prepare_ack","fault":"drop"}}
+{"event_id":"ev-30","run_id":"sim-d9bfbe6868c2","at":2.0,"observer":"proposer","kind":"proposal_retry","subject":"proposer","detail":{"missing":["acceptor-1","acceptor-3"]}}
+{"event_id":"ev-38","run_id":"sim-d9bfbe6868c2","at":2.2,"observer":"proposer","kind":"consensus_committed","subject":"v42","detail":{"acks":["acceptor-1","acceptor-2"],"quorum":2}}
+{"event_id":"ev-52","run_id":"sim-d9bfbe6868c2","at":3.5,"observer":"town","kind":"run_finished","subject":"sim-d9bfbe6868c2","detail":{"logical_time":3.5}}
+
+# Changed consensus_fast_retry, run sim-b822c6bc2a9b (selected events)
+{"event_id":"ev-23","run_id":"sim-b822c6bc2a9b","at":0.6,"observer":"town","kind":"message_dropped","subject":"m-4","detail":{"to":"proposer","kind":"prepare_ack","fault":"drop"}}
+{"event_id":"ev-28","run_id":"sim-b822c6bc2a9b","at":0.6,"observer":"town","kind":"message_dropped","subject":"m-6","detail":{"to":"proposer","kind":"prepare_ack","fault":"drop"}}
+{"event_id":"ev-29","run_id":"sim-b822c6bc2a9b","at":0.65,"observer":"proposer","kind":"proposal_retry","subject":"proposer","detail":{"missing":["acceptor-1","acceptor-2","acceptor-3"]}}
+{"event_id":"ev-40","run_id":"sim-b822c6bc2a9b","at":0.8,"observer":"proposer","kind":"proposal_retry","subject":"proposer","detail":{"missing":["acceptor-1","acceptor-3"]}}
+{"event_id":"ev-44","run_id":"sim-b822c6bc2a9b","at":0.85,"observer":"proposer","kind":"consensus_committed","subject":"v42","detail":{"acks":["acceptor-1","acceptor-2"],"quorum":2}}
+{"event_id":"ev-65","run_id":"sim-b822c6bc2a9b","at":1.0,"observer":"town","kind":"run_finished","subject":"sim-b822c6bc2a9b","detail":{"logical_time":1.0}}

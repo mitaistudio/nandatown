@@ -1,0 +1,25 @@
+name: consensus_fast_retry
+description: Same as consensus, but the proposer retries after 0.15 s, shorter than one 0.2 s prepare-to-ack round trip. Only retry_after changes.
+validator: consensus
+seed: 42
+agents:
+  - name: proposer
+    role: proposer
+    config: {value: v42, retry_after: 0.15}
+  - name: acceptor-1
+    role: acceptor
+    config: {}
+  - name: acceptor-2
+    role: acceptor
+    config: {}
+  - name: acceptor-3
+    role: acceptor
+    config: {}
+faults:
+  - action: drop
+    kind: prepare_ack
+    nth: 1
+  - action: drop
+    kind: prepare_ack
+    nth: 2
+max_time: 60
