@@ -4,8 +4,8 @@
 
 **One change:** the scenario's only fault, `action: delay` → **`action: drop`** on the first `part_delivery`,
 which is the axle from axle-2. Everything else is held fixed, including the scenario name, so the built-in
-`supply_chain` validator still runs. The leftover `delay: 1.0` line is ignored by `drop`. I kept it so that
-exactly one line differs.
+`supply_chain` validator still runs. The leftover `delay: 1.0` line is ignored by `drop`, and the scenario's
+`description` line still mentions a delayed part delivery. I kept both so that exactly one line differs.
 
 ```
 nandatown run supply_chain                                           # baseline
@@ -36,10 +36,11 @@ retries, times out, or re-sources a part.
 | Events | 71 | 59 |
 
 Stages in the changed run: procurement **Passed**, milestones **Failed**, assembly_order **Inconclusive**,
-customer_settled **Inconclusive**, ledger_conserved **Passed** (money stuck in escrow still counts as conserved).
+customer_settled **Inconclusive**, ledger_conserved **Passed** (money stuck in escrow still counts as conserved),
+privacy **Not tested**.
 
 ```
-{"event_id":"ev-51","at":1.7,"observer":"town","kind":"message_dropped","subject":"m-8","detail":{"to":"maker","kind":"part_delivery","fault":"drop"}}
+{"event_id":"ev-51","run_id":"sim-592594d92e48","at":1.7000000000000002,"observer":"town","kind":"message_dropped","subject":"m-8","detail":{"to":"maker","kind":"part_delivery","fault":"drop"}}
 ```
 (`changed-events.jsonl`, line 51. Line 50 shows that `m-8` was sent by axle-2, so it is the axle.)
 
@@ -49,15 +50,16 @@ or that the maker's 450 ¢ axle escrow would also stay held.
 
 ## Surprise and the check I ran
 
-**Why FAILED?** Town marks a stage Inconclusive only when it has *no* evidence (`_check`, `src/nandatown/sim/validators.py:47`).
+**Why FAILED?** The `_check` helper, which every `supply_chain` stage uses, marks a stage Inconclusive only when it has *no* evidence (`src/nandatown/sim/validators.py:47`).
 `milestones` did have evidence, the wheel release on line 55, so it failed. One failed stage makes the run FAILED.
-The two stages that never happened (assembly, customer payment) are Inconclusive, as predicted.
+The two stages that never happened (assembly, customer payment) are Inconclusive.
 
 But `milestones` also requires a `message_delayed` event to exist (`validators.py:1312`: `milestone_ok and bool(delayed)`).
 *Check:* I removed the fault entirely and ran the scenario (`check-nofault-scenario.yaml`, `check-nofault-report.md`).
 Every part was paid, the cart was delivered, and the customer paid once, yet `milestones` still **failed**.
 So the check is tied to the original delay fault. In my run, FAILED has two causes at once: the axle was never
-paid, and no delay event exists. The direct evidence of the broken axle is the money held in escrow and the
+paid, and no delay event exists. Either cause alone fails `milestones`, so removing the delay requirement would
+not change this run's verdict. The direct evidence of the broken axle is the money held in escrow and the
 missing assembly, not the verdict alone.
 
 ## Limitations
