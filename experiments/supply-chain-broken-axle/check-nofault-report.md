@@ -8,7 +8,7 @@ Releases:  evaluator lab-0.2.6, nandatown 0.2.0, python 3.11.7
 Duration:  2.4 logical seconds, deterministic
 Verdict:   FAILED
 First broken stage: milestones (each awarded part must be paid through escrow, including the delayed delivery)
-Rerun:     nandatown run /private/tmp/claude-501/s/665471120496/scratchpad/supply_chain_nofault.yaml --seed 42
+Rerun:     nandatown run experiments/supply-chain-broken-axle/check-nofault-scenario.yaml --seed 42
 
 The journey: bring, connect, attempt, disrupt, inspect, improve.
 
