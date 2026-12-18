@@ -40,9 +40,20 @@ The retry at 0.65 also re-sent a prepare to acceptor-2, even though its ack was 
 ```
 {"event_id":"ev-29","at":0.65,"kind":"proposal_retry","detail":{"missing":["acceptor-1","acceptor-2","acceptor-3"]}}
 ```
+(`changed-events.jsonl`, line 29)
 
-The selected events are in `evidence-excerpt.jsonl.txt`, and the full reports are in
-`baseline-report.md` and `changed-report.md`.
+### Evidence files
+
+| File | What it is |
+|---|---|
+| `baseline-events.jsonl` | full trace of baseline run `sim-d9bfbe6868c2` (52 events), copied unchanged from `runs/` |
+| `changed-events.jsonl` | full trace of changed run `sim-b822c6bc2a9b` (65 events), copied unchanged from `runs/` |
+| `baseline-report.md`, `changed-report.md` | the stage reports Town printed for each run |
+| `evidence-excerpt.jsonl.txt` | only the drop, retry, commit and finish events from both traces |
+
+Message counts in the table are `message_sent` events grouped by `detail.kind`. Line numbers are the same
+as in the original `runs/<id>/events.jsonl`: baseline drops on lines 23 and 28 and the commit on line 38;
+changed retries on lines 29 and 40 and the commit on line 44.
 
 ## Surprises and how I checked them
 
