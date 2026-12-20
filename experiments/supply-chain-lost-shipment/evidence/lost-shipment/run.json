@@ -1,0 +1,57 @@
+{
+  "run_id": "sim-9cddb80a7148",
+  "profile_name": "supply_chain_lost_shipment",
+  "profile_fingerprint": "sha256:e430c17aa96867557fd35c4d43ff304ecc4b6a10d8f23fea4930e0ed9f3617de",
+  "created_at": 0.0,
+  "participants": [
+    {
+      "name": "customer",
+      "role": "customer"
+    },
+    {
+      "name": "maker",
+      "role": "manufacturer"
+    },
+    {
+      "name": "axle-1",
+      "role": "supplier"
+    },
+    {
+      "name": "axle-2",
+      "role": "supplier"
+    },
+    {
+      "name": "wheel-1",
+      "role": "supplier"
+    },
+    {
+      "name": "wheel-2",
+      "role": "supplier"
+    }
+  ],
+  "releases": {
+    "nandatown": "0.2.0",
+    "evaluator": "lab-0.2.6",
+    "python": "3.12.2"
+  },
+  "config": {
+    "mode": "lab",
+    "seed": 42,
+    "layers": {
+      "transport": "memory.v1",
+      "communication": "envelope.v1",
+      "identity": "keys.v1",
+      "registry": "index.v1",
+      "auth": "hmac.v1",
+      "trust": "reputation.v1",
+      "payments": "ledger.v1",
+      "coordination": "contractnet.v1",
+      "negotiation": "haggle.v1",
+      "memory": "kv.v1",
+      "privacy": "redact.v1",
+      "data_facts": "evidence.v1"
+    },
+    "logical_time": 1.8000000000000003,
+    "rerun_command": "nandatown run experiments/supply-chain-lost-shipment/scenario.yaml --seed 42"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "sim-9cddb80a7148",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "procurement",
+      "status": "passed",
+      "evidence": [
+        "ev-43",
+        "ev-46"
+      ],
+      "note": ""
+    },
+    {
+      "name": "milestones",
+      "status": "failed",
+      "evidence": [
+        "ev-55"
+      ],
+      "note": "each awarded part must be paid through escrow, including the delayed delivery"
+    },
+    {
+      "name": "assembly_order",
+      "status": "not_enough_evidence",
+      "evidence": [],
+      "note": "all parts must arrive before assembly, and assembly before the final delivery"
+    },
+    {
+      "name": "customer_settled",
+      "status": "not_enough_evidence",
+      "evidence": [],
+      "note": "the customer's escrow must be released exactly once"
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [
+        "ev-26",
+        "ev-44",
+        "ev-47",
+        "ev-55"
+      ],
+      "note": "14000 cents conserved across every movement"
+    },
+    {
+      "name": "privacy",
+      "status": "not_tested",
+      "evidence": [],
+      "note": "no redaction declared by this scenario"
+    }
+  ],
+  "verdict": "failed",
+  "evaluated_at": 1797631817.126107
+}
