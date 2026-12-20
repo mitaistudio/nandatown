@@ -1,0 +1,57 @@
+{
+  "run_id": "sim-2aa8ad26cd51",
+  "profile_name": "supply_chain",
+  "profile_fingerprint": "sha256:bc0c2dec27452879695190a32435ecbe9c3440967da51af85774f8d5f2bb265a",
+  "created_at": 0.0,
+  "participants": [
+    {
+      "name": "customer",
+      "role": "customer"
+    },
+    {
+      "name": "maker",
+      "role": "manufacturer"
+    },
+    {
+      "name": "axle-1",
+      "role": "supplier"
+    },
+    {
+      "name": "axle-2",
+      "role": "supplier"
+    },
+    {
+      "name": "wheel-1",
+      "role": "supplier"
+    },
+    {
+      "name": "wheel-2",
+      "role": "supplier"
+    }
+  ],
+  "releases": {
+    "nandatown": "0.2.0",
+    "evaluator": "lab-0.2.6",
+    "python": "3.12.2"
+  },
+  "config": {
+    "mode": "lab",
+    "seed": 42,
+    "layers": {
+      "transport": "memory.v1",
+      "communication": "envelope.v1",
+      "identity": "keys.v1",
+      "registry": "index.v1",
+      "auth": "hmac.v1",
+      "trust": "reputation.v1",
+      "payments": "ledger.v1",
+      "coordination": "contractnet.v1",
+      "negotiation": "haggle.v1",
+      "memory": "kv.v1",
+      "privacy": "redact.v1",
+      "data_facts": "evidence.v1"
+    },
+    "logical_time": 3.4000000000000004,
+    "rerun_command": "nandatown run supply_chain --seed 42"
+  }
+}

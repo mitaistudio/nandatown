@@ -1,0 +1,94 @@
+{
+  "name": "supply_chain_lost_shipment",
+  "description": "The supply_chain scenario with one change, the first part delivery is dropped (lost) instead of delayed.",
+  "seed": 42,
+  "layers": {
+    "transport": "memory.v1",
+    "communication": "envelope.v1",
+    "identity": "keys.v1",
+    "registry": "index.v1",
+    "auth": "hmac.v1",
+    "trust": "reputation.v1",
+    "payments": "ledger.v1",
+    "coordination": "contractnet.v1",
+    "negotiation": "haggle.v1",
+    "memory": "kv.v1",
+    "privacy": "redact.v1",
+    "data_facts": "evidence.v1"
+  },
+  "agents": [
+    {
+      "name": "customer",
+      "role": "customer",
+      "config": {
+        "product": "cart",
+        "price_cents": 10000,
+        "balance_cents": 12000
+      }
+    },
+    {
+      "name": "maker",
+      "role": "manufacturer",
+      "config": {
+        "product": "cart",
+        "components": [
+          "axle",
+          "wheel"
+        ],
+        "bid_wait": 1.0,
+        "assembly_delay": 0.5,
+        "balance_cents": 2000
+      }
+    },
+    {
+      "name": "axle-1",
+      "role": "supplier",
+      "config": {
+        "component": "axle",
+        "price_cents": 500,
+        "balance_cents": 0
+      }
+    },
+    {
+      "name": "axle-2",
+      "role": "supplier",
+      "config": {
+        "component": "axle",
+        "price_cents": 450,
+        "balance_cents": 0
+      }
+    },
+    {
+      "name": "wheel-1",
+      "role": "supplier",
+      "config": {
+        "component": "wheel",
+        "price_cents": 300,
+        "balance_cents": 0
+      }
+    },
+    {
+      "name": "wheel-2",
+      "role": "supplier",
+      "config": {
+        "component": "wheel",
+        "price_cents": 350,
+        "balance_cents": 0
+      }
+    }
+  ],
+  "faults": [
+    {
+      "action": "drop",
+      "kind": "part_delivery",
+      "nth": 1,
+      "delay": 1.0,
+      "rate": 0.0
+    }
+  ],
+  "redact_fields": [],
+  "max_time": 60.0,
+  "validator": "supply_chain",
+  "plugin_files": [],
+  "adaptations": []
+}
