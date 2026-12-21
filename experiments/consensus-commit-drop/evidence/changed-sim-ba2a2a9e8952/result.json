@@ -1,0 +1,48 @@
+{
+  "run_id": "sim-ba2a2a9e8952",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "quorum_commit",
+      "status": "passed",
+      "evidence": [
+        "ev-30"
+      ],
+      "note": "each commit follows 2 distinct eligible acknowledgements for its value"
+    },
+    {
+      "name": "agreement",
+      "status": "failed",
+      "evidence": [
+        "ev-37",
+        "ev-40"
+      ],
+      "note": "every acceptor must commit the configured proposed value"
+    },
+    {
+      "name": "fault_recovered",
+      "status": "failed",
+      "evidence": [
+        "ev-23",
+        "ev-33"
+      ],
+      "note": "the dropped acknowledgements must force a retry of the missing acceptors"
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [
+        "ev-41"
+      ],
+      "note": "complete run recorded no money moved"
+    },
+    {
+      "name": "privacy",
+      "status": "not_tested",
+      "evidence": [],
+      "note": "no redaction declared by this scenario"
+    }
+  ],
+  "verdict": "failed",
+  "evaluated_at": 1797833228.982016
+}

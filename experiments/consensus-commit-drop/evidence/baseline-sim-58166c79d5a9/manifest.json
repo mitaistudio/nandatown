@@ -1,0 +1,14 @@
+{
+  "mode": "lab",
+  "files": {
+    "profile.json": "sha256:29f9808057dbee1551dc7f2a7479db1c9ea32b036dea73e37bb1ba12d96ad736",
+    "run.json": "sha256:975efd5cbb9a60f39bbb78b9a2226dab44a0d6ed7cb812c95ae5f50244840e6b",
+    "intents.jsonl": "sha256:a5d2507b52387d44330699ae7664b4b3f03de97ea8bbed63ec2047772eabd148",
+    "events.jsonl": "sha256:a4c98f44f92826f66fce66bf38d1df3fb27be87302a0b3bec665b837a039bc18",
+    "result.json": "sha256:f6fb29ce55cbadd5242078f6f231aa68dc043aac01741cef48be5367bd278917"
+  },
+  "bundle_fingerprint": "sha256:b3c3419c8315b7e304430bca2e2b306a7f70d8425f8df09032607d41dbd2cdfe",
+  "created_at": 1797828121.465589,
+  "nandatown_version": "0.2.0",
+  "evaluator_version": "lab-0.2.6"
+}
