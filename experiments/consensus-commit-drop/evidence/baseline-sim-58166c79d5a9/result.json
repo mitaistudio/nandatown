@@ -1,0 +1,50 @@
+{
+  "run_id": "sim-58166c79d5a9",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "quorum_commit",
+      "status": "passed",
+      "evidence": [
+        "ev-38"
+      ],
+      "note": "each commit follows 2 distinct eligible acknowledgements for its value"
+    },
+    {
+      "name": "agreement",
+      "status": "passed",
+      "evidence": [
+        "ev-45",
+        "ev-48",
+        "ev-51"
+      ],
+      "note": ""
+    },
+    {
+      "name": "fault_recovered",
+      "status": "passed",
+      "evidence": [
+        "ev-23",
+        "ev-28",
+        "ev-30"
+      ],
+      "note": ""
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [
+        "ev-52"
+      ],
+      "note": "complete run recorded no money moved"
+    },
+    {
+      "name": "privacy",
+      "status": "not_tested",
+      "evidence": [],
+      "note": "no redaction declared by this scenario"
+    }
+  ],
+  "verdict": "passed",
+  "evaluated_at": 1797828121.46387
+}

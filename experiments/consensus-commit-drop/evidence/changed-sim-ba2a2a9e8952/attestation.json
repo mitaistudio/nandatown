@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "bundle_fingerprint": "sha256:f46b83b137f6448c7a097940dcc8a77b59ee25e5871b3c268c2ef4c72813e7b7",
+    "run_id": "sim-ba2a2a9e8952",
+    "verdict": "failed",
+    "evaluator_version": "lab-0.2.6",
+    "signer": "did:town:cef7953c611423e15514d0cb",
+    "signed_at": 1797833229.100441
+  },
+  "signature": "06056cd9b43aa0bf5a6408228419a5663c218d280c6a522aacfd5c9000497802eb8628d444981dafff7881a2125f79cb2020e09908b0d6c94afaf70a7ffd360b",
+  "controller_public": "4d289312e540944c9535625f2eb01c6e0f7c4a1cba542b8ed5e4343a97d42fab"
+}
