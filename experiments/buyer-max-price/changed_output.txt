@@ -1,0 +1,39 @@
+nandatown 0.2.0: Lab run of experiments/buyer-max-price/marketplace.yaml (deterministic, no model, no tokens)
+NANDA Town System Fitness Report
+========================================
+Run:       sim-5a04fa9b43c2
+Scenario:  marketplace (seed 42)
+Faults:    duplicate delivery
+Agents:    seller-a (seller), seller-b (seller), buyer-1 (buyer)
+Releases:  evaluator lab-0.2.6, nandatown 0.2.0, python 3.12.16
+Duration:  1.7 logical seconds, deterministic
+Verdict:   FAILED
+First broken stage: discovery (expected both sellers plus buyer registered and three quote requests (two in round one, one remembered-seller request in round two))
+Rerun:     nandatown run experiments/buyer-max-price/marketplace.yaml --seed 42
+
+The journey: bring, connect, attempt, disrupt, inspect, improve.
+
+Stages (each one a separate claim with its own failure boundary):
+  discovery             Failed               cards published and peers found through the index [ev-7, ev-10, ev-13, ev-14, ev-15]
+                        note: expected both sellers plus buyer registered and three quote requests (two in round one, one remembered-seller request in round two)
+  negotiation           Inconclusive         offers alternated to an agreed price inside bounds
+                        note: missing negotiation evidence for one of two transactions
+  settlement            Inconclusive         money moved only through recorded escrow
+                        note: missing negotiation evidence for one of two transactions
+  duplicate_recognized  Inconclusive         the participant recognized work it already handled
+                        note: the duplicated delivery must be recognized and released once
+  reputation            Inconclusive         receipts drove the public score
+                        note: score updates or their receipt events are missing
+  memory_reuse          Inconclusive         a remembered counterparty replaced a fresh lookup
+                        note: round two should reuse the remembered seller instead of a fresh lookup
+  ledger_conserved      Passed               money was conserved across every movement
+                        note: 10000 cents conserved across every movement
+  privacy               Passed               declared private fields never left the run [ev-30]
+                        note: fields ['budget_cents'] never left the run
+
+Events recorded: 30. Intents recorded: 10.
+This result applies only to the named agents, releases, scenario, failure, evaluator, and time window.
+One run is one scoped observation, not a certificate.
+Improve: fix what failed and rerun the same profile.
+
+Evidence bundle: runs/sim-5a04fa9b43c2
