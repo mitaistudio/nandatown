@@ -1,0 +1,8 @@
+src/nandatown/layers/payments.py:15:class PaymentError(Exception):
+src/nandatown/layers/payments.py:21:        raise PaymentError(f"cents must be an integer >= {minimum}")
+src/nandatown/layers/payments.py:54:            raise PaymentError(f"{frm} lacks {cents}")
+src/nandatown/layers/payments.py:63:            raise PaymentError(f"escrow ref {ref} reused")
+src/nandatown/layers/payments.py:68:            raise PaymentError(f"{frm} lacks {cents}")
+src/nandatown/layers/payments.py:77:            raise PaymentError(f"escrow ref {ref} not held")
+src/nandatown/layers/payments.py:89:            raise PaymentError(f"escrow ref {ref} not held")
+Binary file src/nandatown/layers/__pycache__/payments.cpython-312.pyc matches
