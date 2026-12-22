@@ -11,6 +11,8 @@ Verdict:   PASSED
 Rerun:     nandatown run marketplace --seed 42
 
 The journey: bring, connect, attempt, disrupt, inspect, improve.
+
+Stages (each one a separate claim with its own failure boundary):
   discovery             Passed               cards published and peers found through the index [ev-7, ev-10, ev-13, ev-14, ev-15, ev-43]
   negotiation           Passed               offers alternated to an agreed price inside bounds [ev-4, ev-22, ev-23, ev-26, ev-29, ev-47, ev-48, ev-51]
                         note: two configured negotiations have bounded integer acceptances
