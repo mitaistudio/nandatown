@@ -72,14 +72,30 @@ Three things in `src/nandatown/sim/agents.py` explain the result:
    buyer's choice comes down to seller names, and memory then makes that
    choice permanent.
 
+### Further check: does the name alone decide the tie?
+
+To test point 1, I renamed seller-a to seller-z and changed nothing else
+(`check/rename_seller_a.yaml`). If the tie-break is alphabetical, seller-b
+should now win.
+
+```bash
+nandatown run experiments/equal-ask/check/rename_seller_a.yaml
+```
+
+Result (`sim-0e531024689d`, output in `check/run_output.txt`): seller-b won
+both rounds at 1795¢ (`ev-22 negotiation_started {"seller": "seller-b"}`,
+`ev-26 counter_made {"cents": 1795}`), and the run still PASSED. Same prices,
+same floors, different name, different winner. The seller's name alone decided
+who got all the business.
+
 ## What I learned
 
 - **The preferred-seller designation is very strong.** Once set, it's absolute:
   the buyer never asks the other seller again, even though both started at the
   same price.
 - **A tie isn't a toss-up.** With equal quotes, the seller whose name sorts
-  first wins. From the code, swapping the two sellers' names should hand all the business
-  to the other seller (not tested).
+  first wins. Renaming seller-a to seller-z handed all the business to seller-b (see the
+  further check above).
 - **Memory cuts off price discovery.** One alphabetical tie-break in round 1
   locked in the more expensive seller for the rest of the run.
 - **Meeting at the lower opening price still cost the buyer more.** I expected
