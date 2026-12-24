@@ -1,0 +1,10 @@
+run aborted: PaymentError: bidder-y lacks 2500
+events recorded before stop: 37
+ev-1 account_opened town auctioneer {'balance_cents': 0}
+ev-2 account_opened town bidder-x {'balance_cents': 2000}
+ev-3 account_opened town bidder-y {'balance_cents': 2000}
+ev-4 account_opened town bidder-late {'balance_cents': 2000}
+ev-27 bid_placed bidder-x auction-print-001 {'cents': 700}
+ev-30 bid_placed bidder-y auction-print-001 {'cents': 2500}
+ev-31 task_awarded auctioneer auction-print-001 {'winner': 'bidder-y', 'cents': 2500, 'rule': 'highest', 'bids': {'bidder-x': 700, 'bidder-y': 2500}}
+ev-37 payment_rejected town bidder-y {'to': 'auctioneer', 'cents': 2500, 'memo': 'auction-print-001', 'reason': 'insufficient funds'}

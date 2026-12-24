@@ -1,0 +1,6 @@
+Boundary check (investigation, not the experiment): bidder-y bid vs 2000-cent balance
+--- bid 2000
+Verdict:   PASSED
+--- bid 2001
+    raise PaymentError(f"{frm} lacks {cents}")
+nandatown.layers.payments.PaymentError: bidder-y lacks 2001

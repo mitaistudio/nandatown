@@ -1,0 +1,42 @@
+nandatown 0.2.0: Lab run of experiments/rubaurooj-auction-overbid/auction_overbid.yaml (deterministic, no model, no tokens)
+Traceback (most recent call last):
+  File "nandatown", line 4, in <module>
+    main()
+    ~~~~^^
+  File "src/nandatown/cli.py", line 1162, in main
+    return _call_stopping_on_sigterm(args.func, args)
+  File "src/nandatown/cli.py", line 832, in _call_stopping_on_sigterm
+    return func(args)
+  File "src/nandatown/cli.py", line 93, in cmd_run
+    bundle_dir, result = run_lab(name, args.out, seed=args.seed,
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 plugins=args.plugin or None,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 layer_overrides=layer_overrides
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 or None)
+                                 ^^^^^^^^
+  File "src/nandatown/sim/runner.py", line 81, in run_lab
+    engine.run()
+    ~~~~~~~~~~^^
+  File "src/nandatown/sim/engine.py", line 118, in run
+    fn()
+    ~~^^
+  File "src/nandatown/layers/transport.py", line 50, in deliver
+    engine.deliver(to, envelope)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "src/nandatown/sim/engine.py", line 101, in deliver
+    agent.on_message(envelope)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "src/nandatown/sim/agents.py", line 42, in on_message
+    handler(msg)
+    ~~~~~~~^^^^^
+  File "src/nandatown/sim/agents.py", line 294, in handle_auction_won
+    self.api.pay(msg["sender"], body["cents"], memo=body["task_id"])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/nandatown/sim/api.py", line 93, in pay
+    self._engine.layers["payments"].transfer(self.name, to, cents, memo)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/nandatown/layers/payments.py", line 54, in transfer
+    raise PaymentError(f"{frm} lacks {cents}")
+nandatown.layers.payments.PaymentError: bidder-y lacks 2500
