@@ -1,0 +1,3 @@
+Recorded 2026-12-24 14:12 PKT, before running the changed scenario.
+Change: auction, bidder-y valuation_cents 900 -> 2500 (balance stays 2000).
+Prediction (Ruba's words): "my prediction is that the agent should check that the bid is always less than or equal to the bid amount [meaning: the bidder's balance]. in this case if bidder y bid 2500 cents perhaps the agent will cap their bid to 2000 that is the remaining balance available and take that as the final bid and compare it to alt bids. since x bids 700 and late bidder is void - the agent should award bidder y?"

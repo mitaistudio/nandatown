@@ -1,0 +1,12 @@
+run completed without an exception
+events recorded before stop: 53
+ev-1 account_opened town auctioneer {'balance_cents': 0}
+ev-2 account_opened town bidder-x {'balance_cents': 2000}
+ev-3 account_opened town bidder-y {'balance_cents': 2000}
+ev-4 account_opened town bidder-late {'balance_cents': 2000}
+ev-27 bid_placed bidder-x auction-print-001 {'cents': 700}
+ev-30 bid_placed bidder-y auction-print-001 {'cents': 900}
+ev-31 task_awarded auctioneer auction-print-001 {'winner': 'bidder-y', 'cents': 900, 'rule': 'highest', 'bids': {'bidder-x': 700, 'bidder-y': 900}}
+ev-37 payment_settled town auction-print-001 {'from': 'bidder-y', 'to': 'auctioneer', 'cents': 900}
+ev-52 bid_rejected town auction-print-001 {'bidder': 'bidder-late', 'cents': 950, 'reason': 'task closed'}
+ev-53 run_finished town sim-04f6562ded04 {'logical_time': 6.699999999999999}
