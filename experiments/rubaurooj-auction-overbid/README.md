@@ -64,6 +64,6 @@ python experiments/rubaurooj-auction-overbid/inspect_trace.py experiments/rubaur
 
 ## Use of AI and other help
 
-I used Claude (Anthropic) for most of the execution. It cloned the repo, ran the baseline, changed, and boundary runs, read the source, wrote `inspect_trace.py`, suggested experiment options, and drafted this README.
+I used Claude (Anthropic) for most of the execution. It cloned the repo, ran the baseline, changed, and boundary runs, read the source, wrote `inspect_trace.py`, and drafted this README.
 
-I chose the scenario and the setting from those options, wrote my prediction before the run, and reviewed the traces and this write-up. I personally checked ev-30 (bid of 2500) and ev-37 (`payment_rejected`) in `evidence/changed_trace.txt`.
+I chose the scenario and the setting, wrote my prediction before the run, and reviewed the traces and this write-up. I personally checked ev-30 (bid of 2500) and ev-37 (`payment_rejected`) in `evidence/changed_trace.txt`.
