@@ -70,6 +70,6 @@ nandatown verify runs/<run id>
 
 ## AI use
 
-I used Claude (Anthropic, in Cowork). It installed Town, ran both scenarios, found the validator code, and
-helped draft the prediction and this README. I picked this experiment from a couple of options, OK'd the
-prediction before the changed run, and checked the events and reports myself.
+I used Claude (Anthropic, in Cowork) to find the validator code and to help draft this README. Everything
+else I did myself: I picked this experiment, installed Town, ran both scenarios, wrote the prediction before
+the changed run, and checked the events and reports.
