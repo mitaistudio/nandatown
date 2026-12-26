@@ -42,4 +42,4 @@ The second command reports a failed verdict and exits with status 1. Run `nandat
 
 ## Assistance
 
-I chose the scenario and redaction setting and reviewed the prediction before the second run. I used Codex to inspect the course repository, run the simulations, compare the traces, investigate the validator and draft this write-up.
+I chose the scenario and redaction setting and reviewed the prediction before the second run. I used Codex to inspect the course repository, run the simulations, compare the traces, investigate the validator and draft this write-up. I personally checked both traces and verified that each order had exactly one payment of 3,590 cents even though the first delivery arrived twice.
