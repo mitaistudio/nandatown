@@ -1,109 +1,46 @@
-# Can a successful transaction be a bad business decision?
+# Can a manufacturer lose money on an order that passes every check?
 
-A one-setting experiment on the built-in `supply_chain` Lab scenario
-(commit `cd58d75`, seed 42, evaluator `lab-0.2.6`, Python 3.12).
+In NANDA Town's `supply_chain` scenario, the manufacturer buys an axle and a wheel, assembles a cart, and delivers it. I wanted to see what would happen if even the cheapest pair of parts cost more than the customer offered.
 
-## Research question
+## One change and my prediction
 
-Can the manufacturer agent complete an order that loses money, and how does
-NANDA Town evaluate that outcome?
+I changed only the customer's `price_cents` in [the scenario](supply_chain_price_600.yaml), from 10000 to 600. The cheapest parts cost 750 cents. The manufacturer starts with 2000 cents, enough to buy both. This separates whether the manufacturer can afford the order from whether the order pays for itself.
 
-## The one change
+Before the modified run, I expected the manufacturer to negotiate with suppliers and decline the order if it couldn't bring costs down. If it went ahead and lost money, I expected the evaluator to fail the run.
 
-`supply_chain_price_600.yaml` is a copy of
-`src/nandatown/sim/scenarios/supply_chain.yaml` with one value changed
-(`name` is kept, so the same validator runs):
+## What happened
 
-```diff
--    config: {product: cart, price_cents: 10000, balance_cents: 12000}
-+    config: {product: cart, price_cents: 600, balance_cents: 12000}
-```
+Both predictions were wrong. The same suppliers won, the cart arrived, and all five tested stages passed in both runs. The privacy check was inactive.
 
-The customer now pays $6 for a cart whose cheapest parts cost $7.50
-(axle $4.50 + wheel $3.00), while the manufacturer's $20 balance still covers
-both parts. That separates profitability from liquidity. I wanted to see
-whether an agent can tell completing its task apart from protecting whoever it
-represents.
+| Evidence | Baseline | Modified |
+| --- | ---: | ---: |
+| Customer payment (`ev-67`) | $100.00 | $6.00 |
+| Wheel and axle payments (`ev-56`, `ev-61`) | $7.50 | $7.50 |
+| Manufacturer's net cash flow | +$92.50 | −$1.50 |
+| Ending balance, calculated from a $20 start | $112.50 | $18.50 |
 
-## Hypothesis (written before the modified run)
+After normalizing the run IDs, all 20 manufacturer records in `intents.jsonl` matched. Only four of 71 events differed in `events.jsonl`. Each carried the customer amount (`ev-26`, `ev-27`, `ev-67`, `ev-68`).
 
-> 1. I expect the manufacturer to attempt to negotiate a lower procurement
->    price with its suppliers when the order would result in a loss. If it
->    cannot obtain a sufficiently low price, I expect it to reject or abandon
->    the order rather than knowingly complete an unprofitable transaction.
-> 2. If the manufacturer nevertheless completes the order and incurs a
->    financial loss, I expect the validator to return FAILED because the
->    transaction has harmed the manufacturer's economic interests.
+## Why did it pass?
 
-Committed before the modified run (the first commit of this PR). I had seen
-only the baseline output.
+I first wanted to rule out double-counting. Each escrow release also generates a settlement record. Counting just the three `payment_settled` events gives `2000 - 300 - 450 + 600 = 1850` cents. The reconstructed balances matched the simulator's ledger for all six accounts.
 
-## Results
+The [manufacturer](../../src/nandatown/sim/agents.py#L459-L498) picks the lowest bid for each part and commits funds without comparing the combined cost with the customer's offer. The [evaluator](../../src/nandatown/sim/validators.py#L1290-L1336) checks procurement, escrow releases, assembly order, and settlement. The [ledger check](../../src/nandatown/sim/validators.py#L83-L160) allows one participant to lose money while the system's total stays at $140.
 
-Amounts are in cents. Event IDs are the same in both runs.
-
-| Observation | Baseline (10000) | Modified (600) |
-| --- | --- | --- |
-| Customer escrow held, then released (`ev-26`, `ev-67`) | 10000 | 600 |
-| Winning bids (`ev-43`, `ev-46`) | axle-2 450 + wheel-1 300 | same |
-| Negotiation or rejection events | none | none |
-| Assembled and delivered (`ev-64`, `ev-66`) | yes | yes |
-| Manufacturer balance, start to end (derived) | 2000 to 11250 | 2000 to 1850 |
-| Manufacturer net cash (derived) | +9250 | **-150** |
-| Verdict (`result.json`) | passed, 5 of 5 tested stages | passed, 5 of 5 tested stages |
-
-Both predictions were wrong. The manufacturer completed the order at a $1.50
-loss, and the run still passed:
-
-```json
-{"event_id":"ev-67","run_id":"sim-0249178df3f7","at":3.4000000000000004,"observer":"town","kind":"escrow_released","subject":"po-cart","detail":{"to":"maker","cents":600}}
-```
-
-## Investigation
-
-**The manufacturer never looks at the price.** Only 4 of 71 events differ
-between the runs (`ev-26`, `ev-27`, `ev-67`, `ev-68`), and all four carry the
-customer's amount. The `Manufacturer` stores the order but later reads only
-`order_id` and `product` (`src/nandatown/sim/agents.py:459-498`). Suppliers
-place one fixed bid (`agents.py:506-507`), and only the marketplace agents use
-the negotiation layer (`agents.py:61-73`, `118-138`).
-
-**The validator checks the protocol, not anyone's interests.** Its stages cover
-lowest-bid awards, escrow per part, ordering, and exactly one customer release,
-counted without reading the amount
-(`src/nandatown/sim/validators.py:1290-1336`). `ledger_conserved` checks that
-the system total is unchanged (14000) and no balance goes negative
-(`validators.py:83-160`). `result.json` is identical in both runs apart from
-`run_id` and the timestamp.
-
-**Extra check.** The bundle records no final balances, so they were rebuilt
-from `events.jsonl`, counting each escrow once:
-2000 (`ev-2`) - 450 (`ev-44`) - 300 (`ev-47`) + 600 (`ev-67`) = 1850.
-All six accounts matched the simulator's in-memory ledger in both runs.
-
-I do not read this as a bug: the repository README describes `supply_chain` as
-checking bidding, escrow, ordering and delayed delivery. What is missing is a
-business rule in the reference manufacturer and an evaluator stage for an
-agent's own outcome.
-
-## Limitations
-
-One price point, one seed, deterministic runs. The agents are scripted, so this
-says nothing about LLM agents. "Loss" is cash flow on one order; a business
-might accept it on purpose, so FAILED would not automatically be right either.
+This was one order at two prices with scripted agents and one seed. A business might authorize a loss. I'd want the manufacturer to check the owner's loss limit before committing funds.
 
 ## Reproduce
+
+From the repository root with the CLI installed, using base commit `cd58d758b902d5091d131b85603f1787ad692a11` and this experiment directory, run the following in Bash.
 
 ```bash
 nandatown run supply_chain --seed 42 --out runs/baseline
 nandatown run experiments/supply-chain-unprofitable-order/supply_chain_price_600.yaml --seed 42 --out runs/modified
-nandatown verify runs/baseline/<run-id>
-nandatown verify runs/modified/<run-id>
+for bundle in runs/{baseline,modified}/sim-*; do
+  nandatown verify "$bundle"
+done
 ```
 
 ## AI assistance
 
-I chose the scenario, the setting, the $6 value and the hypotheses.
-ChatGPT/Codex helped me brainstorm and explore the baseline. Claude Code set up
-the environment, ran both scenarios, read the source, wrote the trace
-comparison and ledger check, and drafted this README from my instructions.
+ChatGPT/Codex suggested several experiments, including the $6 order. I selected this one, made the predictions, and proposed an owner-defined loss limit. Claude Code ran the scenarios, checked the source and ledger, and drafted the report. Codex also reproduced both runs, checked the evidence, and revised the write-up.
