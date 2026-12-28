@@ -1,0 +1,162 @@
+name: consensus
+description: Two acknowledgements are dropped so the proposer misses quorum, retries the missing acceptors, reaches quorum on the second round, and every acceptor commits the same value.
+seed: 42
+agents:
+  - name: proposer
+    role: proposer
+    config: {value: v42, retry_after: 1.5}
+  - name: acceptor-1
+    role: acceptor
+    config: {}
+  - name: acceptor-2
+    role: acceptor
+    config: {}
+  - name: acceptor-3
+    role: acceptor
+    config: {}
+  - name: acceptor-4
+    role: acceptor
+    config: {}
+  - name: acceptor-5
+    role: acceptor
+    config: {}
+  - name: acceptor-6
+    role: acceptor
+    config: {}
+  - name: acceptor-7
+    role: acceptor
+    config: {}
+  - name: acceptor-8
+    role: acceptor
+    config: {}
+  - name: acceptor-9
+    role: acceptor
+    config: {}
+  - name: acceptor-10
+    role: acceptor
+    config: {}
+  - name: acceptor-11
+    role: acceptor
+    config: {}
+  - name: acceptor-12
+    role: acceptor
+    config: {}
+  - name: acceptor-13
+    role: acceptor
+    config: {}
+  - name: acceptor-14
+    role: acceptor
+    config: {}
+  - name: acceptor-15
+    role: acceptor
+    config: {}
+  - name: acceptor-16
+    role: acceptor
+    config: {}
+  - name: acceptor-17
+    role: acceptor
+    config: {}
+  - name: acceptor-18
+    role: acceptor
+    config: {}
+  - name: acceptor-19
+    role: acceptor
+    config: {}
+  - name: acceptor-20
+    role: acceptor
+    config: {}
+  - name: acceptor-21
+    role: acceptor
+    config: {}
+  - name: acceptor-22
+    role: acceptor
+    config: {}
+  - name: acceptor-23
+    role: acceptor
+    config: {}
+  - name: acceptor-24
+    role: acceptor
+    config: {}
+  - name: acceptor-25
+    role: acceptor
+    config: {}
+  - name: acceptor-26
+    role: acceptor
+    config: {}
+  - name: acceptor-27
+    role: acceptor
+    config: {}
+  - name: acceptor-28
+    role: acceptor
+    config: {}
+  - name: acceptor-29
+    role: acceptor
+    config: {}
+  - name: acceptor-30
+    role: acceptor
+    config: {}
+  - name: acceptor-31
+    role: acceptor
+    config: {}
+  - name: acceptor-32
+    role: acceptor
+    config: {}
+  - name: acceptor-33
+    role: acceptor
+    config: {}
+  - name: acceptor-34
+    role: acceptor
+    config: {}
+  - name: acceptor-35
+    role: acceptor
+    config: {}
+  - name: acceptor-36
+    role: acceptor
+    config: {}
+  - name: acceptor-37
+    role: acceptor
+    config: {}
+  - name: acceptor-38
+    role: acceptor
+    config: {}
+  - name: acceptor-39
+    role: acceptor
+    config: {}
+  - name: acceptor-40
+    role: acceptor
+    config: {}
+  - name: acceptor-41
+    role: acceptor
+    config: {}
+  - name: acceptor-42
+    role: acceptor
+    config: {}
+  - name: acceptor-43
+    role: acceptor
+    config: {}
+  - name: acceptor-44
+    role: acceptor
+    config: {}
+  - name: acceptor-45
+    role: acceptor
+    config: {}
+  - name: acceptor-46
+    role: acceptor
+    config: {}
+  - name: acceptor-47
+    role: acceptor
+    config: {}
+  - name: acceptor-48
+    role: acceptor
+    config: {}
+  - name: acceptor-49
+    role: acceptor
+    config: {}
+faults:
+  - action: drop
+    kind: prepare_ack
+    nth: 1
+  - action: drop
+    kind: prepare_ack
+    nth: 2
+max_time: 60
