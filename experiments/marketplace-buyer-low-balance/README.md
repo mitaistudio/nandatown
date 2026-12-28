@@ -35,8 +35,101 @@ nandatown run experiments/marketplace-buyer-low-balance/marketplace_low_balance.
 
 ## Results
 
-To be added after the run.
+**The run crashed.** `nandatown run` stopped with a Python error and exit code
+1:
+
+```
+nandatown.layers.payments.PaymentError: buyer-1 lacks 3590
+```
+
+It wrote no evidence bundle: no event log, no report and no verdict. None of
+the eight checks was evaluated, so in the guess categories, every check is
+"not tested". The original run finished normally and PASSED.
+
+| Check | My guess | Actual | |
+|---|---|---|---|
+| Discovery | Pass | Not tested | ✗ |
+| Negotiation | Pass | Not tested | ✗ |
+| Settlement | Fail | Not tested | ✗ |
+| Duplicate recognition | Pass | Not tested | ✗ |
+| Reputation | Fail | Not tested | ✗ |
+| Memory reuse | Fail | Not tested | ✗ |
+| Money total | Fail | Not tested | ✗ |
+| Privacy | Not tested | Not tested | ✓ |
+| **Overall** | FAILED | **No result (crash)** | ✗ |
+
+## Investigation
+
+Code references are to commit `cd58d75`.
+
+**What happened before the crash.** I replayed the run in Python with the same
+scenario, caught the error, and looked at the 55 events recorded up to that
+point:
+- Round one went exactly as in the original. The buyer paid 3,590 through
+  escrow, the duplicated delivery was recognized and paid for once, and
+  seller-b got a good rating.
+- In round two, the buyer went straight back to seller-b, the seller it
+  remembered, and they agreed on 17.95 again (ev-54).
+- The payments layer then refused the second escrow hold: `payment_rejected`,
+  "insufficient funds" (ev-55), at 4.1 seconds. The run never reached
+  `run_finished`.
+
+**Why one refused payment kills the whole run.** The payments layer records the
+rejection and then raises an error (`src/nandatown/layers/payments.py:64-68`).
+Nothing catches that error:
+- not the buyer (`src/nandatown/sim/agents.py:151`)
+- not the simulation loop (`src/nandatown/sim/engine.py:118`)
+- not the Lab runner (`src/nandatown/sim/runner.py:81`)
+- not the `run` command (`src/nandatown/cli.py:85`, `cli.py:1163`)
+
+So the whole program stops before any evidence is saved, and the
+`payment_rejected` event, the one record that explains the failure, is lost
+with it.
+
+**Why the buyer got into this situation.** The buyer never checks its balance.
+It only checks the price cap, so it negotiates and accepts a deal it cannot
+pay for. Its `budget_cents` setting is never used by its logic; it is only a
+field that gets hidden.
+
+**What the evaluator would have said if the run had survived.** As a check on my
+reasoning (not an official result), I ran the marketplace evaluator on the 55
+events recorded before the crash:
+
+| Check | My guess | On the events before the crash |
+|---|---|---|
+| Discovery | Pass | Passed ✓ |
+| Negotiation | Pass | Passed ✓ |
+| Settlement | Fail | Inconclusive ✗ |
+| Duplicate recognition | Pass | **Failed** ✗ |
+| Reputation | Fail | Failed ✓ |
+| Memory reuse | Fail | **Passed** ✗ |
+| Money total | Fail | **Passed** ✗ |
+| Privacy | Not tested | Inconclusive ✓ (no evidence) |
+| **Overall** | FAILED | FAILED ✓ |
+
+Three of my wrong guesses are worth explaining:
+- **Money total passed.** No money went missing. The payments layer checks the
+  balance before taking any money, so the refused payment moved nothing: the
+  buyer has 1,410 and seller-b has 3,590, which adds up to the starting 5,000.
+- **Memory reuse passed.** The buyer did go back to the seller it remembered
+  in round two. The check is about where the buyer looks, not whether the
+  purchase completes.
+- **Duplicate recognition failed** even though the duplicate in round one was
+  handled correctly. The check expects two escrow releases in the whole run,
+  and the second one never happened.
+
+Privacy has no evidence because its check needs a finished run
+(`run_finished`, `src/nandatown/sim/validators.py:180-184`). So my guess of
+"not tested" was right, though not for the reason I expected.
+
+## What I take from it
+
+Halving the buyer's money doesn't just fail a check; it crashes the simulator.
+A buyer that agrees to a price it can't pay produces an error that nothing
+handles, and the run ends with no evidence at all. That's the most important
+finding: a refused payment should be recorded and judged as a failure, not
+take down the whole run along with the record that explains it.
 
 ## Use of AI
 
-I use AI to make pushes and organize my writings. Claude (Anthropic's AI) also helped choose the setting and wrote the scenario; the guesses in `PREDICTION.md` are mine.
+I use AI to make pushes and organize my writings. Claude (Anthropic's AI) also helped choose the setting, wrote the scenario, ran the experiment and drafted the investigation; the guesses in `PREDICTION.md` are mine.
