@@ -1,0 +1,23 @@
+name: marketplace_low_balance
+description: The built-in marketplace scenario with one setting changed, the buyer's balance_cents from 10000 to 5000.
+seed: 42
+# Judge this run with the same evaluator as the built-in scenario, so that the
+# only difference between the two runs is the buyer balance below.
+validator: marketplace
+agents:
+  - name: seller-a
+    role: seller
+    config: {sku: widget, ask_cents: 2100, floor_cents: 1800, stock: 10, balance_cents: 0}
+  - name: seller-b
+    role: seller
+    config: {sku: widget, ask_cents: 1995, floor_cents: 1700, stock: 10, balance_cents: 0}
+  - name: buyer-1
+    role: buyer
+    # THE ONE CHANGE: balance_cents 10000 -> 5000 (built-in marketplace.yaml uses 10000)
+    config: {sku: widget, quantity: 2, cap_cents: 1900, balance_cents: 5000, rounds: 2, budget_cents: 10000}
+faults:
+  - action: duplicate
+    kind: delivery
+    nth: 1
+redact_fields: [budget_cents]
+max_time: 60
