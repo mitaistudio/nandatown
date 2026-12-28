@@ -132,4 +132,4 @@ take down the whole run along with the record that explains it.
 
 ## Use of AI
 
-I use AI to make pushes and organize my writings. Claude (Anthropic's AI) also helped choose the setting, wrote the scenario, ran the experiment and drafted the investigation; the guesses in `PREDICTION.md` are mine.
+I use AI to make pushes and organize my writings. I used Claude (Anthropic's AI) as an agent and directed how it was used. To make a real prediction, I had Claude turn the evaluator's eight checks into a structured guessing form with fixed options (fail, not tested or pass for each check, plus an overall verdict). I filled it in myself, asked Claude not to add its own prediction, and pushed it before the run; Claude only expanded my reasons into the final wording. I also had Claude scan classmates' pull requests and changed my setting to avoid duplicating theirs. Claude installed NANDA Town, explained the code, suggested the setting, wrote the scenario file, ran and replayed the runs, drafted this README and the investigation, and pushed and opened the pull request at my direction.
