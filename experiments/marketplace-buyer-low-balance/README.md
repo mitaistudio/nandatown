@@ -39,12 +39,4 @@ To be added after the run.
 
 ## Use of AI
 
-I did this with help from Claude (Anthropic's AI model, Claude Opus 5.5).
-Claude:
-- suggested the setting and wrote the scenario file
-- read the code to explain how the buyer pays
-- explained the eight checks so I could make my guess
-- expanded my reasons into the wording in `PREDICTION.md`
-- wrote this README
-
-The guesses in `PREDICTION.md` are mine.
+I use AI to make pushes and organize my writings. Claude (Anthropic's AI) also helped choose the setting and wrote the scenario; the guesses in `PREDICTION.md` are mine.
