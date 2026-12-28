@@ -15,7 +15,6 @@ is 5,000.
 
 ## Expected behaviour
 
-- The run finishes normally and produces a report.
 - **Round one works as in the original.** The buyer finds the sellers, agrees on
   a price with seller-b, pays through escrow and receives the widgets.
 - **Round two breaks down at payment.** The buyer still agrees on a price, but

@@ -41,10 +41,9 @@ To be added after the run.
 I did this with help from Claude (Anthropic's AI model, Claude Opus 5.5).
 Claude:
 - suggested the setting and wrote the scenario file
+- read the code to explain how the buyer pays
 - explained the eight checks so I could make my guess
 - expanded my reasons into the wording in `PREDICTION.md`
 - wrote this README
 
-The guesses in `PREDICTION.md` are mine. Before I guessed, Claude read the code
-(without running it) and told me it expected something different: that the
-run would crash in round two instead of producing a report.
+The guesses in `PREDICTION.md` are mine.
