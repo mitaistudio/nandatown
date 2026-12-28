@@ -122,6 +122,27 @@ Privacy has no evidence because its check needs a finished run
 (`run_finished`, `src/nandatown/sim/validators.py:180-184`). So my guess of
 "not tested" was right, though not for the reason I expected.
 
+## Follow-up check: the exact breaking point
+
+Two rounds cost exactly 2 × 3,590 = 7,180, so I changed the same setting
+(the buyer's `balance_cents`) to the values on either side of that line:
+
+```bash
+nandatown run experiments/marketplace-buyer-low-balance/followup/balance_7180.yaml
+nandatown run experiments/marketplace-buyer-low-balance/followup/balance_7179.yaml
+```
+
+| Buyer's balance | Result |
+|---|---|
+| 7,180 | **PASSED**, all eight checks. The buyer ends with exactly 0 and seller-b with 7,180. |
+| 7,179 | **Crash**: `PaymentError: buyer-1 lacks 3590`, no evidence written. |
+
+One cent decides whether the run passes every check or produces no result at
+all. Nothing in between fails gracefully: either the buyer can cover the second
+escrow hold, or the whole run is lost. It also confirms the cause. The run
+breaks only when the second escrow hold is larger than what the buyer has left,
+not because of anything else about having less money.
+
 ## What I take from it
 
 Halving the buyer's money doesn't just fail a check; it crashes the simulator.
