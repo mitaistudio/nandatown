@@ -32,8 +32,8 @@ is 5,000.
 | Reputation | Fail | Seller-b only completes one sale, so it gets one good rating and ends with a score of 1, not the expected 2. |
 | Memory reuse | Fail | I don't think the buyer will complete round two with the seller it remembered, because it can't afford the second purchase. |
 | Money total | Fail | When the buyer runs short in round two, I expect money to go missing somewhere, so the total won't stay at 5,000. |
-| Privacy | Pass | The buyer's budget should stay hidden. Changing the balance doesn't change which fields are hidden. |
+| Privacy | Not tested | I'm not sure the privacy check will have anything to look at in this run, so I expect it to come out as not tested. |
 
 **Will fail:** settlement, reputation, memory reuse, money total
-**Not tested:** none
+**Not tested:** privacy
 **Overall:** FAILED

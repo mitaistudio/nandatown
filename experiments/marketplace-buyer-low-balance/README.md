@@ -20,7 +20,8 @@ it agrees to buy.
 Written before the run: [`PREDICTION.md`](PREDICTION.md). In short:
 - Round one works and round two fails at payment.
 - Settlement, reputation, memory reuse and the money total fail.
-- Discovery, negotiation, duplicate recognition and privacy pass.
+- Privacy is not tested.
+- Discovery, negotiation and duplicate recognition pass.
 - The run FAILS.
 
 ## Run it
