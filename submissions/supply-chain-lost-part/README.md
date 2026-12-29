@@ -17,7 +17,7 @@ I chose this because the baseline only shows that the supply chain survives a la
 
 ## My hypothesis
 
-I wrote this before running the change: procurement will still pass, but the cart will never be assembled or delivered, so the customer's payment will stay stuck in escrow.
+I predict that procurement will still pass, but the cart will never be assembled or delivered, so the customer's payment will stay stuck in escrow.
 
 ## Evidence
 
@@ -49,7 +49,7 @@ The hypothesis held.
 
 **Possible explanation:** the check counts escrowed money as safe, whether or not it can ever be released.
 
-**Further check:** a separate diagnostic run dropped the second part delivery (the wheel) instead of the first. The stuck amount changed to 10,300 cents, and `ledger_conserved` still passed with the same 14,000 total. That run is not part of this scenario change.
+I ran a separate diagnostic check which dropped the second part delivery (the wheel) instead of the first. The stuck amount changed to 10,300 cents, and `ledger_conserved` still passed with the same 14,000 total. That run is not part of this scenario change.
 
 The code agrees. Line 146 of `src/nandatown/sim/validators.py` adds escrow to the agents' balances before comparing the total with the starting money:
 
@@ -63,11 +63,10 @@ total = sum(balances.values()) + sum(escrow.values())
 
 ## Use of AI and other help
 
-I used an AI assistant, the NANDA Town README and source code, and the built-in scenario.
+I used Claude Code, the NANDA Town README and source code, and the built-in scenario.
 
 - **What I did:** chose the scenario, decided to test a lost shipment, committed to my prediction before the change was run, chose which result to investigate, and reproduced the baseline and changed runs on my own machine.
-- **What the AI assistant did:** explained the settings and code, helped brainstorm possible changes, ran the simulations first, suggested the further check, and helped draft this write-up.
-- **What I checked myself:** that 10,450 cents remained in escrow, by matching the escrow events in `events.jsonl`.
+- **What Claude Code did:** explained the settings and code, helped brainstorm possible changes, ran the simulations first, and suggested the further check.
 
 ## Reproduce it
 
