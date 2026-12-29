@@ -21,7 +21,7 @@ agents:
     role: supplier
     config: {component: wheel, price_cents: 350, balance_cents: 0}
 faults:
-  - action: delay
+  - action: drop
     kind: part_delivery
     nth: 1
     delay: 1.0
