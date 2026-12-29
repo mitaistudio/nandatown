@@ -1,0 +1,15 @@
+FOLLOW-UP PREDICTION (written before running)
+
+Change from the two-auctioneer run: auctioneer-2 now sells print-002 instead of
+print-001. Everything else stays the same. This tests whether the shared item
+name caused the duplicate-bid refusals and the double sale.
+
+I predict:
+1. The second set of bids will not be refused as duplicates, because the
+   items are different.
+2. bidder-y will still pay $18.00 in total, but this time for two items.
+3. The verdict will be INCOMPLETE, because the check was built for one auctioneer.
+
+Why it matters: This is two legitimate auctions happening at once. If the
+system still reports a problem, it cannot tell a double sale from two valid
+sales.

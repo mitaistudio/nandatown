@@ -1,0 +1,20 @@
+PREDICTION (written before running the two-auctioneer version)
+
+Change: I am going from one auctioneer to two. The second is a copy with a new
+name, and both sell the same item, print-001. The seed, bidders, bids, and
+closing time stay the same.
+
+I predict:
+1. print-001 will be sold twice, once by each auctioneer.
+2. bidder-y, the highest on-time bidder, will win both auctions and pay
+   $9.00 each time, for $18.00 in total.
+3. The run will pass every check that applies.
+
+Why: I do not think the system checks whether two auctioneers are selling the
+same item, or whether a second auctioneer should be there at all. If no rule
+looks for the problem, nothing should flag it.
+
+Why I care: In my consulting work, I saw a lot of confusion over who owned
+particular items, especially in procurement. As companies hand parts of
+purchasing and supply chain to agents, I want to know whether anything checks
+who owns what, and whether a purchase makes sense.
