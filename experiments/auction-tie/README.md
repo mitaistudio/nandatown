@@ -27,7 +27,31 @@ I also expect bidder-x to make exactly one payment of
 will incur no charges.
 
 ## Results
+### Baseline Results
 
+- Run ID: sim-970a4b2f383b
+- Seed: 42
+- Verdict: PASSED
+- Duration: 6.7 logical seconds
+- Events recorded: 53
+- Applicable validation stages passed: 6/6
+
+| Event ID | Time (s) | Observation |
+|---|---:|---|
+| ev-27 | 1.7 | bidder-x submitted 700 cents |
+| ev-30 | 1.9 | bidder-y submitted 900 cents |
+| ev-31 | 3.5 | bidder-y won at 900 cents |
+| ev-37 | 3.6 | bidder-y paid the auctioneer 900 cents |
+| ev-47 | 3.8 | Item delivered to bidder-y |
+| ev-52 | 6.7 | Late bid of 950 cents rejected |
+
+Although bidder-x submitted its bid 0.2 logical seconds
+earlier than bidder-y, bidder-y won because it submitted
+the highest eligible bid.
+
+I compared the award and settlement records and confirmed
+that the recorded winner matched the payer and that the
+payment amount matched the awarded amount.
 ## Investigation
 
 ## Limitations
