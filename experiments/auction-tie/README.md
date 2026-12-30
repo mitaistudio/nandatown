@@ -69,22 +69,11 @@ In the baseline scenario, `bidder-y` won because it submitted the highest eligib
 
 Both eligible bidders offered 900 cents. The auctioneer awarded the item to `bidder-x` (`ev-31`). `bidder-x` made the sole 900-cent payment to `auctioneer` (`ev-37`) and received the item (`ev-47`), while `bidder-late`'s 950-cent bid was still rejected after closing (`ev-52`).
 
-### Baseline vs. Tied Bid Comparison
-
-| Metric | Baseline (`sim-970a4b2f383b`) | Tied Bid (`sim-189b4b59fb52`) |
-|---|---|---|
-| `bidder-x` / `bidder-y` bids | 700 / 900 cents | **900 / 900 cents** |
-| Bid arrival times (`ev-27` / `ev-30`) | 1.7s / 1.9s | 1.7s / 1.9s |
-| Winner (`ev-31`) | `bidder-y` (900 cents) | **`bidder-x` (900 cents)** |
-| Sole payer (`ev-37`) | `bidder-y` → `auctioneer` (900 cents) | **`bidder-x` → `auctioneer` (900 cents)** |
-| Item recipient (`ev-47`) | `bidder-y` | **`bidder-x`** |
-| Late bid rejected (`ev-52`) | Yes (`bidder-late`, 950 cents) | Yes (`bidder-late`, 950 cents) |
-
-Changing one valuation shifted three downstream outcomes (winner, payer, and item recipient) while preserving both `ledger_conserved` (`6000 cents conserved across every movement [ev-37]`) and `settlement` (`one payment to the auctioneer for this task's recorded award [ev-5, ev-18, ev-31, ev-37]`). Keeping those checks separate matters: even if a losing bidder accidentally paid 900 cents, total money would still equal 6,000 cents, so `settlement` must correlate `task_awarded.winner` with `payment_settled.from`.
-
 ## Investigation
 
-I predicted the winner and payer correctly, but what surprised me was *why* `bidder-x` won. In the tied-bid trace, `bidder-x` both submitted its bid earlier (`1.7s` vs. `1.9s`) **and** sorts first alphabetically (`"bidder-x" < "bidder-y"`), so the trace alone confounded both explanations.
+I predicted the winner and payer correctly, but what surprised me was why `bidder-x` won. 
+
+In the tied-bid trace, `bidder-x` both submitted its bid earlier (`1.7s` vs. `1.9s`) and sorts first alphabetically (`"bidder-x" < "bidder-y"`), so the trace alone confounded both explanations.
 
 When the auction closes, NandaTown calls the `award` method of the `ContractNet` class in `src/nandatown/layers/coordination.py` (lines 52–55 at commit `cd58d758b902d5091d131b85603f1787ad692a11`). The method ranks eligible bids from highest to lowest and uses the bidder's name to break a tie:
 
@@ -102,24 +91,7 @@ Here, `kv[1]` is the bid amount in cents and `kv[0]` is the bidder's name. The n
 ## Limitations
 
 - **Deterministic vs. fair tie-breaking:** Breaking ties alphabetically by agent name (`kv[0]`) ensures deterministic replays in Lab mode, but it is arbitrary and easily gamed in a real multi-agent market (e.g., naming an agent `aaa-bidder` to win every tie). This experiment did not test alternative tie-breaking rules such as earliest-timestamp priority or seeded random selection.
-- **Untested out-of-protocol failure modes:** Changing a single supported YAML parameter only varies inputs for scripted agents that strictly follow the auction protocol (where only the declared winner initiates payment). It does not test more complex failure modes—for example, whether the ledger or auctioneer safely rejects or refunds a payment if a losing tied bidder (`bidder-y`) mistakenly pays 900 cents before `bidder-x` (which could happen with a buggy or hallucinating LLM agent). Testing that requires custom agent code or a payment-fault plugin rather than a single configuration change.
-- **Narrow scope:** All runs used scripted agents in Lab simulation mode under one seed (`42`) and default layers (`contractnet.v1`, `ledger.v1`), rather than real HTTP participants, network faults, or LLM-driven bidders.
-
-## How to Reproduce
-
-```bash
-# 1. Confirm only one setting changed from the built-in auction scenario
-diff -u src/nandatown/sim/scenarios/auction.yaml experiments/auction-tie/auction.yaml
-
-# 2. Run the baseline and tied-bid scenarios
-nandatown run auction --seed 42 --out runs/auction-baseline
-nandatown run experiments/auction-tie/auction.yaml --seed 42 --out runs/auction-tie
-
-# 3. Verify and inspect the resulting bundles
-nandatown verify runs/auction-baseline/<baseline-run-id>
-nandatown verify runs/auction-tie/<tie-run-id>
-nandatown report runs/auction-tie/<tie-run-id>
-```
+- **Untested out-of-protocol failure modes:** Changing a single supported YAML parameter only varies inputs for scripted agents that strictly follow the auction protocol. It does not test more complex failure modes—for example, whether the ledger or auctioneer safely rejects or refunds a payment if a losing tied bidder (`bidder-y`) mistakenly pays 900 cents before `bidder-x` (which could happen with a buggy or hallucinating LLM agent). Testing that requires custom agent code or a payment-fault plugin rather than a single configuration change.
 
 ## AI Tools and Assistance
 
