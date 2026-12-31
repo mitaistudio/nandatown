@@ -25,4 +25,13 @@ bid, so I predict:
    report "not tested" because that behavior is never exercised.
 
 ## Result
-(filled in after the run)
+First run (sim-62dd85cbba34) came back INCOMPLETE: "no validator
+registered for 'auction_late_on_time'". Investigation: scenario.py
+lines 73-74 default the validator to the scenario name, so renaming
+the scenario detached it from the auction checks. Fix: added
+"validator: auction", the same pattern the built-in
+capability_spoofing_weak_auth.yaml uses. This is a label fix, not a
+second setting change. Rerun below.
+
+Separately, on Python 3.15 the editable install stopped resolving
+("No module named 'nandatown'"); worked around with PYTHONPATH=src.
