@@ -34,4 +34,28 @@ capability_spoofing_weak_auth.yaml uses. This is a label fix, not a
 second setting change. Rerun below.
 
 Separately, on Python 3.15 the editable install stopped resolving
-("No module named 'nandatown'"); worked around with PYTHONPATH=src.
+("No module named 'nandatown'"); worked around with PYTHONPATH=src.## Result (run sim-eaf1cc156eb2)
+Winner: bidder-late at 950 cents (ev-34 task_awarded; ev-40
+payment_settled, bidder-late -> auctioneer, 950). Its bid landed at
+2.7 s, before the 3.0 s close (ev-33). No bid_rejected event.
+Stages: announced, award, settlement, delivery, ledger_conserved all
+Passed (6000 cents conserved); bidding FAILED, "expected two on-time
+bids and the late bid rejected". Verdict FAILED.
+
+Prediction check: (1) and (2) held. (3) was wrong: the bidding stage
+neither passed nor went untested; it failed.
+
+Further check: src/nandatown/sim/validators.py line 1075 requires
+len(bids) == 2 and at least one rejection. The validator encodes the
+shipped scenario's shape, not the general rule. The award stage,
+checked separately, confirms the highest on-time bid won, so the
+protocol behaved correctly and the evaluator is the limitation.
+
+Limitation: one scenario, one seed, one changed value, deterministic
+Lab mode only; no network faults or model-driven agents.
+
+## Tools and help
+Claude (claude.ai) gave me the setup commands, drafted the hypothesis
+text, and pointed me to scenario.py and validators.py. I ran every
+command, made the YAML edits, read the events.jsonl entries, and
+checked the line-1075 claim myself.
