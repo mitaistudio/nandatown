@@ -1,0 +1,50 @@
+{
+  "run_id": "sim-2ee3d0bedf85",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "spoof_detected",
+      "status": "not_enough_evidence",
+      "evidence": [],
+      "note": "the forged card must be recorded as unverified"
+    },
+    {
+      "name": "honest_verified",
+      "status": "passed",
+      "evidence": [
+        "ev-7",
+        "ev-10",
+        "ev-13"
+      ],
+      "note": ""
+    },
+    {
+      "name": "containment",
+      "status": "failed",
+      "evidence": [
+        "ev-27"
+      ],
+      "note": "the spoofer must receive no traffic and no money"
+    },
+    {
+      "name": "honest_trade_completed",
+      "status": "not_enough_evidence",
+      "evidence": [],
+      "note": "the buyer must still complete the trade with the honest seller"
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [],
+      "note": "10000 cents conserved across every movement"
+    },
+    {
+      "name": "privacy",
+      "status": "not_tested",
+      "evidence": [],
+      "note": "no redaction declared by this scenario"
+    }
+  ],
+  "verdict": "failed",
+  "evaluated_at": 1798841020.032276
+}
