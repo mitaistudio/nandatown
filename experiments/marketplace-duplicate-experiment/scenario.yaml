@@ -1,0 +1,23 @@
+name: marketplace_duplicate_experiment
+description: Marketplace with one added fault. The first purchase order is delivered twice; the original duplicated delivery is kept. Seller-b has no duplicate check, so it ships the order twice.
+seed: 42
+validator: marketplace
+agents:
+  - name: seller-a
+    role: seller
+    config: {sku: widget, ask_cents: 2100, floor_cents: 1800, stock: 10, balance_cents: 0}
+  - name: seller-b
+    role: seller
+    config: {sku: widget, ask_cents: 1995, floor_cents: 1700, stock: 10, balance_cents: 0}
+  - name: buyer-1
+    role: buyer
+    config: {sku: widget, quantity: 2, cap_cents: 1900, balance_cents: 10000, rounds: 2, budget_cents: 10000}
+faults:
+  - action: duplicate
+    kind: delivery
+    nth: 1
+  - action: duplicate
+    kind: purchase_order
+    nth: 1
+redact_fields: [budget_cents]
+max_time: 60
