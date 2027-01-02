@@ -1,0 +1,99 @@
+{
+  "run_id": "sim-4895d7825bf0",
+  "evaluator_version": "lab-0.2.6",
+  "stages": [
+    {
+      "name": "discovery",
+      "status": "passed",
+      "evidence": [
+        "ev-7",
+        "ev-10",
+        "ev-13",
+        "ev-14",
+        "ev-15",
+        "ev-43"
+      ],
+      "note": ""
+    },
+    {
+      "name": "negotiation",
+      "status": "passed",
+      "evidence": [
+        "ev-4",
+        "ev-22",
+        "ev-23",
+        "ev-26",
+        "ev-29",
+        "ev-47",
+        "ev-48",
+        "ev-51"
+      ],
+      "note": "two configured negotiations have bounded integer acceptances"
+    },
+    {
+      "name": "settlement",
+      "status": "passed",
+      "evidence": [
+        "ev-4",
+        "ev-22",
+        "ev-23",
+        "ev-26",
+        "ev-29",
+        "ev-30",
+        "ev-31",
+        "ev-36"
+      ],
+      "note": "two orders match their negotiations and exact escrow settlements"
+    },
+    {
+      "name": "duplicate_recognized",
+      "status": "passed",
+      "evidence": [
+        "ev-34",
+        "ev-42"
+      ],
+      "note": ""
+    },
+    {
+      "name": "reputation",
+      "status": "passed",
+      "evidence": [
+        "ev-39",
+        "ev-38",
+        "ev-63",
+        "ev-62"
+      ],
+      "note": "recorded receipt claims and reference score arithmetic agree; claim truth and reporter authority are not tested"
+    },
+    {
+      "name": "memory_reuse",
+      "status": "passed",
+      "evidence": [
+        "ev-40",
+        "ev-64"
+      ],
+      "note": ""
+    },
+    {
+      "name": "ledger_conserved",
+      "status": "passed",
+      "evidence": [
+        "ev-30",
+        "ev-36",
+        "ev-55",
+        "ev-60"
+      ],
+      "note": "10000 cents conserved across every movement"
+    },
+    {
+      "name": "privacy",
+      "status": "passed",
+      "evidence": [
+        "ev-66"
+      ],
+      "note": "fields ['budget_cents'] never left the run"
+    }
+  ],
+  "verdict": "passed",
+  "evaluated_at": 1798866680.285056
+}
